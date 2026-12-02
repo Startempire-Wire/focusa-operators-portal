@@ -2,8 +2,8 @@
 import type { KnowledgeDocument } from './knowledgeTypes';
 
 export const knowledgeBuild = {
-  "generatedAt": "2026-12-02T01:26:27.233Z",
-  "buildRevision": "2fe8c80+working-tree"
+  "generatedAt": "2026-12-02T01:27:50.936Z",
+  "buildRevision": "218b6d3+working-tree"
 } as const;
 
 export const generatedKnowledgeDocuments = [

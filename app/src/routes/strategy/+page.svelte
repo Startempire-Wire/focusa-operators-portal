@@ -13,7 +13,6 @@
     sourcePathToSlug
   } from '$lib/strategy/knowledgeCatalog';
   import type { KnowledgeCategory } from '$lib/strategy/knowledgeTypes';
-  import { brand } from '$lib/brand';
 
   let query = '';
   let category: 'all' | KnowledgeCategory = 'all';
@@ -29,11 +28,11 @@
 </script>
 
 <svelte:head>
-  <title>{activeDocument ? `${activeDocument.title} · ${$brand.shortName} Strategy` : `Knowledge not found · ${$brand.shortName}`}</title>
+  <title>{activeDocument ? `${activeDocument.title} · SimplyLucy Strategy` : 'Knowledge not found · SimplyLucy'}</title>
 </svelte:head>
 
 <PageHeader
-  eyebrow={$brand.shortName}
+  eyebrow="SimplyLucy"
   title="Operating knowledge"
   subtitle="Approved strategy and operating documents, with source revisions and review dates."
 />

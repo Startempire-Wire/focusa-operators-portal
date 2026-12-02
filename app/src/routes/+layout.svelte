@@ -4,25 +4,22 @@
   import { navItems } from '$lib/shell/navigation';
   import AppearanceControls from '$lib/shell/AppearanceControls.svelte';
   import '$lib/shell/appearance.css';
-  import { onMount } from 'svelte';
-  import { brand, loadBrand } from '$lib/brand';
-  onMount(loadBrand);
   let menuOpen = false;
   let menuButton: HTMLButtonElement;
   afterNavigate(() => { menuOpen = false; });
 </script>
 
 <svelte:head>
-  <title>{$brand.portalName}</title>
-  <meta name="description" content={$brand.description} />
+  <title>SimplyLucy</title>
+  <meta name="description" content="SimplyLucy private assistant" />
 </svelte:head>
 
 <svelte:window onkeydown={(event) => { if (event.key === 'Escape' && menuOpen) { menuOpen = false; menuButton?.focus(); } }} />
 <a class="skip-link" href="#main-content">Skip to content</a>
 <div class="app-shell">
-  <aside class="sidebar" aria-label="{$brand.shortName} navigation">
+  <aside class="sidebar" aria-label="SimplyLucy navigation">
     <div class="brand-row">
-      <a class="brand" href="/today" aria-label="{$brand.shortName} Today"><span class="mark">{$brand.mark}</span><span><strong>{$brand.shortName}</strong><small>{$brand.tagline}</small></span></a>
+      <a class="brand" href="/today" aria-label="SimplyLucy Today"><span class="mark">SL</span><span><strong>SimplyLucy</strong><small>Private assistant</small></span></a>
       <button bind:this={menuButton} class="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded={menuOpen} onclick={() => menuOpen = !menuOpen}>{menuOpen ? 'Close' : 'Menu'}</button>
     </div>
     <AppearanceControls />
@@ -31,7 +28,7 @@
         <a class:active={$page.url.pathname === item.href} aria-current={$page.url.pathname === item.href ? 'page' : undefined} href={item.href} title={item.description}><span>{item.label}</span></a>
       {/each}
     </nav>
-    <p class="guardrail">{$brand.guardrail}</p>
+    <p class="guardrail">Private assistant · sign-in required</p>
   </aside>
   <main id="main-content" tabindex="-1"><slot /></main>
 </div>

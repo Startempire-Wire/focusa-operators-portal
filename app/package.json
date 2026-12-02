@@ -1,18 +1,19 @@
 {
-  "name": "focusa-operators-portal",
+  "name": "simplylucy-pwa",
   "private": true,
-  "version": "1.2.0",
+  "version": "0.0.1",
   "type": "module",
   "scripts": {
-    "dev": "vite dev --host 127.0.0.1",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test:appearance": "node scripts/test-appearance.mjs",
+    "test:appearance:hosted": "node scripts/test-appearance-browser.mjs",
     "knowledge:index": "node scripts/build-knowledge-index.mjs",
     "predev": "npm run knowledge:index",
     "prebuild": "npm run knowledge:index",
     "precheck": "npm run knowledge:index",
-    "test:appearance": "node scripts/test-appearance.mjs"
+    "dev": "vite dev --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "latest",

@@ -1,0 +1,13 @@
+{
+  "_note": "White-label branding for the Focusa Operators Portal. Owner order 2026-12-01: app/ source stays byte-identical to Lucy's live base; branding lives ONLY here, never as code edits. Code does not consume this file yet; a future wiring step will read it at build/serve time. Updater copies this file forward across releases.",
+  "portalName": "Focusa Operators Portal",
+  "shortName": "Focusa Portal",
+  "mark": "FO",
+  "tagline": "Portable operator portal",
+  "description": "Portable white-label operator portal. Today, knowledge, work, actions, activity, talk, settings with approvals and audit.",
+  "guardrail": "Private portal · sign-in required",
+  "themeColor": "#22d3ee",
+  "backgroundColor": "#070a11",
+  "assistantName": "Lucy",
+  "lucyBase": "1f9c67e20fffbe17c0d0765eafe1ad512212161d"
+}

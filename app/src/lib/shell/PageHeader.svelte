@@ -1,6 +1,5 @@
 <script lang="ts">
-  import { brand } from '$lib/brand';
-  export let eyebrow = $brand.shortName;
+  export let eyebrow = 'SimplyLucy';
   export let title: string;
   export let subtitle: string;
 </script>

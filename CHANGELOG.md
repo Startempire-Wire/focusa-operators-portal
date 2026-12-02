@@ -1,5 +1,11 @@
 # Changelog — Focusa Operators Portal
 
+## [1.2.1-byte-identical] — 2026-12-01
+- Owner order: app/ source is byte-identical to Lucy's live base `1f9c67e` (diff -rq empty, sha256 match, 71 files).
+- All code-level branding removed. Branding lives ONLY in `config/portal.json`, not in code edits.
+- Deployed build is the identical Lucy build (SimplyLucy manifest/theme); portal release tracked in deploy `version.json`.
+- Deviation noted: app/package.json is Lucy's (`simplylucy-pwa 0.0.1`) per byte-identical order, not the portal semver contract.
+
 ## [1.2.0] — 2026-12-01
 - Same base as Lucy's live assistant: SimplyLucy repo `1f9c67e` (62 commits ahead of the old `50940df` base).
 - New Knowledge route (`/strategy`): approved operating documents and strategy library.
