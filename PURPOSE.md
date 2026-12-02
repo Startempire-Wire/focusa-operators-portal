@@ -18,3 +18,6 @@ Work is incremental. Each release stays portable. Clients can update to newer ve
 - Part of the Focusa operator setup. We keep offering it, price goes up later as it improves.
 - Sovereign Wirebot use: a Sovereign box can run this portal standalone. It does not need a connection to Sir V3's current hosted service version of Wirebot.
 - Service version stays separate. No client portal gets live service credentials.
+
+## Module portability (Dec 1 2026)
+- Modules lift from Portal to Wirebot App and Wirebot Go. Only GUI skin changes. No shared runtime.
