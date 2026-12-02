@@ -1,60 +1,73 @@
-# SimplyLucy Workspace
+# Focusa Operators Portal
 
-Primary workspace for SimplyLucy, Lucy's executive-assistant operating environment.
+Private IP. Portable, white-label operator portal PWA for clients.
 
-## Security rules
+This is the standalone portal Sovereign Wirebot boxes can run without any connection to Sir V3's hosted service version. Part of the Focusa operator setup. Offered now, price rises as updater and white-label releases land.
 
-- Never commit plaintext passwords, API keys, private keys, recovery codes, session tokens, or credential exports.
-- Accept authorized temporary credentials without unnecessary friction, but consume them through secure runtime channels and do not reproduce them.
-- Use Bitwarden for secrets. Native Windows uses `bw`; the VPS has `rbw` installed and awaits personal-API-key registration.
-- Keep runtime state and logs local and ignored. Commit only sanitized operational documentation.
-- Preserve Lucy's delegated executive-assistant authority while using scoped assignments, protected credentials, audit trails, and recoverability for consequential actions.
+## What this is
+- SvelteKit static PWA, installable, works standalone.
+- App name: `simplylucy-pwa`. Manifest: `SimplyLucy Assistant`, start at `/today`, display standalone.
+- Routes: today, work, actions, activity, talk, settings.
+- Neutral product profile: portal name, guide, and theme are white-label fields. Talk assistant name stays separate.
+- Core stays the same across clients. Each client gets name, guide, theme.
 
-## Documentation
+This is outside Wirebot. Wirebot stays Chief of Staff. We reuse Action Inbox approvals, Today/Work/Activity flow, audit readback, and Talk voice loop ideas into Wirebot Go. No Wirebot service code moves here.
 
-- [Living infrastructure overview](docs/infrastructure.md)
-- [Software version inventory](docs/software-inventory.md)
-- [Bootstrap status](docs/bootstrap-status.md)
-- [Secure access](docs/secure-access.md)
-- [Tailscale mesh](docs/tailscale-mesh.md)
-- [VPS automation node](docs/vps-node.md)
-- [VPS web surfaces](docs/vps-web-surfaces.md)
-- [Multi-agent implementation plan](docs/multi-agent-implementation-plan.md)
-- [SimplyLucy PWA + OpenClaw roadmap](docs/simplylucy-pwa-openclaw-roadmap.md)
-- [Chief of Staff operating strategy](docs/chief-of-staff-operating-strategy.md)
-- [Strategy and Markdown knowledge viewer](docs/strategy-markdown-viewer.md)
-- [SimplyLucy Action Inbox MVP](docs/simplylucy-action-inbox-mvp.md)
-- [Assistant auth architecture](docs/assistant-auth-architecture.md)
-- [Public assistant UI deployment](docs/public-assistant-ui-deployment.md)
-- [Voice-first assistant architecture](docs/voice-first-assistant-architecture.md)
-- [OpenClaw business-partner interface](docs/openclaw-business-partner-interface.md)
-- [Global customer interaction](docs/global-customer-interaction.md)
-- [OpenClaw adapter evaluation for Svelte PWA](docs/openclaw-adapter-evaluation-svelte-pwa.md)
-- [Google Workspace with Gog CLI](docs/google-workspace.md)
-- [Executive context and voice audit](docs/executive-context-audit.md)
-- [Expanded validated provisional Lucy voice profile](docs/lucy-voice-profile.md)
-- [Expanded business portfolio map](docs/business-portfolio.md)
-- [Ecommerce activity deep dive](docs/ecommerce-activity.md)
-- [Social media platform audit](docs/social-media-platform-audit.md)
-- [Social media operations and schedule readiness](docs/social-media-operations.md)
-- [Expanded relationship architecture](docs/relationship-map.md)
-- [Expanded open-loop and portfolio-governance register](docs/open-loop-register.md)
-- [Cloudflare DNS management](docs/cloudflare-dns.md)
-- [Focusa runtime](docs/focusa.md)
-- [UIAI Engine runtime](docs/uiai-engine.md)
-- [Version-control and push cadence](docs/version-control.md)
-- [Windows Terminal and Multi-Pi](docs/windows-terminal.md)
-- [Remote management removal](docs/remote-management-removal.md)
+## Origin
+Imported Dec 1 2026 from SimplyLucy VPS `/home/ubuntu/SimplyLucy` (`agiltax-cloud/SimplyLucy` @ `50940df`) with owner approval, clean HEAD snapshot. No push was made to Lucy's repo. Old origin not carried.
 
-## Task management
+Her precedent that proves this shape:
+- `assistant.simplylucy.app` — private Lucy/Engineer/operator UI with Cloudflare Access. Today, Strategy, Action Inbox, Talk, Work, Activity, Settings.
+- `hello.simplylucy.app` — future public customer surface, rate-limited, no private records.
+- White-label split: neutral Focusa Operators Portal profile plus separate Talk assistant name, editable guide, versioned CMS custody.
+- Built artifacts on her box used names like Focusa Operators Portal v1 and focusa-portal releases.
 
-```powershell
-br ready
-br list
-br update <id> --status in_progress
-# only close actions after completion + verification
-br close <id> --reason "Completed with verification"
-br sync --flush-only
+Lucy-private mail ops docs (triage, Laya evals, backups) were reviewed and left out. They are not part of this white-label IP.
+
+## Focusa primitives — thorough integration (planned)
+Today the portal is a product shell. We integrate Focusa deeply, not as a label:
+- Project genesis + trajectory binding + workpoint as the portal's scope identity.
+- Authority entitlement for licensed Workpoints, Evidence, Silent Sessions.
+- Evidence ledger for every approval, guide change, and portal update.
+- Contract proof before any live activation. No placeholder values.
+
+See `docs/focusa.md` for the starting runtime notes. Full doctor + entitlement activation is still required.
+
+## UIAI Engine browser — integration (planned)
+The portal proves itself with a real browser, same as her stack:
+- UIAI local endpoint with health + browser health, on-demand Chromium.
+- Bounded capture wrapper limited to approved hosts, receipt verified, private file perms, session closed.
+- Use for portal QA: mobile/desktop captures, visual verification before claiming done, multi-step flows via agent card + diagnostics.
+- Windows stays optional and explicit. Cloud unattended route is primary.
+
+See `docs/uiai-engine.md` for the starting runtime notes.
+
+## Updater — clients always get newer versions
+See `UPDATER-PLAN.md`. Short version:
+- Tags `portal-vX.Y.Z` + build `version.json`. Portal checks daily, shows Update available, manual apply in Settings.
+- New release folder, copy forward portal name/guide/theme/assistant name only, keep last good as previous, flip current after health check, one-command rollback.
+- Secrets, tokens, Access lists, customer data never migrate.
+
+## Run it
+Planned home: `https://portal.focusa.dev/` (free as of Dec 1 2026 check).
+
+Local preview from source:
+```bash
+cd app
+npm ci
+npm run dev -- --host 127.0.0.1
+npm run build
 ```
+Serve `build/` statically behind Cloudflare Access. Copy forward `config/portal.json` for white-label.
 
-Beads state is stored in `.beads/`, with Git-friendly issue records committed as appropriate.
+## Structure
+- `app/` — SvelteKit PWA source (routes, lib, static manifest).
+- `docs/` — product and runtime notes, including Focusa, UIAI, Action Inbox MVP, PWA roadmap, auth, deployment.
+- `scripts/` — portal helpers.
+- `patches/` — Windows compat patches carried from origin.
+- `PURPOSE.md` — offering position.
+- `UPDATER-PLAN.md` — upgrade design.
+- `IMPORT-PROVENANCE.md` — import receipt.
+
+## Status
+Private. IP of Startempire-Wire. Incremental build. No live deploy yet. Next: wire `portal.focusa.dev` DNS, stage first static build with Access on, prove two back-to-back updates, then offer to clients.
