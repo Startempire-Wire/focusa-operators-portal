@@ -1,5 +1,12 @@
 # Changelog — Focusa Operators Portal
 
+## [1.2.0] — 2026-12-01
+- Same base as Lucy's live assistant: SimplyLucy repo `1f9c67e` (62 commits ahead of the old `50940df` base).
+- New Knowledge route (`/strategy`): approved operating documents and strategy library.
+- New shell: mobile menu, skip link, AppearanceControls with light/dark themes, Today briefing, LiveChat and transcript review in Talk, session cards in Work.
+- White-label is now portable config: `app/static/brand.json` (portalName, shortName, mark, tagline, theme) applied through `src/lib/brand.ts`. Page logic identical to Lucy; skin only. Updater copies brand.json forward.
+- Missing vs Lucy live release: legacy office bundle pages (briefings, calendar, conversations, guide, help, knowledge, money, search, system, team, user-guide) stay Lucy-private and are out of white-label scope.
+
 ## [1.1.0] — 2026-12-01
 - White-label branding: Focusa Operators Portal, Focusa Portal short name, Focusa cyan theme.
 - Package renamed to focusa-operators-portal. UI strings moved from SimplyLucy to Focusa Portal.

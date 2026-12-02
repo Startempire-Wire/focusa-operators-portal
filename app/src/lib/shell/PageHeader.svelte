@@ -1,5 +1,6 @@
 <script lang="ts">
-  export let eyebrow = 'Focusa Portal';
+  import { brand } from '$lib/brand';
+  export let eyebrow = $brand.shortName;
   export let title: string;
   export let subtitle: string;
 </script>
@@ -11,8 +12,8 @@
 </header>
 
 <style>
-  .page-header { margin-bottom: 1.5rem; }
-  p { margin: 0 0 .55rem; color: #9df2d8; text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
-  h1 { margin: 0; font-size: clamp(2.4rem, 6vw, 5rem); line-height: .92; letter-spacing: -.055em; }
-  span { display: block; max-width: 58rem; color: #b8c5d8; font-size: 1.08rem; line-height: 1.55; margin-top: 1rem; }
+  .page-header { margin-bottom: var(--space); }
+  p { margin: 0 0 .5rem; color: var(--accent); text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 800; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3.75rem); line-height: 1.12; letter-spacing: -.035em; }
+  span { display: block; max-width: 65ch; color: var(--muted); font-size: var(--body-size); line-height: var(--reading-line); margin-top: var(--space); }
 </style>

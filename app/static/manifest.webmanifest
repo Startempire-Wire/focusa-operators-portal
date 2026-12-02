@@ -1,7 +1,7 @@
 {
   "name": "Focusa Operators Portal",
   "short_name": "Focusa Portal",
-  "description": "Portable white-label operator portal. Today, work, actions, activity, talk, settings with approvals and audit.",
+  "description": "Portable white-label operator portal. Today, knowledge, work, actions, activity, talk, settings with approvals and audit.",
   "start_url": "/today",
   "scope": "/",
   "display": "standalone",
