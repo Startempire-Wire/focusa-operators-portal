@@ -9,7 +9,7 @@
 </script>
 
 <PageHeader
-  eyebrow="SimplyLucy private preview"
+  eyebrow="Focusa Portal private preview"
   title="A calm command center for Lucy's assistant work"
   subtitle="This slice is static, synthetic, and approval-first. It previews the future private assistant hub without exposing live messages, customer data, OpenClaw, OpenMessage, Focusa, Gog, MCP, or shell services."
 />

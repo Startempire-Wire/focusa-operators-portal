@@ -2,11 +2,11 @@
   import PageHeader from '$lib/shell/PageHeader.svelte';
 </script>
 
-<PageHeader eyebrow="Private preview" title="Talk" subtitle="SvelteKit PWA shell route for SimplyLucy. This page is scaffold-only and uses no live backend or private data yet." />
+<PageHeader eyebrow="Private preview" title="Talk" subtitle="SvelteKit PWA shell route for Focusa Portal. This page is scaffold-only and uses no live backend or private data yet." />
 
 <section class="panel">
   <h2>Talk foundation</h2>
-  <p>This route is reserved for the SimplyLucy PWA implementation slice. Domain models, mock stores, OpenClaw adapters, voice, notifications, and deployment will land in separate coordinated tasks.</p>
+  <p>This route is reserved for the Focusa Portal PWA implementation slice. Domain models, mock stores, OpenClaw adapters, voice, notifications, and deployment will land in separate coordinated tasks.</p>
 </section>
 
 <style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  export let eyebrow = 'SimplyLucy';
+  export let eyebrow = 'Focusa Portal';
   export let title: string;
   export let subtitle: string;
 </script>

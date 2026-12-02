@@ -11,7 +11,7 @@
 <PageHeader
   eyebrow="Private preview · Action Inbox"
   title="Decisions, drafts, and agent work in one trusted queue"
-  subtitle="SimplyLucy turns voice notes, customer requests, messages, and agent proposals into reviewable actions. This public preview uses synthetic data only: no live messaging, no OpenMessage, no MCP, and no external sends."
+  subtitle="Focusa Portal turns voice notes, customer requests, messages, and agent proposals into reviewable actions. This public preview uses synthetic data only: no live messaging, no OpenMessage, no MCP, and no external sends."
 />
 
 <section class="hero-grid" aria-label="Action inbox metrics">

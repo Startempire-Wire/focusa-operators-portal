@@ -4,15 +4,15 @@
 </script>
 
 <svelte:head>
-  <title>SimplyLucy</title>
-  <meta name="description" content="SimplyLucy private assistant preview" />
+  <title>Focusa Portal</title>
+  <meta name="description" content="Focusa Portal private assistant preview" />
 </svelte:head>
 
 <div class="app-shell">
-  <aside class="sidebar" aria-label="SimplyLucy navigation">
-    <a class="brand" href="/today" aria-label="SimplyLucy Today">
+  <aside class="sidebar" aria-label="Focusa Portal navigation">
+    <a class="brand" href="/today" aria-label="Focusa Portal Today">
       <span class="mark">SL</span>
-      <span><strong>SimplyLucy</strong><small>Private partner PWA</small></span>
+      <span><strong>Focusa Portal</strong><small>Private partner PWA</small></span>
     </a>
     <nav>
       {#each navItems as item}
