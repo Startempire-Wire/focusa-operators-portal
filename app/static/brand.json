@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "_note": "Focusa brand exception inside app/. Owner/Chief-of-Staff order: app/ code stays byte-identical to Lucy base 1f9c67e; this data file is the ONLY sanctioned in-app difference (verified as: diff -rq empty on app/ except static/brand.json). If missing, the updater restores these defaults from config/portal.json. No app code reads this file yet; future wiring must read it without editing Lucy logic.",
+  "portalName": "Focusa Operators Portal",
+  "shortName": "Focusa Portal",
+  "mark": "FO",
+  "tagline": "Portable operator portal",
+  "description": "Portable white-label operator portal. Today, knowledge, work, actions, activity, talk, settings with approvals and audit.",
+  "guardrail": "Private portal · sign-in required",
+  "themeColor": "#22d3ee",
+  "backgroundColor": "#070a11",
+  "assistantName": "Lucy"
+}
