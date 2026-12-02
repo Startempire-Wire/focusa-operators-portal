@@ -1,10 +1,17 @@
 # Focusa Operators Portal — Purpose
 
+## Product direction (locked Dec 1 2026, owner intent)
+- **This repo is the master workbench.** We add features freely here and ship strong upgrades to customers. Lucy is a downstream client like others.
+- **High velocity, safe upgrades:** feature branches, additive modules under the portable `logic/ports/ui` split, versioned releases `portal-vX.Y.Z`.
+- **Upgrade pack = static build + version.json + migration notes + rollback.** Every release ships this pack; clients apply on their schedule with copy-forward brand config and one-flip rollback.
+- **No client breakage, ever:** additive-only changes, config-driven brand with defaults, no hard client paths. A pack that fails health checks is rolled back, fixed forward here, never hot-fixed on a client box.
+
+## What this is
 Official name: Focusa Operators Portal.
 
 This is a portable, white-labelable operator portal PWA for clients.
 - SvelteKit + static build, installable, standalone.
-- Routes: today, work, actions, activity, talk, settings.
+- Routes: today, knowledge, work, actions, activity, talk, settings.
 - Neutral product profile: portal name and guide are white-label fields, separate from the Talk assistant name.
 - Client gets their own name, guide, and theme. Core stays the same.
 
