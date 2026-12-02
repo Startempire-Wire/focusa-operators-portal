@@ -1,5 +1,10 @@
 # Changelog — Focusa Operators Portal
 
+## [Unreleased — workbench direction]
+- Direction reversed per owner: OUR portal is the master workbench; Lucy is a downstream client like others. Upgrades flow workbench → client, never pulled for development, never pushed without her pull.
+- New `docs/WORKBENCH-TO-CLIENT-FLOW.md`: additive-only contract, config-driven brand, no hard client paths, versioned packs, copy-forward + rollback.
+- New `scripts/build-upgrade-pack.sh`: assembles versioned client packs (static build + version.json + SHA256SUMS + MIGRATION.md), self-verified. Sample pack `portal-v1.3.0` built (422 files). Pack format prepared only; nothing sent to any client.
+
 ## [1.2.1-byte-identical] — 2026-12-01
 - Owner order: app/ source is byte-identical to Lucy's live base `1f9c67e` (diff -rq empty, sha256 match, 71 files).
 - All code-level branding removed. Branding lives ONLY in `config/portal.json`, not in code edits.
