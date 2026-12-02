@@ -1,0 +1,11 @@
+{
+  "name": "SimplyLucy Assistant",
+  "short_name": "SimplyLucy",
+  "description": "Private SimplyLucy assistant preview for Action Inbox, voice, work history, and audit review.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#070a11",
+  "theme_color": "#9df2d8",
+  "icons": []
+}

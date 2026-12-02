@@ -1,0 +1,83 @@
+diff --git a/internal/routes/fpv.go b/internal/routes/fpv.go
+index eaf1a15..c7b972b 100644
+--- a/internal/routes/fpv.go
++++ b/internal/routes/fpv.go
+@@ -522,10 +522,15 @@ func fpvStreamInterval(token string) time.Duration {
+ func fpvRegistryPath() string {
+ 	wd, err := os.Getwd()
+ 	if err == nil {
+-		for dir := wd; dir != "/" && dir != "."; dir = filepath.Dir(dir) {
++		for dir := wd; dir != "."; {
+ 			if _, err := os.Stat(filepath.Join(dir, "go.mod")); err == nil {
+ 				return filepath.Join(dir, "data", "fpv-shares.json")
+ 			}
++			parent := filepath.Dir(dir)
++			if parent == dir { // filesystem root (for example / or C:\\)
++				break
++			}
++			dir = parent
+ 		}
+ 	}
+ 	return filepath.Join("data", "fpv-shares.json")
+diff --git a/internal/vision/pool.go b/internal/vision/pool.go
+index b5c26a7..a7cab1a 100644
+--- a/internal/vision/pool.go
++++ b/internal/vision/pool.go
+@@ -10,6 +10,8 @@ import (
+ 	"net/url"
+ 	"os"
+ 	"os/exec"
++	"path/filepath"
++	"runtime"
+ 	"sort"
+ 	"strings"
+ 	"sync"
+@@ -191,6 +193,11 @@ drained:
+ 		"/usr/bin/google-chrome-stable",
+ 		"/usr/bin/google-chrome",
+ 		"/usr/bin/chromium",
++		`C:\Program Files\Google\Chrome\Application\chrome.exe`,
++		`C:\Program Files (x86)\Google\Chrome\Application\chrome.exe`,
++		filepath.Join(os.Getenv("LOCALAPPDATA"), `Google\Chrome\Application\chrome.exe`),
++		`C:\Program Files\Microsoft\Edge\Application\msedge.exe`,
++		`C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`,
+ 	} {
+ 		if info, err := os.Stat(candidate); err == nil && !info.IsDir() {
+ 			chromePath = candidate
+@@ -254,6 +261,12 @@ drained:
+ 			"CalculateNativeWinOcclusion", // Linux: skip Windows occlusion calc
+ 		)
+ 
++	if runtime.GOOS == "windows" {
++		// Rod's leakless helper can be blocked by endpoint security or fail to
++		// hand back Chrome's debugger URL on Windows. The pool already owns and
++		// cleans up the launcher process, so launch Chrome directly here.
++		l = l.Leakless(false)
++	}
+ 	if chromePath != "" {
+ 		l = l.Bin(chromePath)
+ 		log.Printf("[vision] Using system browser: %s", chromePath)
+@@ -285,7 +298,11 @@ drained:
+ 	case <-time.After(LaunchTimeout):
+ 		// Kill the half-launched browser so nothing leaks (2026-08-23 fix).
+ 		if pid = l.PID(); pid > 0 {
+-			exec.Command("kill", "-9", fmt.Sprintf("%d", pid)).Run() // #nosec G204 -- managed launcher PID
++			if runtime.GOOS == "windows" {
++				exec.Command("taskkill", "/PID", fmt.Sprintf("%d", pid), "/T", "/F").Run() // #nosec G204 -- managed launcher PID
++			} else {
++				exec.Command("kill", "-9", fmt.Sprintf("%d", pid)).Run() // #nosec G204 -- managed launcher PID
++			}
+ 		}
+ 		l.Cleanup()
+ 		return ErrLaunchTimeout
+@@ -355,6 +372,10 @@ func (p *Pool) isBrowserAlive() bool {
+ 	if p.browserPID <= 0 {
+ 		return false
+ 	}
++	if runtime.GOOS == "windows" {
++		out, err := exec.Command("tasklist", "/FI", fmt.Sprintf("PID eq %d", p.browserPID), "/FO", "CSV", "/NH").Output()
++		return err == nil && strings.Contains(string(out), fmt.Sprintf("\"%d\"", p.browserPID))
++	}
+ 	proc, err := os.FindProcess(p.browserPID)
+ 	if err != nil {
+ 		return false
