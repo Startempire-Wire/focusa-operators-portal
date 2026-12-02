@@ -1,6 +1,7 @@
 # Changelog — Focusa Operators Portal
 
 ## [Unreleased — workbench direction]
+- **Parent source locked (Dec 1 2026, owner order):** `/data/wirebot/repos/focusa-operators-portal` on our OVH server is the single source of truth. Lucy box is a downstream read-only client. No upstream pulls after this; all `portal-v*` tags cut here. See IMPORT-PROVENANCE (locked header) + `docs/WORKBENCH-TO-CLIENT-FLOW.md`.
 - Direction reversed per owner: OUR portal is the master workbench; Lucy is a downstream client like others. Upgrades flow workbench → client, never pulled for development, never pushed without her pull.
 - New `docs/WORKBENCH-TO-CLIENT-FLOW.md`: additive-only contract, config-driven brand, no hard client paths, versioned packs, copy-forward + rollback.
 - New `scripts/build-upgrade-pack.sh`: assembles versioned client packs (static build + version.json + SHA256SUMS + MIGRATION.md), self-verified. Sample pack `portal-v1.3.0` built (422 files). Pack format prepared only; nothing sent to any client.
