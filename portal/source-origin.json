@@ -10,7 +10,7 @@
     "packages/agent-setup/core-service.mjs": {
       "sourcePath": "packages/agent-setup/core-service.mjs",
       "sourceSha256": "a82dba70e8b657c011a98f0516376788b93a4dc1bf7a94259eaa1d69db1cc984",
-      "sha256": "f4c30f9bed6781f3fa0163cd3ea0c65c8928bf3c20e7621abe5a46859aaef69f",
+      "sha256": "d6b2d4d7839e529cb812c7e766d43814ca4c84adea1bb76348823d3fbbe33b64",
       "transformed": true,
       "productChanges": [
         {
@@ -55,7 +55,7 @@
     "packages/agent-setup/portal-setup.mjs": {
       "sourcePath": "packages/agent-setup/portal-setup.mjs",
       "sourceSha256": "5b69621f0179e7c03719e28f7841728b3c28d7d4aeaf05a7e1d6d33787b4ab1f",
-      "sha256": "272a68e32f1b4bc8d757a50a1fb694149342991dc6cf61e8d39f751e9fea6d04",
+      "sha256": "44045d4f2ed9625a6fbcc1f95a083ec31de57fd9f7bd0b24f16511c85c93c3f4",
       "transformed": true
     },
     "packages/agent-setup/frontend-build.mjs": {
@@ -1241,7 +1241,7 @@
     "packages/agent-setup/frontend/routes/today/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/today/+page.svelte",
       "sourceSha256": "debf10bf8ab383cac255995438251900a6ebbbb4aa7c8d65421d9211f26b8876",
-      "sha256": "7d420174634925e00cbe6d4994fb855635026fbbf76421b25ce2b0bc77b5ecc1",
+      "sha256": "49f8fba8b6b82a8d39f2b10fa5863e94384e70624685d02a71a061ec72f27c57",
       "transformed": true,
       "modifiedAfterExtraction": true,
       "productChanges": [
@@ -1270,7 +1270,7 @@
     "app/src/routes/today/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/today/+page.svelte",
       "sourceSha256": "debf10bf8ab383cac255995438251900a6ebbbb4aa7c8d65421d9211f26b8876",
-      "sha256": "7d420174634925e00cbe6d4994fb855635026fbbf76421b25ce2b0bc77b5ecc1",
+      "sha256": "49f8fba8b6b82a8d39f2b10fa5863e94384e70624685d02a71a061ec72f27c57",
       "transformed": true,
       "modifiedAfterExtraction": true,
       "productChanges": [
@@ -2014,7 +2014,7 @@
     "tests/portable-network-topology.test.mjs": "c11a8d7bb35012eac33f5a26f539777b9c96f0b7e89c79dc6c251b50707b6c87",
     "packages/agent-setup/frontend/routes/money/+page.svelte": "da3688456f9face18acd7917c9dee3e7dcb20a809b4abeb56cc50a9708397041",
     "app/src/lib/shell/navigation.ts": "75bcc2f8baf7aa6a239ed9bc3f772b9cac70a08a5c737db70400ded134c95153",
-    "packages/agent-setup/core-service.mjs": "f4c30f9bed6781f3fa0163cd3ea0c65c8928bf3c20e7621abe5a46859aaef69f",
+    "packages/agent-setup/core-service.mjs": "d6b2d4d7839e529cb812c7e766d43814ca4c84adea1bb76348823d3fbbe33b64",
     "packages/agent-setup/frontend/routes/+layout.svelte": "2a5a6871c6cb4f7b23052cc35807d15c8602c350e52902ca4942493d3d9cd1f4",
     "app/src/lib/admin/NetworkOverview.svelte": "e68fe802a97a0929953f7522c32465c5bbba4363c810d40f0440fb7d895b8292",
     "packages/agent-setup/frontend/routes/conversations/+page.svelte": "20fa4a5d17eb2b0dd2150ef662e288d5eaa7cf700dbdf19ec62432fe810e32bb",
@@ -2065,9 +2065,9 @@
     "CHANGELOG.md": "a0cb832c5eb2980f98d33d9dd655736e24332728942732792886bd9505f3f3b2",
     "app/src/lib/shell/ExecutiveIcon.svelte": "8dd06abac1aafbcf19d5c35d40ae3837b4f961fb14c827121d3975ce0827a710",
     "app/src/routes/+page.svelte": "bd859734a4dbcc4b1681ff94a0ed294c5f59ea7f551b0b568256df50a4054fc4",
-    "app/src/routes/today/+page.svelte": "7d420174634925e00cbe6d4994fb855635026fbbf76421b25ce2b0bc77b5ecc1",
+    "app/src/routes/today/+page.svelte": "49f8fba8b6b82a8d39f2b10fa5863e94384e70624685d02a71a061ec72f27c57",
     "docs/portal-faithful-implementation-tasks-20261126.md": "bab8169f3360916744ac77d06c9a547d3c9e7bee724bf4ed53141c8739833eee",
-    "packages/agent-setup/frontend/routes/today/+page.svelte": "7d420174634925e00cbe6d4994fb855635026fbbf76421b25ce2b0bc77b5ecc1",
+    "packages/agent-setup/frontend/routes/today/+page.svelte": "49f8fba8b6b82a8d39f2b10fa5863e94384e70624685d02a71a061ec72f27c57",
     "shared/portal-agent-controls.test.mjs": "d74191a353ab883830531ad8db0a9492f030e9abc6466e9719a8c59816af5e8d",
     "shared/portal-presentation.mjs": "31135f92bfc99955d37ae531efd9884ea6d4b446107c1123a34c6048466218bf",
     "app/src/lib/calendar/ConnectedCalendar.svelte": "ccbc3cab778e07999b5b1074260bf24bc990aa6788264d776bbf399b349af571",
@@ -2116,7 +2116,7 @@
     "docs/agent-business-portfolio-projection.md": "55e3440c03b7cbacfa673c854932c1e73de893efd917b307696acae2eee011ea",
     "tests/read-control-validation.test.mjs": "da73d52c370981873302289da0eb4498642e5dd4d924364cc6f03e7ff505fbb9",
     "shared/portal-portfolio.mjs": "add68da199325e614183ad8e982074ad7ea7c5787860c6a61cc1a8c1f18a55f8",
-    "app/src/lib/business/BusinessPortfolio.svelte": "678e4d9f7b66de3cdf213f3b8a8670da72042dc817210c81230724466bec3bbf",
+    "app/src/lib/business/BusinessPortfolio.svelte": "67dd6c869810000c5b0567620774019ebc4117cb9212bc1c1f25ebbfb9797638",
     "tests/portal-portfolio.test.mjs": "535867be66fe851effa566638583a75b215d4534f804fa2ac9eee633ddb4d52a",
     "docs/business-ui-delivery.md": "08312cc166c03eb30e89a3c436afed02474a5048314e19cd0ba71f14e64aaca0",
     "app/src/lib/business/WorkforceConsole.svelte": "459084b06e2275d6bcb8cee258943e79d9ff6c61d3c94d5a9b53a67dc9682213",
@@ -2169,7 +2169,7 @@
     "app/src/lib/executive/ExecutiveBriefings.svelte": "281f978bd154aa6ce7558c0ec620e9ca06ff66de81c6b4c4b0b1729bf4965548",
     "app/src/lib/executive/OfficeConnections.svelte": "333665a5179f1f2e489d589a08223cbfa150ac37ee0bb633534e6d8042f4b347",
     "app/src/lib/executive/OfficeRequestComposer.svelte": "efb58b193c947427ad3c5dad300192a119620dead69e03ecbfab8594e9be666e",
-    "app/src/lib/executive/businessRequests.ts": "456e5bcd396078d6bf5b0f04e8a855c6bdfa125b837f33c78f8c4c4802a8337d",
+    "app/src/lib/executive/businessRequests.ts": "f0489e8bb5407d3436ef7fc5366d73244ede82fcdb3bc550929638f60464cc14",
     "app/src/lib/executive/officeSignal.ts": "662406fae3dfb5bfac8a7376b29e24b2190e67718be2339f313d5f91445326dc",
     "app/src/lib/executive/officeViews.ts": "e63741853391dbde966c720df554119521a0e2933e75e02d80600951ee9ec2a2",
     "app/src/lib/executive/reportReadSession.ts": "2bc0e4cf7ac4847904a230d330f5ee570acfc6cbc3088cd99fafab4af2ae3610",
@@ -2198,7 +2198,7 @@
     "app/src/routes/pwa-version.json/+server.ts": "e0605f3c0c70d09b3e9a5b2a3d732b2626ac46bd988b7dc1b4c5a199329f40b3",
     "app/src/routes/settings/preview/+page.svelte": "fd058758cc961aa29c5be2993fa77f02782e8751ce1605717eebd471ce91a6c0",
     "app/src/routes/team/+page.svelte": "c94f2ee5cd2ef992e03d467cedbc9fcb515431aafde9a944892ae3ba5867508f",
-    "app/src/routes/team/history/+page.svelte": "4b0f89e4a2e28e768d3b7c49035d326bc36425e742c07c5f971ec8c8941659d0",
+    "app/src/routes/team/history/+page.svelte": "6ef2eedb55c90d01117f2fea1bc33250ca0bb8b10fce0faa0ddd0e269d731468",
     "app/src/routes/team/reference/+page.svelte": "61cbaf6190bdb0ab5c84c0595982311beef85ca2e0a15263c8386ada6c98726f",
     "app/src/routes/work/[ref]/+page.svelte": "7d3750bb594930eea5ef5df46568cf9a68ef2ea8157d9383343b0170536c3160",
     "app/src/routes/work/[ref]/+page.ts": "3121c056e42c652ea29dc42c5922ac02f48486a0fa743b0c01114518687feded",
@@ -2226,7 +2226,7 @@
     "packages/agent-setup/frontend/routes/pwa-version.json/+server.ts": "e0605f3c0c70d09b3e9a5b2a3d732b2626ac46bd988b7dc1b4c5a199329f40b3",
     "packages/agent-setup/frontend/routes/settings/preview/+page.svelte": "fd058758cc961aa29c5be2993fa77f02782e8751ce1605717eebd471ce91a6c0",
     "packages/agent-setup/frontend/routes/team/+page.svelte": "c94f2ee5cd2ef992e03d467cedbc9fcb515431aafde9a944892ae3ba5867508f",
-    "packages/agent-setup/frontend/routes/team/history/+page.svelte": "4b0f89e4a2e28e768d3b7c49035d326bc36425e742c07c5f971ec8c8941659d0",
+    "packages/agent-setup/frontend/routes/team/history/+page.svelte": "6ef2eedb55c90d01117f2fea1bc33250ca0bb8b10fce0faa0ddd0e269d731468",
     "packages/agent-setup/frontend/routes/team/reference/+page.svelte": "61cbaf6190bdb0ab5c84c0595982311beef85ca2e0a15263c8386ada6c98726f",
     "packages/agent-setup/frontend/routes/work/[ref]/+page.svelte": "7d3750bb594930eea5ef5df46568cf9a68ef2ea8157d9383343b0170536c3160",
     "packages/agent-setup/frontend/routes/work/[ref]/+page.ts": "3121c056e42c652ea29dc42c5922ac02f48486a0fa743b0c01114518687feded",
@@ -2320,7 +2320,8 @@
     "docs/source-verification-20261212.md": "2e6aae07bdde378933c2fb87f519d168449cb51ab1043d8c2c509bbc00387117",
     "docs/source-verification.json": "1c7122ce444573f586b6402754d8221c4ab5f8adaa0dd6280d49696f5f94d7fe",
     "docs/interface-parity-20261212.md": "9a3911d6718dc3c97c62512c7082d4d37fd8ed03a3cc00d9c0499aa14b675d10",
-    "tests/interface-browser.mjs": "224f8a4f295075353c6d5bce145ee59459bbb17e4acb44993aa6f5fb518675c5"
+    "tests/interface-browser.mjs": "224f8a4f295075353c6d5bce145ee59459bbb17e4acb44993aa6f5fb518675c5",
+    "packages/agent-setup/portal-setup.mjs": "44045d4f2ed9625a6fbcc1f95a083ec31de57fd9f7bd0b24f16511c85c93c3f4"
   },
   "postExtractionPolicy": "Initial extraction/source hashes are retained. Current sha256 values and productAuthoredFileHashes cover reviewed product-source increments; they do not claim a customer deployment or business outcome.",
   "provenanceReconciliations": [

@@ -57,13 +57,13 @@
       {#if !legacyTurns.length}<p>No messages saved in this website conversation.</p>{/if}
       <div class="messages">{#each legacyTurns as turn (turn.id)}
         <article><header><strong>You</strong><time datetime={turn.created_at}>{date(turn.created_at)}</time></header><p>{displayInput(turn.input)}</p></article>
-        <article class="lucy"><header><strong>SimplyLucy</strong><span class="badge">Website</span></header>{#if turn.status==='complete'}<p>{turn.output}</p>{:else}<p class="warning">{turn.status==='pending'?'Reply is still pending.':'No completed reply was recorded.'}</p>{/if}</article>
+        <article class="lucy"><header><strong>{portalProfile.assistantName}</strong><span class="badge">Website</span></header>{#if turn.status==='complete'}<p>{turn.output}</p>{:else}<p class="warning">{turn.status==='pending'?'Reply is still pending.':'No completed reply was recorded.'}</p>{/if}</article>
       {/each}</div>
     {:else if selected?.kind==='record'}
       {#if !messages.length}<p>No authorized messages are saved for this source.</p>{/if}
       <div class="messages">{#each messages as message (message.id)}
         <article class:lucy={message.direction==='outbound'} class:deleted={!!message.deleted_at}>
-          <header><strong>{message.direction==='outbound'?'SimplyLucy':'Participant'}</strong><time datetime={message.occurred_at}>{date(message.occurred_at)}</time></header>
+          <header><strong>{message.direction==='outbound'?portalProfile.assistantName:'Participant'}</strong><time datetime={message.occurred_at}>{date(message.occurred_at)}</time></header>
           {#if message.deleted_at}<p class="warning">Deleted at the source. Preserved as record evidence.</p>{:else}<p>{message.content||'No text content.'}</p>{/if}
           <footer><span>Saved {date(message.observed_at)}</span>{#if message.delivery_state}<span>{message.delivery_state}</span>{/if}</footer>
           {#if message.attachment_count>0}<button class="secondary" onclick={()=>loadAttachments(message)}>{attachments[message.id]?'Attachment metadata':'Show attachment metadata'} ({message.attachment_count})</button>{/if}

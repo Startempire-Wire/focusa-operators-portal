@@ -1,5 +1,7 @@
 # Import provenance — LOCKED: this repo is the parent source of truth
 
+**December 12, 2026 — [corrected portable source and comparison](docs/default-portal-baseline.md)**. One authorized recovery, not ongoing synchronization. The parent remains authoritative. Earlier import notes below are historical.
+
 - **Parent source of truth (locked Dec 1 2026, owner order):** `/data/wirebot/repos/focusa-operators-portal` on our OVH server. All portal development happens here. All `portal-v*` tags are cut here. No upstream pulls after this point.
 - **Lucy box status:** downstream client, read-only for reference only (live build bytes for comparison, never for development, never written to).
 -

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {once} from 'node:events';
 import {join} from 'node:path';
@@ -74,6 +74,34 @@ test('two brands, real core, frontend, signed gateway and canonical read control
     const res=await call(port,path.replace('[ref]','sample'),m.hostname,jwt);
     assert.equal(res.status,200,path);assert.match(res.headers.get('content-type'),/html/);
     if(path==='/today')assert.match(await res.text(),/Bots &amp; workflows/);
+    if(path==='/settings'){
+     const settingsPage=await res.text();
+     for(const label of ['Settings sections','Business','Your screen','Connections'])assert.ok(settingsPage.includes(label),label);
+    }
+   }
+   for(const path of ['/settings/team','/settings/team.html']){
+    assert.equal((await call(port,path,m.hostname,null)).status,403);
+    const moved=await call(port,path+'?view=work',m.hostname,jwt);
+    assert.equal(moved.status,307);
+    assert.equal(moved.headers.get('location'),'/team?view=work');
+   }
+   // The previous archive passed the route checks but omitted the mobile shell.
+   // Check delivered bundles too; this is not a browser interaction test.
+   const site=join(frontend,'site');
+   for(const [suffix,marker] of [['.js','More sections'],['.css','section-sheet-overlay']]){
+    const asset=readdirSync(site,{recursive:true}).find(path=>
+     path.endsWith(suffix)&&readFileSync(join(site,path),'utf8').includes(marker));
+    assert.ok(asset,marker);
+    const response=await call(port,'/'+asset,m.hostname,jwt);
+    assert.equal(response.status,200,asset);
+    assert.ok((await response.text()).includes(marker),marker);
+   }
+   for(let part=0;part<=10;part++){
+    const name='fonts/OfficeColorEmoji-'+part+'.woff2';
+    const font=await call(port,'/'+name,m.hostname,jwt);
+    assert.equal(font.status,200,name);
+    assert.equal(font.headers.get('content-type'),'font/woff2');
+    assert.deepEqual(Buffer.from(await font.arrayBuffer()),readFileSync(new URL('../portal/app/static/'+name,import.meta.url)));
    }
    const origin='https://'+m.hostname;
    const client=createBrowserPortalControls({origin,storage:null,fetchImpl:async (path,init)=>{
