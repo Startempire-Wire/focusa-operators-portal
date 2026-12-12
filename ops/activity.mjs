@@ -105,7 +105,7 @@ export function activityReader(directory,manifest){
   }catch{return empty;}
  };
 }
-if(process.argv[1]&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
+if(process.argv[1]&&process.argv[1]!=='-'&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
  process.umask(0o077);
  const dir=process.argv[2];
  const {observer,manifest}=JSON.parse(readFileSync(join(dir,'install.json'),'utf8'));

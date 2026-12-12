@@ -46,6 +46,7 @@ with tempfile.TemporaryDirectory(dir=dest) as t:
     subprocess.run(['tar','--zstd','-xf',tmp/name,'-C',restored],check=True)
     if any(sha(restored/key)!=value for key,value in digest.items()):raise RuntimeError('Restore mismatch')
     for db in (restored/'installation/runtime').glob('*.sqlite'):verify(db)
+    subprocess.run(['node', restored/'release/ops/restore-check.mjs', restored],check=True,timeout=40)
     result=dest/name
     if result.exists():raise RuntimeError('Duplicate backup')
     (tmp/name).rename(result)

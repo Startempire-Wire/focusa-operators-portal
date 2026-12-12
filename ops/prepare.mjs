@@ -32,7 +32,7 @@ export function prepare(dir,frontend,manifest,commit) {
  const artifact=loadFrontendArtifact(frontend);
  return artifact.manifestSha256;
 }
-if(process.argv[1]&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
+if(process.argv[1]&&process.argv[1]!=='-'&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
  process.umask(0o077);
  const [, ,dir,commit]=process.argv;
  const frontend=resolve(import.meta.dirname,'../frontend');
