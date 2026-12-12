@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generateKeyPairSync,sign} from 'node:crypto';
+import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {once} from 'node:events';
+import {join} from 'node:path';
+import http from 'node:http';
+import {AccessIdentity,gateway} from './access.mjs';
+import {prepare} from './prepare.mjs';
+import {start} from './runtime.mjs';
+import {RuntimeObserver,activityReader} from './activity.mjs';
+import {createBrowserPortalControls} from '../portal/shared/portal-agent-controls.mjs';
+import {FRONTEND_ROUTES} from '../portal/packages/agent-setup/frontend-build.mjs';
+
+const keys=generateKeyPairSync('rsa',{modulusLength:2048});
+const load=async()=>[{...keys.publicKey.export({format:'jwk'}),kid:'test'}];
+const b64=x=>Buffer.from(JSON.stringify(x)).toString('base64url');
+const auth={issuer:'https://test.cloudflareaccess.com',aud:'a'.repeat(64),users:{'owner@example.test':'business-owner'}};
+function signed(overrides={}){
+ const now=Math.floor(Date.now()/1000);
+ const input=b64({alg:'RS256',kid:'test'})+'.'+b64({aud:[auth.aud],iss:auth.issuer,iat:now,exp:now+120,type:'app',sub:'fixture',email:'owner@example.test',...overrides});
+ return input+'.'+sign('RSA-SHA256',Buffer.from(input),keys.privateKey).toString('base64url');
+}
+test('only a valid application, principal and time window reach the actor',async()=>{
+ const identity=new AccessIdentity(auth,load);
+ assert.equal(await identity.resolve(signed()),'business-owner');
+ for(const v of [null,'broken',signed()+'x',signed({type:'service_token'}),signed({aud:['other']}),signed({exp:1}),signed({nbf:9999999999}),signed({email:'outsider@example.test'}),signed({iss:'https://other.example.test'})])assert.equal(await identity.resolve(v),null);
+});
+const observer=new RuntimeObserver({agent:'desk',installationId:'first',assistantName:'North',omit:['private']});
+function activity(){
+ const now=Date.now(),row={agentId:'desk',status:'running',hasActiveRun:true,updatedAt:now};
+ return observer.project({sessions:[{...row,key:'agent:desk:main'}, {...row,key:'agent:desk:subagent:1',label:'private work'}, {...row,key:'agent:other:subagent:1'}, {...row,key:'agent:desk:subagent:2',status:'done',hasActiveRun:false,parentSessionKey:'agent:desk:main'}]},
+ {jobs:[{id:'internal',agentId:'desk',enabled:true,name:'Daily review',payload:{kind:'agentTurn',message:'do not publish'},state:{lastRunAtMs:now-1000,lastRunStatus:'ok'}}]},now,
+ {requesterSessionKey:'agent:desk:main',active:[{sessionKey:'agent:desk:subagent:3',status:'running',startedAt:now}],recent:[{sessionKey:'agent:desk:subagent:2',status:'done',endedAt:now}]});
+}
+test('native sessions, active children and workflows stay distinct and are deduplicated',()=>{
+ const f=activity();assert.equal(f.workers.length,4);
+ assert.equal(f.workers.filter(w=>w.status==='running').length,2);
+ assert.equal(f.workers.filter(w=>w.kind==='sub-agent').length,2);
+ assert.doesNotMatch(JSON.stringify(f),/internal|private work|do not publish|agent:desk/);
+ assert.equal(observer.project({sessions:[]},null).state,'partial');
+ assert.throws(()=>observer.project(null,null));
+});
+function call(port,url,host,jwt,method='GET',extra={}){
+ return new Promise((resolve,reject)=>{
+  const req=http.request({host:'127.0.0.1',port,path:url,method,headers:{host,...(jwt?{'cf-access-jwt-assertion':jwt}:{}),...extra}},res=>{
+   const chunks=[];res.on('data',b=>chunks.push(b));res.on('end',()=>resolve(new Response(Buffer.concat(chunks),{status:res.statusCode,headers:res.headers})));
+  });req.on('error',reject);req.end();
+ });
+}
+test('two brands, real core, frontend, signed gateway and canonical read controls',async t=>{
+ const root=mkdtempSync(join(tmpdir(),'office-test-'));
+ t.after(()=>rmSync(root,{recursive:true,force:true}));
+ for(const id of ['first','second']){
+  const dir=join(root,id);mkdirSync(dir,{mode:0o700});mkdirSync(join(dir,'feed'),{mode:0o700});
+  const f=activity(),path=join(dir,'feed/activity.json');writeFileSync(path,JSON.stringify(f));
+  const m=JSON.parse(readFileSync(new URL('../portal/packages/agent-setup/examples/general-services.json',import.meta.url)));
+  m.installationId=id;m.hostname=id+'.example.test';m.business.name=id+' Company';m.branding.portalName=id+' Office';m.business.assistantName=id+' assistant';
+  const frontend=join(dir,'frontend'),digest=prepare(dir,frontend,m,'a'.repeat(40));
+  const config={manifest:m,auth:{...auth,aud:(id==='first'?'a':'b').repeat(64)},port:0};
+  const api=await start(dir,config,frontend,digest);
+  const server=gateway(config,api,new AccessIdentity(config.auth,load));
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+  const port=server.address().port,jwt=signed({aud:[config.auth.aud]});
+  try{
+   assert.equal((await call(port,'/today',m.hostname,null,'GET',{'x-portal-actor':'business-owner'})).status,403);
+   assert.equal((await call(port,'/today','foreign.test',jwt)).status,403);
+   assert.equal((await call(port,'/api/core/shutdown',m.hostname,jwt,'POST')).status,404);
+   assert.equal((await call(port,'/api/chat/portal-settings',m.hostname,jwt,'POST')).status,403);
+   if(id==='second')assert.equal((await call(port,'/api/chat/business',m.hostname,signed())).status,403);
+   for(const path of FRONTEND_ROUTES){
+    const res=await call(port,path.replace('[ref]','sample'),m.hostname,jwt);
+    assert.equal(res.status,200,path);assert.match(res.headers.get('content-type'),/html/);
+    if(path==='/today')assert.match(await res.text(),/Bots &amp; workflows/);
+   }
+   const origin='https://'+m.hostname;
+   const client=createBrowserPortalControls({origin,storage:null,fetchImpl:async (path,init)=>{
+    const u=new URL(path,origin);assert.equal(u.origin,origin);
+    return call(port,u.pathname+u.search,m.hostname,jwt,init?.method||'GET',Object.fromEntries(new Headers(init?.headers)));
+   }});
+   const read=async name=>(await client.execute(name,{})).result;
+   const settings=await read('settings.read');assert.equal(settings.settings.portalName,m.branding.portalName);
+   assert.equal(settings.settings.assistantName,m.business.assistantName);
+   const business=await read('business.portfolio.read'),catalog=await read('workforce.catalog.read');
+   assert.equal(business.saveScope,settings.saveScope);assert.equal(business.activity.workers.length,id==='first'?4:0);
+   assert.equal(catalog.workspaces.length,id==='first'?4:0);assert.equal(catalog.canAssign,false);
+   assert.ok(business.records.recordCoverage.message&&Array.isArray(business.records.office.sources));
+   f.checkedAt=new Date(Date.now()-170000).toISOString();writeFileSync(path,JSON.stringify(f));
+   const expired=(await read('business.portfolio.read')).activity;
+   assert.equal(expired.workers.length,0);assert.equal(expired.state,id==='first'?'stale':'unavailable');
+  }finally{server.close();await api.close();}
+ }
+});
