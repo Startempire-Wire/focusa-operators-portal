@@ -22,10 +22,7 @@ export function validateManifest(v){
  shape(v.business,['name','assistantName','introduction','locale','timeZone'],'invalid_business_fields');
  if(!Object.values(v.business).every(x=>text(x)))fail('invalid_business_text');
  try{new Intl.DateTimeFormat(v.business.locale,{timeZone:v.business.timeZone});}catch{fail('invalid_business_clock');}
- const named=Object.hasOwn(v.branding??{},'portalName');
- shape(v.branding,named?['accentColor','portalName']:['accentColor'],'invalid_branding_fields');
- if(named&&!text(v.branding.portalName,72))fail('invalid_portal_name');
- if(typeof v.branding.accentColor!=='string'||!/^#[a-f0-9]{6}$/i.test(v.branding.accentColor))fail('invalid_brand_color');
+ shape(v.branding,['accentColor'],'invalid_branding_fields');if(typeof v.branding.accentColor!=='string'||!/^#[a-f0-9]{6}$/i.test(v.branding.accentColor))fail('invalid_brand_color');
  shape(v.access,['ownerActors','viewerActors'],'invalid_access_fields');
  for(const key of ['ownerActors','viewerActors'])if(!Array.isArray(v.access[key])||v.access[key].length>30||v.access[key].some(x=>!actor(x))||new Set(v.access[key]).size!==v.access[key].length)fail('invalid_actor_bindings');
  if(!v.access.ownerActors.length||v.access.ownerActors.some(x=>v.access.viewerActors.includes(x)))fail('explicit_nonoverlapping_owner_bindings_required');
@@ -45,7 +42,7 @@ export function plan(manifest){const m=validateManifest(manifest);return {kitVer
 const htmlEscape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 export function bundleFiles(manifest,directory){
  const m=validateManifest(manifest),origin='https://'+m.hostname,stateRoot=join(resolve(directory),'state');
- const publicProfile={portalName:m.branding.portalName??'Focusa Operators Portal',businessName:m.business.name,assistantName:m.business.assistantName,tagline:m.business.introduction,logo:'/icons/office.svg',locale:m.business.locale,timeZone:m.business.timeZone,accentColor:m.branding.accentColor,links:[]};
+ const publicProfile={portalName:'Focusa Operators Portal',businessName:m.business.name,assistantName:m.business.assistantName,tagline:m.business.introduction,logo:'/icons/office.svg',locale:m.business.locale,timeZone:m.business.timeZone,accentColor:m.branding.accentColor,links:[]};
  const protectedInstallation={schema:1,installationId:m.installationId,publicOrigin:origin,stateRoot,ownerActors:m.access.ownerActors,viewerActors:m.access.viewerActors,sourceBinding:null,selectedModules:m.modules,industryPack:m.industryPack,releaseDigest:m.releaseDigest,credentialsConfigured:false,deployed:false};
  const skill=readFileSync(new URL('./skills/portable-portal-setup/SKILL.md',import.meta.url),'utf8');
  return {
