@@ -1,3 +1,4 @@
+import {realpathSync} from "node:fs";
 import { parseEnv } from "node:util";
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -40,7 +41,7 @@ export async function refresh(config){
  }});
  return reader.read(c.actor);
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+if(process.argv[1]&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
  process.umask(0o077);
  const config=JSON.parse(readFileSync(join(process.argv[2],'install.json'),'utf8'));
  const report=await refresh(config);

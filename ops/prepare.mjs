@@ -1,3 +1,4 @@
+import {realpathSync} from "node:fs";
 import { initialize } from '../portal/packages/agent-setup/portal-setup.mjs';
 import { FRONTEND_ROUTES,loadFrontendArtifact } from '../portal/packages/agent-setup/frontend-build.mjs';
 import { createHash } from 'node:crypto';
@@ -31,7 +32,7 @@ export function prepare(dir,frontend,manifest,commit) {
  const artifact=loadFrontendArtifact(frontend);
  return artifact.manifestSha256;
 }
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+if(process.argv[1]&&pathToFileURL(realpathSync(process.argv[1])).href===import.meta.url){
  process.umask(0o077);
  const [, ,dir,commit]=process.argv;
  const frontend=resolve(import.meta.dirname,'../frontend');

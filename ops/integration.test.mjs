@@ -92,3 +92,16 @@ test('two brands, real core, frontend, signed gateway and canonical read control
   }finally{server.close();await api.close();}
  }
 });
+
+test('scheduled entrypoints actually execute through the live release symlink',async t=>{
+ const {symlinkSync}=await import('node:fs');
+ const {spawnSync}=await import('node:child_process');
+ const dir=mkdtempSync(join(tmpdir(),'launch-test-')); t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ symlinkSync(import.meta.dirname,join(dir,'live'));
+ for(const target of ['activity','calendar','prepare']){
+  // An intentionally absent setup must fail, never silently skip the main entry point.
+  const child=spawnSync(process.execPath,[join(dir,'live',target+'.mjs'),join(dir,'absent')],{encoding:'utf8',env:{}});
+  assert.notEqual(child.status,0);
+  assert.match(child.stderr,/install\.json/);
+ }
+});
