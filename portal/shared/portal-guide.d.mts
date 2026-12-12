@@ -1,0 +1,13 @@
+import type{GuideBlock}from'./portal-guide-blocks.mjs';
+export type{GuideBlock}from'./portal-guide-blocks.mjs';
+export type PortalGuideSection={id:string;title:string;kind:'paragraphs'|'steps'|'checklist';body:string[];blocks?:GuideBlock[]};
+export type PortalGuide={mode:'configured'|'legacy';title:string;intro:string;sections:PortalGuideSection[]};
+export type GuideBrandNames={portalName?:string;assistantName?:string;businessName?:string};
+export const GUIDE_PLACEHOLDERS:readonly string[];
+export const GUIDE_SECTION_KINDS:readonly PortalGuideSection['kind'][];
+export const DEFAULT_GUIDE:Readonly<{mode:'configured';title:string;intro:string;sections:readonly Readonly<{id:string;title:string;kind:PortalGuideSection['kind'];body:readonly string[];blocks?:readonly GuideBlock[]}>[]}>;
+export function validatePortalGuide(value:unknown):PortalGuide;
+export function portalDisplayName(profile?:GuideBrandNames):string;
+export function guideBrandNames(profile?:GuideBrandNames):Required<GuideBrandNames>;
+export function interpolateGuideText(value:string,profile?:GuideBrandNames):string;
+export function renderPortalGuide(value?:unknown,profile?:GuideBrandNames):PortalGuide;

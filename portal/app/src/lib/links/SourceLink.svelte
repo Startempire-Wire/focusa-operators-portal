@@ -1,0 +1,11 @@
+<script lang="ts">
+ import{FileText,File,Globe,ArrowUpRight}from'@lucide/svelte';
+ import{documentLink}from'./document-link';
+ let{href,label,mediaType,fileName,service,portalOrigin=''}:{href:string;label:string;mediaType?:string;fileName?:string;service?:string;portalOrigin?:string}=$props();
+ const link=$derived(documentLink({href,mediaType,fileName,service},portalOrigin));
+ const assets:Record<string,string>={excel:'/icons/files/excel.svg',pdf:'/icons/files/pdf.svg','google-docs':'/icons/files/google-docs.png','google-sheets':'/icons/files/google-sheets.png'};
+</script>
+{#if link}<a class="source-link" href={link.href} target={link.external?'_blank':undefined} rel={link.external?'noopener noreferrer':undefined} aria-label={`${label} · ${link.label}${link.external?' · opens in a new tab':''}`} title={`${link.label}${link.external?' · Opens in a new tab':''}`}><span class="file-mark" class:excel={link.kind==='excel'} class:pdf={link.kind==='pdf'} class:google={link.kind.startsWith('google-')} aria-hidden="true">{#if assets[link.kind]}<img src={assets[link.kind]} width="16" height="16" alt=""/>{:else if link.kind==='word'}<FileText size={17}/>{:else if link.kind==='website'}<Globe size={17}/>{:else}<File size={17}/>{/if}</span><span class="link-label">{label}</span>{#if link.external}<ArrowUpRight size={14} class="external-mark" aria-hidden="true"/>{/if}</a>{:else}<span class="source-label">{label}</span>{/if}
+<style>
+ .source-link{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;max-width:100%;color:var(--accent);font-size:inherit;text-decoration:none;line-height:1.45;border-radius:.3rem}.source-link:hover .link-label{text-decoration:underline;text-underline-offset:.18em}.source-link:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.link-label{min-width:0;overflow-wrap:anywhere}.file-mark{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:24px;border-radius:.3rem;color:var(--muted)}.file-mark.excel{background:#176a42}.file-mark.pdf{background:#a12630}.file-mark.excel img,.file-mark.pdf img{filter:brightness(0) invert(1)}.file-mark.google{background:#fff;border:1px solid #d9dee6}.file-mark img{display:block;object-fit:contain}.source-link :global(.external-mark){flex:none;opacity:.7}.source-label{color:var(--muted)}
+</style>

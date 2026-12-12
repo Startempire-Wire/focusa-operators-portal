@@ -1,0 +1,30 @@
+[
+  {
+    "name": "excel",
+    "source": "https://raw.githubusercontent.com/twbs/icons/v1.13.1/icons/file-earmark-excel-fill.svg",
+    "license": "MIT",
+    "sha256": "54e979091ec955de55b20ec022fbd428e02ad26664ec4b44b84939ea0c344b7d",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "name": "pdf",
+    "source": "https://raw.githubusercontent.com/twbs/icons/v1.13.1/icons/file-earmark-pdf-fill.svg",
+    "license": "MIT",
+    "sha256": "c511b89dd78df5daf07daeacbb695f56bce8470147332cb27d3ff8631bdb5672",
+    "contentType": "image/svg+xml"
+  },
+  {
+    "name": "google-docs",
+    "source": "https://drive-thirdparty.googleusercontent.com/16/type/application/vnd.google-apps.document",
+    "license": "Google product identification",
+    "sha256": "9b4275a7356944ba0646f18e4418de2ac0ca0e51c41aa4aad8bf3f302b522dbc",
+    "contentType": "image/png"
+  },
+  {
+    "name": "google-sheets",
+    "source": "https://drive-thirdparty.googleusercontent.com/16/type/application/vnd.google-apps.spreadsheet",
+    "license": "Google product identification",
+    "sha256": "5389e61d7450a1a1a4aadefdc23f50c15fe6793f53732a04d6f91b415190d863",
+    "contentType": "image/png"
+  }
+]

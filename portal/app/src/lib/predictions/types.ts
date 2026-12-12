@@ -1,0 +1,6 @@
+export type ForecastFact = {label:string;reference:string;observedAt:string};
+export type ForecastOutcome = {sequence:number;result:'yes'|'no'|'not-clear'|'disputed';summary:string;observedAt:string;evidence:ForecastFact[];recordedAt:string};
+export type ForecastHelpfulness = {sequence:number;rating:number;comment?:string;recordedAt:string};
+export type Forecast = {id:string;seriesId:string;version:number;replacesId?:string;target:string;checkDate:string;probability:number;recommendedAction:string;why:string;sourceFacts:ForecastFact[];issueTime:string;authorLabel:string;origin:string;outcomes:ForecastOutcome[];latestOutcome:ForecastOutcome|null;helpfulness:ForecastHelpfulness[];brierScore:number|null};
+export type ForecastSnapshot = {schema:string;installationId:string;predictions:Forecast[];eventCursor:number;appliedSequence?:number;duplicate?:boolean;checkedAt:string;origin:string;canRateHelpfulness:boolean;canRecordOutcome:boolean;accuracy:{scoredCount:number;meanBrierScore:number|null;qualifier:string;buckets:{lower:number;upper:number;count:number;meanProbability:number|null;observedRate:number|null}[]}};
+export type RateForecastHelpfulness = (predictionId:string,input:{rating:number;comment?:string},requestId:string)=>Promise<ForecastSnapshot>;

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "google-calendar",
+    "label": "Google Calendar",
+    "path": "/icons/providers/google-calendar.webp",
+    "source": "https://www.gstatic.com/marketing-cms/assets/images/74/54/3480401a4bfa8d9ba2538f9c5730/calendar.webp=s80-fcrop64=1,00000000ffffffff-rw",
+    "sha256": "0e3d6e615064316aef5a61e982def6ded1ec6e17040e82564702954d861eb618",
+    "contentType": "image/webp",
+    "usage": "Google-approved artwork for product identification in relevant source navigation; unchanged artwork, not a partnership/endorsement claim.",
+    "guidance": "https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/",
+    "directory": "https://about.google/brand-resource-center/products-and-services/",
+    "license": "Google brand usage guidelines; not an open-source software license",
+    "reviewedAt": "2026-11-28"
+  },
+  {
+    "id": "gmail",
+    "label": "Gmail",
+    "path": "/icons/providers/gmail.webp",
+    "source": "https://www.gstatic.com/marketing-cms/assets/images/60/db/3a25579a4b0d87c2a1bfa95c609d/gmail.webp=s80-fcrop64=1,00000000ffffffff-rw",
+    "sha256": "3f61e2b648155f1921641df79ac90acb6d917784d89cd57dc6d9b7a6730a7603",
+    "contentType": "image/webp",
+    "usage": "Google-approved artwork for product identification in relevant source navigation; unchanged artwork, not a partnership/endorsement claim.",
+    "guidance": "https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/",
+    "directory": "https://about.google/brand-resource-center/products-and-services/",
+    "license": "Google brand usage guidelines; not an open-source software license",
+    "reviewedAt": "2026-11-28"
+  },
+  {
+    "id": "google-drive",
+    "label": "Google Drive",
+    "path": "/icons/providers/google-drive.webp",
+    "source": "https://www.gstatic.com/marketing-cms/assets/images/a1/a6/49e0b7d9453b9b2a56526c0df3ff/drive.webp=s80-fcrop64=1,00000000ffffffff-rw",
+    "sha256": "0706f3290c123c98f9056251dfa9d4c774d40aa696eee0aa640cc0bd708b54f9",
+    "contentType": "image/webp",
+    "usage": "Google-approved artwork for product identification in relevant source navigation; unchanged artwork, not a partnership/endorsement claim.",
+    "guidance": "https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/",
+    "directory": "https://about.google/brand-resource-center/products-and-services/",
+    "license": "Google brand usage guidelines; not an open-source software license",
+    "reviewedAt": "2026-11-28"
+  }
+]

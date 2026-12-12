@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "installationId": "example-office",
+  "hostname": "office.example.test",
+  "business": {
+    "name": "Example business",
+    "assistantName": "Office assistant",
+    "introduction": "Your business office",
+    "locale": "en-US",
+    "timeZone": "America/Los_Angeles"
+  },
+  "branding": { "accentColor": "#09654f" },
+  "access": { "ownerActors": ["business-owner"], "viewerActors": [] },
+  "modules": ["office", "cms", "reports", "booking", "documents"],
+  "industryPack": "general-services",
+  "releaseDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}

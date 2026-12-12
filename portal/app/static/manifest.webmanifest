@@ -1,0 +1,19 @@
+{
+  "name": "Focusa Operators Portal",
+  "short_name": "Operators Portal",
+  "id": "/",
+  "description": "A private business workspace. Open the signed-in office for your saved business identity.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7fa",
+  "theme_color": "#374151",
+  "icons": [
+    {
+      "src": "/icons/office.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

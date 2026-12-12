@@ -1,0 +1,46 @@
+{
+  "upstreamTreeSha": "23daf0e26e65e247e49a18b9757b19c4f95437e0",
+  "files": [
+    {
+      "path": "src/lib/components/ui/card/card-action.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card-action.svelte",
+      "sha256": "032220a0e351eac68b77e4cedf938597376703f1a95648a615306b0a648d2851"
+    },
+    {
+      "path": "src/lib/components/ui/card/card-content.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card-content.svelte",
+      "sha256": "1fc6e4e49eb6cd16ce76e66d1015fe72503a8538bc8e602326a3f5130ffd8a33"
+    },
+    {
+      "path": "src/lib/components/ui/card/card-description.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card-description.svelte",
+      "sha256": "c51e61a11c7b87e3da6b06eb953e7bfffe0388f7721795bfc207c8bea0aabbd3"
+    },
+    {
+      "path": "src/lib/components/ui/card/card-footer.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card-footer.svelte",
+      "sha256": "9242ce73ae1fdf89f2dc30c42302e928ae6bf1dfecd18df1c08e1958afb71161"
+    },
+    {
+      "path": "src/lib/components/ui/card/card-header.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card-header.svelte",
+      "sha256": "5c15cab4b41f19e406b86a46d767dc7d38936c5870a64707a633f515f59a5215"
+    },
+    {
+      "path": "src/lib/components/ui/card/card-title.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card-title.svelte",
+      "sha256": "5deb7cebbb6cb224a4dd62dcf61468ee39094497df2b186210d7e1a36096ac02"
+    },
+    {
+      "path": "src/lib/components/ui/card/card.svelte",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/card.svelte",
+      "sha256": "263baa411cacfe098ba631ff8696aa02a9134ff40094b56caaf4800de7bfad0b"
+    },
+    {
+      "path": "src/lib/components/ui/card/index.ts",
+      "upstream": "https://raw.githubusercontent.com/huntabyte/shadcn-svelte/main/docs/src/lib/registry/ui/card/index.ts",
+      "sha256": "41b4e0bf782f5e2bbed1863de169ad9f623b47a73f9fc57ba6776779e4be9edb"
+    }
+  ],
+  "scope": "Unmodified upstream Card component sources. Nova styling is adapted separately."
+}

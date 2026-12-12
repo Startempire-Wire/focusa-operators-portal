@@ -1,0 +1,22 @@
+/** Pure read-only calculation contracts. Runtime validation remains mandatory. */
+export type ForecastScope={installationId:string;entityId:string;accountId:string;currency:string;minorDigits:number};
+export type Coverage={complete:boolean;from:string;to:string;checkedAt:string;sourceRefs:string[];basis?:string};
+export type ScopedDataset={scope:ForecastScope;coverage:Coverage;[field:string]:unknown};
+export type ForecastReportId='cash-reconciliation'|'cash-13-weeks'|'receivable-aging'|'collection-plan'|'recurring-cover'|'revenue-collections-trend'|'work-capacity'|'deadline-pressure'|'appointment-demand'|'margin-seasonal';
+export type ForecastDefinition={id:ForecastReportId;label:string;inputs:readonly string[];kind:'calculation'|'scenario'|'baseline';authority:'read-only';probability:null};
+export type ForecastReport=ForecastDefinition&{status:'supported';asOf:string;scope:ForecastScope;sources:({input:string}&Coverage)[];data:Record<string,unknown>;qualifier:string};
+export type ForecastPack={schema:'portable-business-forecast-pack.v1';asOf:string;scope:ForecastScope;reports:ForecastReport[];supportedCount:number;selection:{preferredReportIds:ForecastReportId[];selectedIds:ForecastReportId[]};unavailable:{id:ForecastReportId;label:string;status:'not-supported';reason:string;value:null}[];authority:'read-only';focusaAuthority:false};
+export const BUSINESS_FORECAST_REPORTS:readonly ForecastDefinition[];
+export function minor(value:string):bigint;
+export function roundRatio(numerator:bigint|string,denominator:bigint|string):bigint;
+export function decimalToMinor(value:string,digits:number):string;
+export function formatMinor(value:string,scope:Pick<ForecastScope,'currency'|'minorDigits'>,locale?:string):string;
+export function reconcileCash(input:ScopedDataset,scope:ForecastScope,asOf:number):Record<string,unknown>;
+export function cash13Weeks(input:ScopedDataset,scope:ForecastScope,asOf:number):Record<string,unknown>;
+export function ageReceivables(input:ScopedDataset,scope:ForecastScope,asOf:number):Record<string,unknown>;
+export function collectionPlan(input:ScopedDataset,scope:ForecastScope,asOf:number):Record<string,unknown>;
+export function recurringCover(input:ScopedDataset,scope:ForecastScope,asOf:number):Record<string,unknown>;
+export function forecastSeries(input:ScopedDataset,scope:ForecastScope,asOf:number,options?:{seasonal?:boolean}):Record<string,unknown>;
+export function workload(input:ScopedDataset,scope:ForecastScope,asOf:number,options?:{deadlines?:boolean}):Record<string,unknown>;
+export function margin(input:ScopedDataset,scope:ForecastScope,asOf:number):Record<string,unknown>;
+export function buildForecastReports(options:{scope:ForecastScope;asOf:string;inputs?:Record<string,ScopedDataset>;limit?:number;preferredReportIds?:ForecastReportId[]}):ForecastPack;

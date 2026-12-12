@@ -1,5 +1,8 @@
 # Focusa Operators Portal
 
+> **Current product:** [portable application](portal/) · [operations and recovery](ops/) · [inventory, gaps and priorities](docs/operators-portal-product-audit.md).
+> Use `portal/` and `ops/` as the single source for new releases. The root-level app and its original instructions below are historical. Never deploy the older root app over the current product. Installation data stays outside Git.
+
 Private IP. Portable, white-label operator portal PWA for clients.
 
 This is the standalone portal Sovereign Wirebot boxes can run without any connection to Sir V3's hosted service version. Part of the Focusa operator setup. Offered now, price rises as updater and white-label releases land.

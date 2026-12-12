@@ -1,0 +1,39 @@
+{
+  "schema": "portal-source-verification.v1",
+  "date": "2026-12-12",
+  "productVersion": "0.2.0-dev.1",
+  "sourceTests": {
+    "passed": 487,
+    "failed": 0
+  },
+  "uiCompilerSsrTests": {
+    "passed": 13,
+    "failed": 0
+  },
+  "sourceParityTests": {
+    "passed": 7,
+    "failed": 0,
+    "includedInSourceSuite": true
+  },
+  "typeChecks": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "frontendBuild": "passed",
+  "independentReviewRegressions": {
+    "passed": 8,
+    "failed": 0,
+    "includedInSourceSuite": true
+  },
+  "deployedModulesSourceAccounted": 110,
+  "retainedSourceRoutes": 25,
+  "browserAcceptance": {
+    "state": "unverified",
+    "reason": "cloud-engine-private-address-policy",
+    "renderedChecksPerformed": 0,
+    "securityConfigurationChanged": false
+  },
+  "customerDataCredentialsBundled": false,
+  "productionDeploymentChanged": false,
+  "distributionArchiveCreated": false
+}

@@ -1,0 +1,29 @@
+# Portable Looking ahead — actual evidence, separate forecasts
+
+## Ownership and scope
+
+This source-only T03/T06/T08/T12/T16 increment reuses the existing canonical business-record owner. The shared `outlook.evidence.read` SDK operation performs one admitted `records.read` transport and derives `portal-outlook-evidence.v1`. It adds no backend owner, provider call, source refresh, discovery, Focusa binding/write, financial calculation, new role, scheduler or forecast. The original preparation/source-review classification and dates are preserved; preparation never becomes proof of completed work.
+
+The parent supplied four reviewed generic source artifacts inside this neutral worktree. This work reviewed/adapted those artifacts using only this repository. No native private binding, current client receipt or customer records are imported. Source-origin fingerprints record these as reviewed product-source additions, without claiming new original extraction provenance.
+
+## Operation and authority
+
+Input is `{}` or an optional integer `horizonDays` in `7`, `30`, `90`; default `30`. Extra fields, actor/tenant/source overrides and invalid windows fail before transport. UI, private CLI, ordinary browser bridge and feature-detected optional WebMCP use the same typed catalog and projection. The underlying API remains `GET /api/chat/business`, returning the canonical records DTO. The DTO must retain the admitted actor-bound opaque `saveScope` (64 lowercase hexadecimal characters), unchanged. It is continuity metadata, never a permission or role grant. Installation/actor admission and strict records shape checks happen before deriving evidence; denied, foreign and malformed responses cannot become a partial successful readiness view.
+
+The read is bounded to 40 source checks, eight source reviews, four notes per review and 12 dated appointments in the selected future window. Exact duplicate appointments collapse; conflicting duplicates fail. Every bound has an explicit omitted count: `sourceCount/sourcesOmitted`, `reviewsInSnapshot/reviewsOmitted`, `notesInReview/notesOmitted`, and `commitmentsInWindow/commitmentsOmitted`. The wider coverage remains explicitly incomplete even when all bounded lists are empty. Canonical note and appointment titles up to 500 characters are preserved in full, not rejected or silently truncated at the presentation layer. Original observation dates are not replaced by screen-read time. Expired, missing or future source checks cannot become fresh evidence. Unsafe or credential/signed source links are omitted, not fetched.
+
+## Owner surface
+
+`/today` retains its existing welcome and board. A compact accessible Overview / Looking ahead link switch selects `/today?view=outlook`, with browser history/deep links and `aria-current`. The fixed nine-entry CMS menu and `/strategy` Records alias remain unchanged. The Outlook route uses the same shell/profile locale/timeZone and shows evidence before separate forecast content in `ConnectedPredictions`.
+
+Evidence owns the page h1 “Looking ahead”. Forecast sections remain subordinate. Changing horizon states which previous window is actually displayed until the new read succeeds. A failed refresh may retain earlier dated evidence only with a prominent latest-check-unconfirmed qualification; it does not relabel old source states as fresh. Every successful refresh compares both `installationId` and `saveScope` before applying any horizon result, including superseded-window reads. Same-installation account/role drift, malformed scope, foreign installation or unauthorized responses clear prior evidence rather than retaining another scope’s data. Shared semantic updates are reused and concurrent refreshes coalesce; no polling loop is added. Unmount aborts the read. Source anchors preserve original access requirements and do not prove service availability.
+
+## Verification and remaining acceptance
+
+Focused offline projection/SDK/CLI/browser-bridge/fake-WebMCP tests cover two unrelated synthetic installations, denied/foreign scope, malformed and ambiguous rows, default/invalid horizons, actual source dates, omitted counts, future/stale/unknown times, credential-shaped URLs, cancellation and a disconnected no-data baseline. Clean frontend import selection includes the shared projection/declaration and the supported query-route state alias; no previous client fallback is selected.
+
+Prior integration baseline: **217 tests passed, 0 failed**; Svelte check **0 errors, 0 warnings**; static export completed. The first export correctly rejected direct query-parameter access during prerendering; the view selection now uses the supported browser guard, leaving the prerendered default board intact. Source/import/provenance and two-installation fixture checks pass. No cloud browser was used for this slice. The earlier 51 Network-component visual cycles do **not** count for this page. Parent owns native integration and independent intended-actor browser testing, including 50 reasoned visual cycles if claimed for this page. Real source assignments, calendar completeness, physical-device behavior, actual browser WebMCP support, canonical Focusa writes and Engineer design acceptance remain separate open gates. No deployment, packaging or remote push occurs here.
+
+Rollback is the source commit reversal only; no runtime state was changed and no business action requires replay.
+
+Independent acceptance found and corrected the former 240-character note/appointment limit and missing actor-bound outlook scope. Focused follow-up: **15 tests passed, 0 failed**, including exact 500-character original titles, malformed required scope and same-installation changed-scope rejection. Final follow-up checks: **220 tests passed, 0 failed**; Svelte **0 errors, 0 warnings**; static export completed. No new browser or runtime acceptance follows from this correction.

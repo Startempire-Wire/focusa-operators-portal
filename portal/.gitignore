@@ -1,0 +1,22 @@
+node_modules
+app/node_modules
+app/.svelte-kit/
+app/build/
+app/.cache/
+app/static/software.json
+app/static/third-party-licenses/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.private.json
+*.private.jsonl
+.env
+.env.*
+coverage/
+
+# Native development binding and task state are installation-local, not product payload.
+.focusa/
+.focusa-project.json
+.focusa-project.json.backup-*
+.focusa-bootstrap.lock
+.beads/

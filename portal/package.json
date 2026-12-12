@@ -1,0 +1,21 @@
+{
+  "name": "focusa-operators-portal",
+  "version": "0.2.0-dev.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs server/scoped-report-reader.test.mjs server/business-insights.test.mjs server/business-insight-card-source.test.mjs server/portal-guide*.test.mjs shared/*.test.mjs packages/agent-setup/portal-control.test.mjs packages/agent-setup/core-service.test.mjs packages/agent-setup/core-runtime-parity.test.mjs packages/agent-setup/core-service.compatibility.test.mjs packages/agent-setup/governance-read-proof.test.mjs server/native-workforce-adapter.test.mjs server/native-business-bootstrap.test.mjs server/worker-session-controls.test.mjs server/native-codex-worker-source.test.mjs server/native-codex-worker-activity.test.mjs server/workforce-workspaces.test.mjs packages/agent-setup/core-service.workforce-sources.test.mjs server/workforce-service.test.mjs server/workforce-object-model.test.mjs server/workforce-installation-adapters.test.mjs",
+    "check": "npm --prefix app run check",
+    "build": "npm --prefix app run build",
+    "test:ui": "node --test app/src/lib/utilities/guide-view.test.mjs app/src/lib/shell/portal-title-bar.test.mjs app/src/lib/business/bot-workspace-render.test.mjs",
+    "test:parity": "node --test tests/deployed-source-coverage.test.mjs tests/portable-full-runtime.test.mjs"
+  },
+  "exports": {
+    ".": "./index.mjs",
+    "./server/*": "./server/*",
+    "./shared/*": "./shared/*"
+  }
+}

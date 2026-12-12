@@ -1,0 +1,1161 @@
+{
+  "schema": "portal-deployed-source-coverage.v1",
+  "product": "Focusa Operators Portal",
+  "productVersion": "0.2.0-dev.1",
+  "observedDate": "2026-12-12",
+  "baselineFrontendVersion": "ui-e995cba48c20cabeef4a",
+  "upstreamDoctrineRevision": "e344178075fa1132c54358ebc0b942038fe5ba74",
+  "coverage": {
+    "deployedLiteralImportModules": 110,
+    "sourceAccountedModules": 110,
+    "unaccountedModules": 0,
+    "limits": [
+      "Static/literal live service import closure; configured external engines remain external dependency owners.",
+      "The deployment was observed, not changed. Refactors are source-accounted, not byte-identical or live replacement acceptance.",
+      "Customer data, accounts, permissions, credentials and runtime configuration are intentionally not shipped."
+    ]
+  },
+  "modules": [
+    {
+      "deployedModule": "live-chat/admin-network-collector.mjs",
+      "observedSha256": "dfe71b7a60cf276eedb8b94e0149d0ff69217aa383626c4e637b6cfda55f110c",
+      "implementation": [
+        "server/admin-network-collector.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/admin-network-topology.mjs",
+      "observedSha256": "71856dedfb3645a8c96ea15f61c0ff644fcc729d7d716df9175a2e0a54974049",
+      "implementation": [
+        "server/admin-network-topology.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/admin-network-view.mjs",
+      "observedSha256": "b0cf85f684452bf74643e8deee29394b442172b2243c3c018d3f1b295e5319dd",
+      "implementation": [
+        "server/admin-network-view.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/archive-outlook-source.mjs",
+      "observedSha256": "682f8964735c373892c426520ad63d01f2f7921bcbf2135081b10b3c9d92743c",
+      "implementation": [
+        "server/archive-outlook-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-feed.mjs",
+      "observedSha256": "b5be447a633f8b700efe83a8c03ba92e9f406188f46358c3eea18d458b186426",
+      "implementation": [
+        "server/business-feed.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-insight-card-source.mjs",
+      "observedSha256": "3982505620fc0b34f2a8bd9fecff4c0d6da134df0c644b6b4df4ac990e954d67",
+      "implementation": [
+        "server/business-insight-card-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-insights.mjs",
+      "observedSha256": "42c00fec4e689cea677365ef6e0dadfa6f54b144f7e073acfcfeb5d2fe4f8df3",
+      "implementation": [
+        "server/business-insights.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-office-sources.mjs",
+      "observedSha256": "25dcdfb72a8ceae3b96def7e17e1acb437778128bf9024be65df64d470a980c7",
+      "implementation": [
+        "server/portable-business-sources.mjs",
+        "server/business-source-normalizers.mjs",
+        "server/client-projection.mjs",
+        "server/source-owner-adapters.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-outlook-source.mjs",
+      "observedSha256": "0f8b58571b5eb7f43f708fca3a81b736e3910d08bf84e00404c6fd5e8ed95bdf",
+      "implementation": [
+        "server/business-outlook-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-records-view.mjs",
+      "observedSha256": "f7282f1fe8ee5a3cd1bc8ff02c6f895fc2daea2356efed98c59fb6be02a6100f",
+      "implementation": [
+        "server/business-records-view.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-reports.mjs",
+      "observedSha256": "5d66e088aa6c2c49110dbecd88bc823f194c9674c3c69762841cd0297ac90d3a",
+      "implementation": [
+        "server/published-report-card-reader.mjs",
+        "server/scoped-report-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-request-projection.mjs",
+      "observedSha256": "0c82e820f849a764def1136c8fa461564e17a0fb100d0ebd3ec4b0627cc1acee",
+      "implementation": [
+        "server/business-request-projection.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-source-bindings.mjs",
+      "observedSha256": "c8eb1a05756cddb2c12fb21cb390911a52321fdf43521c3f92e149bddb12f61f",
+      "implementation": [
+        "server/business-source-bindings.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-source-normalizers.mjs",
+      "observedSha256": "9be1cf23b534a750ad579e3f8cdb32835ee0cf8471ebf377a1eea559fdf65df7",
+      "implementation": [
+        "server/business-source-normalizers.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-widget-board-http.mjs",
+      "observedSha256": "274beb8dfbe37489b48fe2cebfcdfb8a9299ac4b087968930d5c9e5f6a1df531",
+      "implementation": [
+        "server/business-widget-board-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-widget-board.mjs",
+      "observedSha256": "b64748331a58441b8456bff82d4c47c4ecdf9cff3dda1b13509366ea0a7b9e6f",
+      "implementation": [
+        "server/business-widget-board.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/business-widget-cached-sources.mjs",
+      "observedSha256": "7763ed86520389ea6c9745e1b1b6f7d33dc203db1bd27f8d102a3c8acde246a1",
+      "implementation": [
+        "server/business-widget-cached-sources.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/calendar-recovery-probe.mjs",
+      "observedSha256": "dfe39629121c84fbf6adb55a2d2d09378154065479a4a080884f4ab0d27c375e",
+      "implementation": [
+        "server/calendar-recovery-probe.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/chat-recovery.mjs",
+      "observedSha256": "f6f20e6165bc6c67c8c3a553dd277ef2a532fc7a61119d2dd498c18c165f5849",
+      "implementation": [
+        "server/chat-recovery.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/chat-server.mjs",
+      "observedSha256": "440a9530cc915db48b17d7bcf18e1f6a6e6abe594b97799bbe8930e71b457a4e",
+      "implementation": [
+        "server/chat-server.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/client-projection.mjs",
+      "observedSha256": "5832ba81195b44a2c7bc8753b7acbd0c13239a58d125dfa653840c7894647e6f",
+      "implementation": [
+        "server/client-projection.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/context-source-projection.mjs",
+      "observedSha256": "9b269b2d82317fe226a5f5c920220e1d68c0a3d5d5eba373471075d6b7548678",
+      "implementation": [
+        "server/context-source-projection.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/context-source.mjs",
+      "observedSha256": "a232808b92e8f55c79784e4c79c7d9d1885f9a340d9be990ff47d15bc1b0a2c1",
+      "implementation": [
+        "server/context-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/conversation-records.mjs",
+      "observedSha256": "e4f10bbc4afecbcf04c0a584f7826e6bf0c69a2fe165b19ab18c96546153293a",
+      "implementation": [
+        "server/conversation-records.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/discord-history-reader.mjs",
+      "observedSha256": "88a6a174a39c24c751d8a89b71764c2c1467a68088ee6bc83ec48dc7af2ab004",
+      "implementation": [
+        "server/discord-history-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/discord-ingestion-runtime.mjs",
+      "observedSha256": "9e2c1ffe93f7533242f5f828c15f77b6d08dfaa8a6dd269f012cdb9c075a40fd",
+      "implementation": [
+        "server/discord-ingestion-runtime.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/discord-record-adapter.mjs",
+      "observedSha256": "614666d984d57c359ce7c5d88e94da27b04059a116483cc88f2295d2dc9a6345",
+      "implementation": [
+        "server/discord-record-adapter.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/gog-calendar-source.mjs",
+      "observedSha256": "de342ecf9f87d59f30f7fa679c9953f265d1257f240fdaaa30af969c99f4664f",
+      "implementation": [
+        "server/gog-calendar-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installation-calendar-source.mjs",
+      "observedSha256": "27ecc65f2f1ef6689a1bbf6a2f2a01812a8788a8d54dfd26f9c9d211ce452d6d",
+      "implementation": [
+        "server/configured-calendar-reader.mjs",
+        "server/portal-calendar-configuration.mjs",
+        "server/gog-calendar-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-business-evidence.mjs",
+      "observedSha256": "f6bc0f9d001e90723097f6ef78029e39f5d49b7f98eff62d61ff25e449c52914",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-native-codex-worker-activity.mjs",
+      "observedSha256": "2cc26fde4efed0f44c5420c2c1a80b9b3737145e0866361f49ff7266c89ce5a2",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-work-targets.mjs",
+      "observedSha256": "3228c81072030c0edd10fb98f14eeeafb658b22343152ac0dcf66b89ef95efb2",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-worker-activity.mjs",
+      "observedSha256": "79a5f5aa556d7859974561d994cbfcf38e861a891c0ad598195b5477b5091d59",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-worker-diagnostics.mjs",
+      "observedSha256": "6293cb10deb6e33903750202a9a0718dab1ad7a3f03b4ce111b1a32fb0fadaa5",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-workforce-contexts.mjs",
+      "observedSha256": "7bc92db65575436f6dbebb21e6b1a2d350ba35b4a087b271aedd71b72eb5ecca",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-workforce-diagnostics.mjs",
+      "observedSha256": "2b578d3cd8d738b50f0be9aa224124a8ee0cf9f153084f1d50a3fad92dae9067",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-workforce-dispatch.mjs",
+      "observedSha256": "d32fcf01b75c4a9326e0ee1c8b889b09d19b574cbafb36888f59eeb30f5509b2",
+      "implementation": [
+        "server/bounded-workforce-dispatch.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-workforce-readiness.mjs",
+      "observedSha256": "3f78ff7d10fe158a600a71a301989d425ea274a270e25d2fa2c0188986fa7c8b",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/installed-workforce-resources.mjs",
+      "observedSha256": "5454521a77c3143e665c5a906e9e4aed805b160a0a9925fc62f8e0bfdb7ab200",
+      "implementation": [
+        "server/workforce-installation-adapters.mjs"
+      ],
+      "disposition": "installation-behavior-extracted; private bindings excluded",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/lucy-business-view.mjs",
+      "observedSha256": "c319ace54969b721d56ec468e118c28f70be13eb7f0ac38ca2aa3cd5df900c0b",
+      "implementation": [
+        "server/portable-business-feed.mjs",
+        "server/business-source-normalizers.mjs",
+        "server/business-records-view.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-codex-worker-activity.mjs",
+      "observedSha256": "432ba96c18d817fa456c8f1b312b2d201554bdb55003b14e1d0952989bba988c",
+      "implementation": [
+        "server/native-codex-worker-activity.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-codex-worker-source.mjs",
+      "observedSha256": "e1d7008690785375a151f844d6a278d10c95bdbcfcbad740417ac76e1adfe416",
+      "implementation": [
+        "server/native-codex-worker-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-evidence-binding.mjs",
+      "observedSha256": "76e1c51da71d214c1c63c08144427a374a186befc7f1e58a6b1dd044d8086651",
+      "implementation": [
+        "server/uiai-evidence-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-learning-projection.mjs",
+      "observedSha256": "7c637fd46f83c5259657bb39409753dc2dd8582ab1d04dc67986a3b5094f295a",
+      "implementation": [
+        "server/native-learning-projection.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-portal-recovery.mjs",
+      "observedSha256": "a2ba37860ff781d9c2e7a51dfd44515b6451bf169da6399e826fc6e6bcc2adb0",
+      "implementation": [
+        "server/native-portal-recovery.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-prediction-projection.mjs",
+      "observedSha256": "71addfd42ee460453403ef3b9a8ae1386d7c2b29e1c3460eb369cf935a16654e",
+      "implementation": [
+        "server/native-prediction-projection.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-recovery-host.mjs",
+      "observedSha256": "e57a7139f4d3308dc16fe9511a6d8bf2e0e771e11d1f833236476da66b1810c4",
+      "implementation": [
+        "server/native-recovery-host.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-routine-inventory.mjs",
+      "observedSha256": "b15114179eb83bbdc061bb2e937716ff1c00823238882459b2875b0d3f9188df",
+      "implementation": [
+        "server/native-routine-inventory.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/native-workforce-diagnostics.mjs",
+      "observedSha256": "373dfc93981e96aa17581c237a870ea21531be61bb67e7a24aad0b866d38dec8",
+      "implementation": [
+        "server/native-workforce-diagnostics.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-controls.mjs",
+      "observedSha256": "f5f13a7323b2ec54d2e30ce0817718e058f7b8ff1a3559d6d356160913b91bfc",
+      "implementation": [
+        "server/office-controls.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-current.mjs",
+      "observedSha256": "a8cda00fe83ade23c1537a80f58508c5577bed069a5b38d9bbb39f77f42db335",
+      "implementation": [
+        "server/office-current.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-history-source.mjs",
+      "observedSha256": "455ad455c675544400aca62982886341d681cd7a5e599c97a353d5d1d1d1a7aa",
+      "implementation": [
+        "server/office-history-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-native-gateway.mjs",
+      "observedSha256": "2169a61895032f8dde001f06e9e2d96a70e1fb22e3344a4d8ad2ad6f0abf1a2a",
+      "implementation": [
+        "server/source-owner-adapters.mjs",
+        "server/chat-recovery.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-native-reply.mjs",
+      "observedSha256": "dee25b4ded46fc3e7790134ce211b9d1b38b5a9f78006f05538741b9daa819f9",
+      "implementation": [
+        "server/source-owner-adapters.mjs",
+        "server/chat-recovery.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-registers.mjs",
+      "observedSha256": "85e2c2e76c4cf26f1fd1bda662c50f5314f210ab4376b36be22c271732708e8b",
+      "implementation": [
+        "server/source-owner-adapters.mjs",
+        "server/portable-business-sources.mjs",
+        "server/business-source-normalizers.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/office-source.mjs",
+      "observedSha256": "a7caa1cf928a953e619713944d0bc48bdc70fc879c363be514a77c2de79873e1",
+      "implementation": [
+        "server/office-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/pi-portal-consumer.mjs",
+      "observedSha256": "d42349e5f190e97aff74786cf0013c9ac6a178e60588a35887cae952c286c62a",
+      "implementation": [
+        "server/pi-portal-consumer.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/pi-portal-http.mjs",
+      "observedSha256": "2360f19a7b8cd9a600609d33ecbdddec3dde3d9b68aa77ff92ece3aef9453613",
+      "implementation": [
+        "server/pi-portal-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/pi-relay-dispatch.mjs",
+      "observedSha256": "87899ce42a024c07d8089e7713d57dfe3ba320701f099a93b809c0b5601a39ac",
+      "implementation": [
+        "server/source-owner-adapters.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/pi-team-config.mjs",
+      "observedSha256": "716dc91f5a7ca08d4f57c7f27e407dc0e890345f9eda19c2895012b43520ee48",
+      "implementation": [
+        "server/pi-portal-consumer.mjs",
+        "server/source-owner-adapters.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portable-business-sources.mjs",
+      "observedSha256": "b58d14e4168b4d371d1e2a8ebaedd0bc03dc15bef75f1b1d5be4eec571fb4550",
+      "implementation": [
+        "server/portable-business-sources.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portable-office-card-source.mjs",
+      "observedSha256": "b771d7907c96591098b01afa7c82196d4e35383930a08e482eb1b10dac2b3a70",
+      "implementation": [
+        "server/portable-office-card-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-calendar-http.mjs",
+      "observedSha256": "a0fd60d24d382212b432cec120c3534c7a0b44740d2ca082e47eeddb1d31f7ac",
+      "implementation": [
+        "server/portal-calendar-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-calendar-reader.mjs",
+      "observedSha256": "df9cb495087232ccbe4d8f64a4dfd7fe4d9870c2985abad080f27045d6352950",
+      "implementation": [
+        "server/portal-calendar-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-connection-runtime.mjs",
+      "observedSha256": "c7e20ab6261e9e93ed8a4195b9ede5ccc9a55c9098e30659130cba0ad3d314a6",
+      "implementation": [
+        "server/portal-connection-runtime.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-connections-http.mjs",
+      "observedSha256": "2ea911f9aec6a2932f109ed0193672f1530cf889714f5f8843d6a431cb1a3cd8",
+      "implementation": [
+        "server/portal-connections-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-connections.mjs",
+      "observedSha256": "e109547dc70b41ac2334a09b59eacaf46763df9491fc03a03e4d476d2c580244",
+      "implementation": [
+        "server/portal-connections.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-context.mjs",
+      "observedSha256": "36ebced9548f6e230dce8f2d61153b1d9db5930050dbd885c62a9fbec120e2f7",
+      "implementation": [
+        "server/source-owner-adapters.mjs",
+        "server/context-source-projection.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-core-runtime.mjs",
+      "observedSha256": "d7fb0bc238cd60db789cda1a85d0402187c373d25b4fd0edf226c5e2e1d4109f",
+      "implementation": [
+        "server/portal-core-runtime.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-live-events.mjs",
+      "observedSha256": "e534388e60ce69f02bb1d98a91d7a96ad6808b8f42780e651566dd148795530e",
+      "implementation": [
+        "server/portal-live-events.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-manifest-reader.mjs",
+      "observedSha256": "8981f0a84eb4e25481c591aa3df1950bc62e5208cbf0051a9950126196bf3da0",
+      "implementation": [
+        "server/portal-manifest-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-operator-dispatch.mjs",
+      "observedSha256": "68d2d8a20e8994e1c9b8adf8728c70d2ff94fdf2128e07e90c1f68769aba4f52",
+      "implementation": [
+        "server/portal-operator-dispatch.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-operator-recovery-http.mjs",
+      "observedSha256": "8fa9334b47ae0d161d10b9003b29dffbc42cb71f1b5473471245d094992adf41",
+      "implementation": [
+        "server/portal-operator-recovery-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-operator-recovery.mjs",
+      "observedSha256": "3c3d1902eb3d9ceb4c6ad9713f35669ceee447bef77981cb701d43aedb15d2b4",
+      "implementation": [
+        "server/portal-operator-recovery.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-settings-http.mjs",
+      "observedSha256": "47e61feba63e87ddb57110471d4e24c082d1e475083d82fda27e66a0f5567756",
+      "implementation": [
+        "server/portal-settings-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/portal-settings.mjs",
+      "observedSha256": "6b4f3a0534308c75421514c36dfe7d7d63f8dcb410ff258e3312e7d42678f8f7",
+      "implementation": [
+        "server/portal-settings.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/prediction-history-http.mjs",
+      "observedSha256": "2ec46ded710de50708d7a3f30aa37176a65d178fd672712f70e8666ed7d646b5",
+      "implementation": [
+        "server/prediction-history-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/prediction-history.mjs",
+      "observedSha256": "b730b8726ee925746e38b4252ca984abfa316a0038ee943fd063693a04bd2056",
+      "implementation": [
+        "server/prediction-history.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/published-report-card-reader.mjs",
+      "observedSha256": "86956a33e1531b8ddcb57a30cc08f3c78eeedc7242e14df4fd2f7a8705f46b32",
+      "implementation": [
+        "server/published-report-card-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/pwa-deployment-binding.mjs",
+      "observedSha256": "5e3bb93a208ac14dbd68661d894acd4f7ab8491e84d615421f86e683529b715b",
+      "implementation": [
+        "server/pwa-deployment-binding.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/pwa-deployment-version.mjs",
+      "observedSha256": "54dd4759de83f1a178a2ff836bd00addf4a18e9d79481bca4d10eb15bd0058c7",
+      "implementation": [
+        "server/pwa-deployment-version.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/records-http.mjs",
+      "observedSha256": "680c6ec1dd0209d07029825d8b82003b42ad8866dde6f1a24e7d01700b921977",
+      "implementation": [
+        "server/records-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/routine-catalog-source.mjs",
+      "observedSha256": "8706e1768746e033fbc0f1892f248e8e3e36bb8d34ea66f558a0059bc6be6967",
+      "implementation": [
+        "server/routine-catalog-source.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/scoped-report-reader.mjs",
+      "observedSha256": "822861738548f0a10ff4acac1eeb90c2e2ae6df3ec9ba5253952265e4f21140a",
+      "implementation": [
+        "server/scoped-report-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/system-network-http.mjs",
+      "observedSha256": "03b638026a46f1257840c7ee25dc2aa4c98434c0454b1e7c4b977548e706ae59",
+      "implementation": [
+        "server/system-network-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/uiai-evidence-http.mjs",
+      "observedSha256": "8fb4917c04224a9471b21181f6c86b1fdc4ba8991894915d1fcacbba706fa4d5",
+      "implementation": [
+        "server/uiai-evidence-http.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/uiai-evidence-reader.mjs",
+      "observedSha256": "79692c9b363b4b2e1ef7918ed811db177074d1207b574d2b660898ee15811124",
+      "implementation": [
+        "server/uiai-evidence-reader.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/workforce-resources.mjs",
+      "observedSha256": "dff886926ed469198372e0d50e1c408fb0af03d4aff1178485886ea0a04a328a",
+      "implementation": [
+        "server/workforce-resources.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/workforce-service.mjs",
+      "observedSha256": "2b4bb408d3b5113942274344b5e8ececf98da44d00708bf38886677904231d12",
+      "implementation": [
+        "server/workforce-service.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "live-chat/workforce-workspaces.mjs",
+      "observedSha256": "0a49f25902d79ddc8d99404fb919caf0b3898196cead35a3034fe9655f2a656b",
+      "implementation": [
+        "server/workforce-workspaces.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "scripts/pi-portal/model.mjs",
+      "observedSha256": "9495e431aebedd67365943cec77a9a68af49702a187b8bd4f60b46913d37a0d6",
+      "implementation": [
+        "server/team-session-model.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/business-evidence.mjs",
+      "observedSha256": "4c96a0cf2d5d0e6a3005c23c4c3f9c98b499ce8cde374ba195cdc3b07b86a840",
+      "implementation": [
+        "shared/business-evidence.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/business-forecast-math.mjs",
+      "observedSha256": "92646d6af1edd6e40f05d772db848ae3e5e94be4fe6379d5daa4fe4b6cb8ea08",
+      "implementation": [
+        "shared/business-forecast-math.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/business-widgets.mjs",
+      "observedSha256": "964f86f72dd634b6eb02a14dddd4176ac5db7ba18e24a1ce56ae50034764cb40",
+      "implementation": [
+        "shared/business-widgets.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-appearance.mjs",
+      "observedSha256": "01d57570f9c8277cb52727ed984c025f4ea0edf2bb23f455f991ff167a5d41ec",
+      "implementation": [
+        "shared/portal-appearance.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-board-order.mjs",
+      "observedSha256": "487cce91c02576508ee1d78cde308d713f870d2279a59b17ffbe931ae0cd2b18",
+      "implementation": [
+        "shared/portal-board-order.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-calendar.mjs",
+      "observedSha256": "df16b84819a92f0c1924d907dc73f59dd06f1c1bccd03385b03575a16c00cc26",
+      "implementation": [
+        "shared/portal-calendar.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-guide-blocks.mjs",
+      "observedSha256": "3727bf9ba6a476e8aeaabe33d563ba8ec15a0f1f14bc6c337b9133b8a764221c",
+      "implementation": [
+        "shared/portal-guide-blocks.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-guide.mjs",
+      "observedSha256": "a1ce4af4a34cc7d703be323dfc3897c7352e52982eb0d8b3fefc457f39d4cf3c",
+      "implementation": [
+        "shared/portal-guide.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-payload-limits.mjs",
+      "observedSha256": "e0e85eac39ccacf73275c2d117b7c3f4792dcce0ad8e9937884c16bc31d3f1d9",
+      "implementation": [
+        "shared/portal-payload-limits.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-portfolio.mjs",
+      "observedSha256": "add68da199325e614183ad8e982074ad7ea7c5787860c6a61cc1a8c1f18a55f8",
+      "implementation": [
+        "shared/portal-portfolio.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-presentation.mjs",
+      "observedSha256": "31135f92bfc99955d37ae531efd9884ea6d4b446107c1123a34c6048466218bf",
+      "implementation": [
+        "shared/portal-presentation.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/portal-updates.mjs",
+      "observedSha256": "c2b09656c2070ed83368c3faf332d7a942f392ef768550f13271dcc29b269c9a",
+      "implementation": [
+        "shared/portal-updates.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/work-targets.mjs",
+      "observedSha256": "af53bf695c80be64e607dae2d863c30a98fd5a0128ae428c5c5e60d1e79fddd2",
+      "implementation": [
+        "shared/work-targets.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/worker-activity.mjs",
+      "observedSha256": "1938ed39dee74a40850aef88b9e44a57e0f2f2a48a2cfd37cd8f86df8a292781",
+      "implementation": [
+        "shared/worker-activity.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/workforce-assignment.mjs",
+      "observedSha256": "2fc6df5e939aaaf50678b39c846dc63b99417324abd3d577b756246de4855abf",
+      "implementation": [
+        "shared/workforce-assignment.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/workforce-contract.mjs",
+      "observedSha256": "0b8e5728b54c7bba1e5678d85b72b07e04f2bfeb5fbab66743891179766bf90e",
+      "implementation": [
+        "shared/workforce-contract.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/workforce-diagnostics.mjs",
+      "observedSha256": "f3528e059ac8d667a288c1800dc7fd201d7bd45fb21588ca253e0c54b800ac24",
+      "implementation": [
+        "shared/workforce-diagnostics.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/workforce-supervision.mjs",
+      "observedSha256": "190dddc1867c84beb5af5845d945860c2e2aeb60ba886927e9a7417027b1d7f8",
+      "implementation": [
+        "shared/workforce-supervision.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    },
+    {
+      "deployedModule": "shared/workforce-workspace.mjs",
+      "observedSha256": "1942521180a1419fffda050000071afaa77c20398127a265575e73a1d0a8cead",
+      "implementation": [
+        "shared/workforce-workspace.mjs"
+      ],
+      "disposition": "portable-object-refactor",
+      "status": "source-accounted",
+      "acceptance": "Source reconciliation and offline tests; native/provider enrollment and accepted business outcomes remain separate."
+    }
+  ],
+  "routes": [
+    "/",
+    "/actions",
+    "/activity",
+    "/briefings",
+    "/calendar",
+    "/conversations",
+    "/guide",
+    "/help",
+    "/knowledge",
+    "/knowledge/[ref]",
+    "/money",
+    "/money/[ref]",
+    "/search",
+    "/settings",
+    "/settings/preview",
+    "/strategy",
+    "/system",
+    "/talk",
+    "/team",
+    "/team/computers",
+    "/team/history",
+    "/team/reference",
+    "/today",
+    "/work",
+    "/work/[ref]"
+  ]
+}

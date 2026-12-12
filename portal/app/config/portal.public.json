@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "businessName": "Your business",
+  "assistantName": "Your operating partner",
+  "tagline": "Your private business office",
+  "logo": "/icons/office.svg",
+  "locale": "en-US",
+  "timeZone": "UTC",
+  "guideHref": "/user-guide.html",
+  "links": [],
+  "portalName": "Focusa Operators Portal"
+}

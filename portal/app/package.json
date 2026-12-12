@@ -1,0 +1,35 @@
+{
+  "name": "focusa-operators-portal-ui",
+  "private": true,
+  "version": "0.2.0-dev.1",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/build-software-credits.mjs",
+    "dev": "vite dev --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "3.0.11",
+    "@sveltejs/kit": "2.70.4",
+    "@sveltejs/vite-plugin-svelte": "7.3.0",
+    "svelte": "5.57.0",
+    "svelte-check": "4.7.6",
+    "typescript": "6.0.3",
+    "vite": "8.2.4"
+  },
+  "dependencies": {
+    "@lucide/svelte": "1.81.0",
+    "@tailwindcss/vite": "4.3.5",
+    "bits-ui": "2.22.0",
+    "clsx": "2.1.1",
+    "gridstack": "14.1.1",
+    "tailwind-merge": "3.7.1",
+    "tailwindcss": "4.3.5"
+  },
+  "overrides": {
+    "devalue": "5.9.4",
+    "source-map-js": "1.2.4"
+  }
+}
