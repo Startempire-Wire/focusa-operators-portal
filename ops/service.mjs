@@ -38,9 +38,15 @@ if(cluster.isPrimary){
     const page=await core.read('/today');
     if(!page.includes('Bots &amp; workflows')&&!page.includes('Bots & workflows'))throw Error('Missing office navigation');
     if(cfg.calendar){
+     const setup=await core.read('/api/chat/calendar/settings');
+     console.log('Calendar catalog',setup.catalog.state,'read only',!setup.canEdit&&!setup.canSend);
      const cal=await core.read('/api/chat/calendar');
      console.log('Calendar',cal.source.state,cal.events.length);
     }
+    const preferences=await core.read('/api/chat/notifications?operation=preferences');
+    const updates=await core.read('/api/chat/notifications');
+    if(preferences.installationId!==manifest.installationId||updates.installationId!==manifest.installationId)throw Error('Notification scope');
+    console.log('Notification preferences and inbox verified');
     console.log('Activity',data.activity.state,data.activity.workers.length,'workspaces',bots.workspaces?.length);
     await notify('--ready');ready=true;console.log('Office ready with two frontends');
    }

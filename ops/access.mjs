@@ -62,7 +62,7 @@ export function gateway({manifest,port,auth},core,identity=new AccessIdentity(au
   if(url.origin!==origin||url.pathname.startsWith('/api/core')||url.pathname==='/_health')return stop(404);
   if(req.method==='POST'){
    if(req.headers.origin!==origin||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return stop(403);
-   if(!['/api/chat/widget-board','/api/chat/portal-settings'].includes(url.pathname))return stop(405);
+   if(!['/api/chat/widget-board','/api/chat/portal-settings','/api/chat/notifications'].includes(url.pathname))return stop(405);
    if(!/^[0-9]+$/.test(req.headers['content-length']||'')||Number(req.headers['content-length'])>1024*1024)return stop(413);
   }else if(!['GET','HEAD'].includes(req.method)||req.headers['transfer-encoding']||Number(req.headers['content-length']||0)>0)return stop(405);
   const headers={'x-portal-actor':actor,'x-portal-bridge-secret':core.key};

@@ -59,6 +59,7 @@ test('two brands, real core, frontend, signed gateway and canonical read control
   m.installationId=id;m.hostname=id+'.example.test';m.business.name=id+' Company';m.branding.portalName=id+' Office';m.business.assistantName=id+' assistant';
   const frontend=join(dir,'frontend'),digest=prepare(dir,frontend,m,'a'.repeat(40));
   const config={manifest:m,auth:{...auth,aud:(id==='first'?'a':'b').repeat(64)},port:0};
+  config.calendar={actor:'business-owner',account:'owner@example.test',calendarId:'primary',cache:join(dir,'missing-calendar')};
   const api=await start(dir,config,frontend,digest);
   const server=gateway(config,api,new AccessIdentity(config.auth,load));
   server.listen(0,'127.0.0.1');await once(server,'listening');
@@ -82,6 +83,11 @@ test('two brands, real core, frontend, signed gateway and canonical read control
    const read=async name=>(await client.execute(name,{})).result;
    const settings=await read('settings.read');assert.equal(settings.settings.portalName,m.branding.portalName);
    assert.equal(settings.settings.assistantName,m.business.assistantName);
+   const preferences=await read('notifications.preferences.read');
+   assert.equal(preferences.installationId,id);
+   const calendar=await read('calendar.settings.read');
+   assert.equal(calendar.canEdit,false);assert.equal(calendar.canSend,false);
+   assert.equal(calendar.catalog.state,'unavailable');
    const business=await read('business.portfolio.read'),catalog=await read('workforce.catalog.read');
    assert.equal(business.saveScope,settings.saveScope);assert.equal(business.activity.workers.length,id==='first'?4:0);
    assert.equal(catalog.workspaces.length,id==='first'?4:0);assert.equal(catalog.canAssign,false);

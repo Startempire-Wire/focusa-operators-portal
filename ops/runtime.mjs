@@ -1,3 +1,5 @@
+import { createPortalCalendarConfiguration } from '../portal/server/portal-calendar-configuration.mjs';
+import { createPortalNotificationService } from '../portal/server/portal-notification-service.mjs';
 import { PortalApplication } from '../portal/server/portal-application.mjs';
 import { calendarReader } from './calendar.mjs';
 import { activityReader } from './activity.mjs';
@@ -25,7 +27,23 @@ export async function start(dir,config,frontendDirectory,frontendManifestSha256)
  const {manifest:m}=config,origin='https://'+m.hostname,key=randomBytes(48).toString('hex');
  const app=new PortalApplication({mode:'core',bundleDirectory:join(dir,'bundle'),stateRoot:join(dir,'runtime'),
   bridgeSecret:key,origin,port:0,frontendDirectory,frontendManifestSha256,
-  calendarReader:calendarReader(config),
+  calendarConfigurationFactory:config.calendar?({db,installationId})=>{
+   const reader=calendarReader(config), bound=config.calendar.actor;
+   const selection={calendarIds:['owner-calendar'],meetingBindingId:null};
+   const configuration=createPortalCalendarConfiguration({db,installationId,readActors:[bound],
+    editActors:[],shareActors:[],initialSelection:selection,catalogMaxAgeMs:240000,
+    catalogReader:async()=>{
+     const {source}=await reader.read(bound);
+     if(!['current','partial'].includes(source.state))throw Error('Calendar refresh pending');
+     return {installationId,state:'current',checkedAt:source.checkedAt,hasMore:false,meetingBindings:[],
+      calendars:[{id:'owner-calendar',label:'Primary calendar',primary:true,timeZone:source.timeZone,
+       provider:source.provider,readAuthorized:true}]};
+    }});
+   return {configuration,reader};
+  }:null,
+  notificationFactory:({db,installationId,owners})=>createPortalNotificationService({
+   db,installationId,canRead:actor=>owners.includes(actor),canPublish:()=>false,canReadTechnical:()=>false
+  }),
   workforceDispatch:async req=>{
    if(req.operation==='list'&&req.installationId===m.installationId&&m.access.ownerActors.includes(req.actor))return [];
    throw Object.assign(Error('This installation is observing runs only.'),{status:403});
