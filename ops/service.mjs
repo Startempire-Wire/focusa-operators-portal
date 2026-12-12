@@ -34,6 +34,15 @@ if(cluster.isPrimary){
    if(response.status!==204)return;
    if(!ready){
     const data=await core.read('/api/chat/business');
+    const identity=await core.read('/api/chat/office-status');
+    if(identity.installationId!==manifest.installationId||identity.actorScope!==h.actorScope||typeof data.revision!=='string')throw Error('Office view identity');
+    console.log('Office view identity and business revision verified');
+    if(identity.capabilities.office.connections){
+     const conn=await core.read('/api/chat/portal-settings?section=connections');
+     const board=await core.read('/api/chat/widget-board');
+     const card=board.widgets.find(w=>w.typeId==='routines');
+     console.log('Office connections',conn.catalog.length,'workflow card',card?.sourceStatus??'not selected',card?.metric?.value??'not counted');
+    }
     const bots=await core.read('/api/chat/workforce?operation=catalog');
     const page=await core.read('/today');
     if(!page.includes('Bots &amp; workflows')&&!page.includes('Bots & workflows'))throw Error('Missing office navigation');

@@ -1,4 +1,5 @@
 <script lang="ts">
+ import OfficeFeature from '$lib/portal/OfficeFeature.svelte';
  import BusinessPortfolio from '$lib/business/BusinessPortfolio.svelte';
  import{Bot,LayoutDashboard,BriefcaseBusiness,ChartNoAxesCombined}from'@lucide/svelte';
  import ConnectedCalendar from'$lib/calendar/ConnectedCalendar.svelte';
@@ -10,9 +11,9 @@
  const desk=$derived(browser&&page.url.searchParams.get('view')==='desk');
  const outlook=$derived(browser&&page.url.searchParams.get('view')==='outlook');
 </script>
-<svelte:head><title>{outlook?'Foresight':'Office'} · {portalProfile.portalName||portalProfile.assistantName}</title></svelte:head>
+<svelte:head><title>{outlook?'Foresight':desk?page.url.searchParams.get('section')==='workforce'?'Bots & workflows':'Business':'Office'} · {portalProfile.portalName||portalProfile.assistantName}</title></svelte:head>
 <nav class="office-views" aria-label="Office views"><a href="/today" aria-current={!outlook&&!desk?'page':undefined}><LayoutDashboard size={18} aria-hidden="true"/><span>Overview</span></a><a href="/today?view=desk" aria-current={desk&&page.url.searchParams.get('section')!=='workforce'?'page':undefined}><BriefcaseBusiness size={18} aria-hidden="true"/><span>Business</span></a><a href="/today?view=outlook" aria-current={outlook?'page':undefined}><ChartNoAxesCombined size={18} aria-hidden="true"/><span>Foresight</span></a><a href="/today?view=desk&section=workforce" aria-current={desk&&page.url.searchParams.get('section')==='workforce'?'page':undefined}><Bot size={18} aria-hidden="true"/><span>Bots &amp; workflows</span></a></nav>
-{#if outlook}<ConnectedPredictions locale={portalProfile.locale} timeZone={portalProfile.timeZone}/>{:else if desk}<BusinessPortfolio locale={portalProfile.locale} timeZone={portalProfile.timeZone}/>{:else}<ConnectedCalendar compact/><ConnectedBoard/>{/if}
+{#if outlook}<OfficeFeature name="predictions"><ConnectedPredictions locale={portalProfile.locale} timeZone={portalProfile.timeZone}/></OfficeFeature>{:else if desk}<BusinessPortfolio locale={portalProfile.locale} timeZone={portalProfile.timeZone}/>{:else}<ConnectedCalendar compact/><ConnectedBoard/>{/if}
 <style>
 .office-views{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}.office-views a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.6rem .9rem;text-decoration:none;border:1px solid var(--border);border-radius:.65rem;color:var(--muted);background:var(--surface)}.office-views a[aria-current=page]{color:var(--accent);background:var(--accent-bg);border-color:var(--accent);font-weight:650}
 /* Mobile first: explicit base widths, with fluid space and natural content between them. */

@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import http from 'node:http';
 import {AccessIdentity,gateway} from './access.mjs';
 import {prepare} from './prepare.mjs';
-import {start} from './runtime.mjs';
+import {start,workflowOptions} from './runtime.mjs';
 import {RuntimeObserver,activityReader} from './activity.mjs';
 import {createBrowserPortalControls} from '../portal/shared/portal-agent-controls.mjs';
 import {FRONTEND_ROUTES} from '../portal/packages/agent-setup/frontend-build.mjs';
@@ -59,6 +59,8 @@ test('two brands, real core, frontend, signed gateway and canonical read control
   m.installationId=id;m.hostname=id+'.example.test';m.business.name=id+' Company';m.branding.portalName=id+' Office';m.business.assistantName=id+' assistant';
   const frontend=join(dir,'frontend'),digest=prepare(dir,frontend,m,'a'.repeat(40));
   const config={manifest:m,auth:{...auth,aud:(id==='first'?'a':'b').repeat(64)},port:0};
+  config.observer={agent:'desk'};
+  if(id==='first')config.assistantLink={installationId:id,actor:'business-owner',url:'https://assistant.example.test/chat'};
   config.calendar={actor:'business-owner',account:'owner@example.test',calendarId:'primary',cache:join(dir,'missing-calendar')};
   const api=await start(dir,config,frontend,digest);
   const server=gateway(config,api,new AccessIdentity(config.auth,load));
@@ -67,6 +69,25 @@ test('two brands, real core, frontend, signed gateway and canonical read control
   try{
    assert.equal((await call(port,'/today',m.hostname,null,'GET',{'x-portal-actor':'business-owner'})).status,403);
    assert.equal((await call(port,'/today','foreign.test',jwt)).status,403);
+   const health='/api/core/health';
+   const get=async (path,headers={})=>call(port,path,m.hostname,jwt,'GET',headers);
+   assert.equal((await call(port,health,m.hostname,null)).status,403);
+   assert.equal((await get(health+'?internal=1')).status,404);
+   assert.equal((await call(port,health,m.hostname,jwt,'POST')).status,404);
+   const status=await (await get(health)).json();
+   assert.deepEqual(Object.keys(status).sort(),['actorScope','capabilities','installationId','status']);
+   assert.equal(status.installationId,id);assert.equal(status.status,'core-ready');
+   assert.equal(status.capabilities.assistantLink,id==='first'?'https://assistant.example.test/chat':undefined);
+   assert.equal(status.capabilities.office.chat,false);assert.equal(status.capabilities.office.connections,true);
+   assert.equal((await get(health,{'x-portal-expected-actor-scope':status.actorScope})).status,200);
+   assert.equal((await get(health,{'x-portal-expected-actor-scope':'0'.repeat(64)})).status,409);
+   assert.equal((await (await get('/api/chat/context')).json()).actionCoverage,'unavailable');
+   const conn=await (await get('/api/chat/portal-settings?section=connections')).json();
+   assert.equal(conn.installationId,id);assert.equal(conn.catalog[0].id,'enabled-workflows');
+   const widget=async()=> (await (await get('/api/chat/widget-board')).json()).widgets.find(w=>w.typeId==='routines');
+   const routines=await widget();
+   if(id==='first'){assert.equal(routines.sourceStatus,'current');assert.equal(routines.metric.value,1);}
+   else assert.notEqual(routines.sourceStatus,'current');
    assert.equal((await call(port,'/api/core/shutdown',m.hostname,jwt,'POST')).status,404);
    assert.equal((await call(port,'/api/chat/portal-settings',m.hostname,jwt,'POST')).status,403);
    if(id==='second')assert.equal((await call(port,'/api/chat/business',m.hostname,signed())).status,403);
@@ -117,6 +138,7 @@ test('two brands, real core, frontend, signed gateway and canonical read control
    assert.equal(calendar.canEdit,false);assert.equal(calendar.canSend,false);
    assert.equal(calendar.catalog.state,'unavailable');
    const business=await read('business.portfolio.read'),catalog=await read('workforce.catalog.read');
+   assert.equal(typeof (await (await get('/api/chat/business')).json()).revision,'string');
    assert.equal(business.saveScope,settings.saveScope);assert.equal(business.activity.workers.length,id==='first'?4:0);
    assert.equal(catalog.workspaces.length,id==='first'?4:0);assert.equal(catalog.canAssign,false);
    assert.ok(business.records.recordCoverage.message&&Array.isArray(business.records.office.sources));
@@ -138,4 +160,26 @@ test('scheduled entrypoints actually execute through the live release symlink',a
   assert.notEqual(child.status,0);
   assert.match(child.stderr,/install\.json/);
  }
+});
+
+test('only the sole owner gets a complete, current, assigned workflow inventory',async()=>{
+ const single={installationId:'first',access:{ownerActors:['business-owner'],viewerActors:[]}};
+ let snapshot=activity();
+ const read=async ({saveScope,actor})=>{assert.equal(actor,'business-owner');return {...snapshot,saveScope};};
+ for(const access of [{ownerActors:['business-owner','second'],viewerActors:[]},{ownerActors:['business-owner'],viewerActors:['viewer']}]){
+  assert.deepEqual(workflowOptions({...single,access},read),{});
+ }
+ const {routineJobsReader}=workflowOptions(single,read);
+ const list=()=>routineJobsReader({installationId:'first'});
+ const current=await list();
+ assert.equal(current.total,1);assert.equal(current.definitions.length,1);
+ assert.doesNotMatch(JSON.stringify(current),/private work|do not publish|agent:desk/);
+ await assert.rejects(routineJobsReader({installationId:'second'}),/scope/);
+ const w=snapshot.workers.find(w=>w.kind==='automation-worker');
+ snapshot.workers.push({...w,id:'new-job',status:'idle'});
+ const changed=await list();assert.equal(changed.total,2);assert.ok(!('lastRunAt' in changed.jobs[1]));
+ for(const state of ['partial','stale','unavailable']){
+  snapshot={...snapshot,state};assert.equal(await list(),null);
+ }
+ snapshot={...activity(),installationId:'second'};assert.equal(await list(),null);
 });

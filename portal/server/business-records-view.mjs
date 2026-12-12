@@ -33,7 +33,10 @@ export class BusinessRecordsReader {
                 evidence = assertBusinessEvidence(await this.readEvidence({ actor, installationId: this.installationId, saveScope }), this.installationId, saveScope);
             }
             catch { }
-        return { ...view, activity, evidence, schema: 'portal-business-records.v1', installationId: this.installationId, saveScope: createHash('sha256').update(JSON.stringify({ actor, installationId: this.installationId })).digest('hex'), recordCoverage: { complete: false, scope: 'connected-business-records', message: 'Only the connected sources represented by this office are included. Original dates and source qualifications are retained; this is not a complete business search or proof of completed work.' } };
+        // An unbound or read-only feed can omit its native revision. Fingerprint
+        // this scoped view for display; this does not attest to source coverage.
+        const revision = typeof view.revision === 'string' ? view.revision : createHash('sha256').update(JSON.stringify([saveScope, view])).digest('hex');
+        return { ...view, revision, activity, evidence, schema: 'portal-business-records.v1', installationId: this.installationId, saveScope, recordCoverage: { complete: false, scope: 'connected-business-records', message: 'Only the connected sources represented by this office are included. Original dates and source qualifications are retained; this is not a complete business search or proof of completed work.' } };
     }
 }
 /** Trusted server composition only. Source bindings/session identity are never

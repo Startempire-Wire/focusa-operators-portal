@@ -18,7 +18,7 @@
  const timeZone=$derived(portalProfile.timeZone||snapshot?.source.timeZone||'UTC');
  const events=$derived(upcomingEvents(snapshot?.events??[],clock,timeZone,snapshot?.source.timeZone??timeZone));
  const listStart=$derived(events.length?listOffset%events.length:0);
- const visible=$derived(compact&&view==='list'?Array.from({length:Math.min(4,events.length)},(_,index)=>events[(listStart+index)%events.length]):events);
+ const visible=$derived(compact?Array.from({length:Math.min(4,events.length)},(_,index)=>events[(listStart+index)%events.length]):events);
  const listId=$props.id();
  const source=$derived(snapshot?.source);
  const notSelected=$derived(source?.configurationState==='not-selected');
@@ -42,13 +42,13 @@
 <section class:compact class:list-view={view==='list'} class:grid-view={view==='grid'} class="calendar-surface" aria-label={compact?'Next calendar events':'Calendar events'} onfocusin={()=>focused=true} onfocusout={blur}>
  <header class="calendar-heading">
   <div class="heading-copy"><CalendarDays size={20} aria-hidden="true"/><div><svelte:element this={compact?'h2':'h1'} class="calendar-title">{compact?'Coming up':'Your calendar'}</svelte:element><p>{compact?'Your next scheduled events.':'Upcoming events from your connected calendar.'}</p></div></div>
-  {#if compact}<div class="calendar-actions"><a class="calendar-link" href="/calendar" aria-label="View full calendar">All <ArrowRight size={16} aria-hidden="true"/></a></div>{:else}<button class="refresh" type="button" onclick={()=>void refresh()} disabled={busy}><RefreshCw size={16} aria-hidden="true"/>{busy?'Checking…':'Refresh'}</button>{/if}
+  {#if compact}<div class="calendar-actions"><a class="calendar-link" href="/calendar" aria-label="View full calendar">Full calendar <ArrowRight size={16} aria-hidden="true"/></a></div>{:else}<button class="refresh" type="button" onclick={()=>void refresh()} disabled={busy}><RefreshCw size={16} aria-hidden="true"/>{busy?'Checking…':'Refresh'}</button>{/if}
  </header>
- <div class="view-switcher" role="group" aria-label="Calendar view">{#each viewOrder as option}<button type="button" data-calendar-view={option} aria-pressed={view===option} onclick={()=>chooseView(option)}>{#if option==='grid'}<LayoutGrid size={17} aria-hidden="true"/>Grid{:else}<List size={17} aria-hidden="true"/>List{/if}</button>{/each}{#if compact&&view==='list'&&events.length>4}<div class="quick-list-navigation" role="group" aria-label="Quick calendar navigation">{#if listHistory.length}<button type="button" class="quick-previous" aria-label="Show previous four calendar events" aria-controls={listId} onclick={previousList}><ChevronLeft size={17} aria-hidden="true"/></button>{/if}<button type="button" class="quick-next" aria-label="Show next four calendar events" aria-controls={listId} onclick={nextList}><ChevronRight size={17} aria-hidden="true"/></button></div>{/if}</div>
+ <div class="view-switcher" role="group" aria-label="Calendar view">{#each viewOrder as option}<button type="button" data-calendar-view={option} aria-pressed={view===option} onclick={()=>chooseView(option)}>{#if option==='grid'}<LayoutGrid size={17} aria-hidden="true"/>Grid{:else}<List size={17} aria-hidden="true"/>List{/if}</button>{/each}{#if compact&&events.length>4}<div class="quick-list-navigation" role="group" aria-label="Quick calendar navigation">{#if listHistory.length}<button type="button" class="quick-previous" aria-label="Show previous four calendar events" aria-controls={listId} onclick={previousList}><ChevronLeft size={17} aria-hidden="true"/></button>{/if}<button type="button" class="quick-next" aria-label="Show next four calendar events" aria-controls={listId} onclick={nextList}><ChevronRight size={17} aria-hidden="true"/></button></div>{/if}</div>
  {#if loading}<p class="calendar-notice" role="status">Checking your calendar…</p>
  {:else}
   {#if error}<p class="calendar-notice warning" role="status">{error}{snapshot?.events.length?' Earlier entries remain below; they may have changed.':''}</p>{/if}
-  {#if notSelected}<p class="calendar-notice" role="status">No calendars selected. <a class="calendar-link" href="/settings">Choose calendars in Settings</a></p>
+  {#if notSelected}<p class="calendar-notice" role="status">No calendars selected. <a class="calendar-link" href="/settings?section=connections">Choose calendars in Settings</a></p>
   {:else if source?.state==='unavailable'}<p class="calendar-notice" role="status">Calendar events are not available yet. Your operating partner needs to check the connection.</p>{/if}
   {#if source?.state==='stale'&&!error}<p class="calendar-notice warning" role="status">The latest source check did not finish. These earlier entries may have changed; your operating partner needs to check the connection.</p>{/if}
   {#if visible.length}
@@ -65,13 +65,13 @@
     {/each}
    </ol>
    {/key}
-   {#if compact&&view==='list'}<span class="sr-only" role="status">Showing {visible.length} events starting at event {listStart+1} of {events.length}.</span>{/if}
+   {#if compact}<span class="sr-only" role="status">Showing {visible.length} events starting at event {listStart+1} of {events.length}.</span>{/if}
 
   {:else if source&&source.state!=='unavailable'&&!error}
    <p class="calendar-notice">{old?'No upcoming entries remain in the earlier calendar snapshot. A fresh source check is needed.':source.hasMore?'No upcoming events are visible in this partial calendar window. More entries may exist.':'No upcoming events were returned for the checked calendar window.'}</p>
   {/if}
   {#if source&&source.state!=='unavailable'}
-   <footer class="calendar-source">{#if compact&&view==='list'}<SourceBadge provider={source?.provider}/><span>{visible.length} of {events.length} · {old?'Earlier':source.state==='partial'?'Partial window':'Checked'}{#if source.checkedAt} · <time datetime={source.checkedAt} title={checked(source.checkedAt)}>{new Intl.DateTimeFormat(portalProfile.locale,{timeZone,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(source.checkedAt))}</time>{/if}</span><span class="sr-only">Times: {timeZone}. {sourceLabel}{source.checkedAt?' · '+checked(source.checkedAt):''}</span>{:else}{#if view==='list'}<SourceBadge provider={source?.provider}/>{/if}<span>{sourceLabel}{source.checkedAt?' · '+checked(source.checkedAt):''}</span><span>Times: {timeZone}{#if compact} · {#if view==='list'}{'Showing '+visible.length+' of '}{/if}{events.length} {events.length===1?'event':'events'} available{/if}</span>{/if}</footer>
+   <footer class="calendar-source">{#if compact}<SourceBadge provider={source?.provider}/><span>{visible.length} of {events.length} · {old?'Earlier':source.state==='partial'?'Partial window':'Checked'}{#if source.checkedAt} · <time datetime={source.checkedAt} title={checked(source.checkedAt)}>{new Intl.DateTimeFormat(portalProfile.locale,{timeZone,hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(source.checkedAt))}</time>{/if}</span><span class="sr-only">Times: {timeZone}. {sourceLabel}{source.checkedAt?' · '+checked(source.checkedAt):''}</span>{:else}{#if view==='list'}<SourceBadge provider={source?.provider}/>{/if}<span>{sourceLabel}{source.checkedAt?' · '+checked(source.checkedAt):''}</span><span>Times: {timeZone}{#if compact} · {#if view==='list'}{'Showing '+visible.length+' of '}{/if}{events.length} {events.length===1?'event':'events'} available{/if}</span>{/if}</footer>
    {#if !compact}<p class="coverage">{source.coverage} Window: {calendarDate(source.windowStart,portalProfile.locale,timeZone)} – {calendarDate(source.windowEnd,portalProfile.locale,timeZone)}.{source.hasMore?' Additional entries were not included.':''} Calendar entries do not by themselves confirm attendance.</p>{/if}
   {/if}
  {/if}
@@ -126,10 +126,10 @@
  .calendar-surface.grid-view .event-title-link{min-height:44px}
  @media(min-width:600px){.calendar-surface.grid-view .calendar-events{grid-template-columns:repeat(3,minmax(0,1fr))}}
  @media(min-width:1100px){.calendar-surface.grid-view .calendar-events{grid-template-columns:repeat(4,minmax(0,1fr))}}
- /* Homepage: one compact row, with multiple whole columns visible. */
- .calendar-surface.compact.grid-view .calendar-events{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - .5rem)/2);overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
- @media(min-width:600px){.calendar-surface.compact.grid-view .calendar-events{grid-auto-columns:calc((100% - 1rem)/3)}}
- @media(min-width:1100px){.calendar-surface.compact.grid-view .calendar-events{grid-auto-columns:calc((100% - 1.5rem)/4)}}
+ /* Keep the preview inside the screen. Grid and List share the pager. */
+ .calendar-events,.calendar-event,.event-title-link{position:relative}
+ .calendar-surface.compact.grid-view .calendar-events{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ @media(min-width:820px){.calendar-surface.compact.grid-view .calendar-events{grid-template-columns:repeat(4,minmax(0,1fr))}}
  /* Shared compact List items; only the homepage bounds the event count. */
  .calendar-surface.list-view .calendar-events{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .5rem;margin-top:.15rem}
  .calendar-surface.list-view .calendar-event{position:relative;min-height:44px;padding:.25rem .2rem;border-top:1px solid var(--border)}
@@ -146,4 +146,20 @@
  @media(prefers-reduced-motion:reduce){.compact.list-view .calendar-events{animation:none}}
  .calendar-surface.list-view .event-location{font-size:.7rem;line-height:1.3;margin:.1rem 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
  .calendar-surface.list-view .event-location :global(svg){display:inline;vertical-align:middle;margin:0 .2rem 0 0}
+ .calendar-surface:is(.grid-view,.list-view) .calendar-event h3{
+  display:block;line-clamp:unset;-webkit-line-clamp:unset;overflow:visible;max-height:none;overflow-wrap:anywhere
+ }
+ .calendar-surface .calendar-event .event-title-link{min-width:0;overflow-wrap:anywhere;white-space:normal;text-overflow:clip}
+ .calendar-surface.list-view .calendar-events{grid-template-columns:minmax(0,1fr)}
+ .calendar-surface.list-view .calendar-event .event-location{white-space:normal;overflow-wrap:anywhere}
+ .calendar-surface.compact .calendar-event .event-provenance :global(.source-badge){display:none}
+ .calendar-surface.compact .calendar-event{min-height:0}
+ .calendar-surface.compact .calendar-event .event-date{font-size:.78rem}
+ .calendar-surface.compact .calendar-source{font-size:.77rem;flex-wrap:wrap}
+ .calendar-surface.compact .calendar-event .event-time{margin-top:auto}
+ .view-switcher{flex-wrap:wrap}
+ @media(max-width:380px){
+  .calendar-surface.compact .view-switcher button:not(.quick-next,.quick-previous){padding-inline:.4rem;font-size:.875rem}
+  .compact .calendar-heading{flex-wrap:wrap}
+ }
 </style>

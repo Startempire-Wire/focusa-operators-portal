@@ -59,6 +59,8 @@ export function gateway({manifest,port,auth},core,identity=new AccessIdentity(au
   const actor=await identity.resolve(req.headers['cf-access-jwt-assertion']);
   if(!actor||!actors.has(actor))return stop(403);
   let url;try{url=new URL(req.url,origin);}catch{return stop(400);}
+  // Never expose the internal health document, process identity or control routes.
+  if(req.method==='GET'&&req.url==='/api/core/health')url.pathname='/api/chat/office-status';
   if(url.origin!==origin||url.pathname.startsWith('/api/core')||url.pathname==='/_health')return stop(404);
   if(req.method==='POST'){
    if(req.headers.origin!==origin||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return stop(403);

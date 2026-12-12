@@ -98,6 +98,17 @@ export class PortalCoreRuntime {
         this.catalogReader = this.catalog ? createRoutineCatalogSource({ installationId: this.installationId, definitions: this.catalog.definitions, cacheMs: this.catalog.cacheMs ?? 60000, timeoutMs: this.catalog.timeoutMs ?? 6000, readJobs: this.routineJobsReader ?? (this.catalog.nativeStore ? createNativeRoutineInventoryReader({ installationId: this.installationId, ...this.catalog.nativeStore, jobIds: this.catalog.definitions.flatMap(d => d.jobIds) }) : null) ?? (this.catalog.binary ? async (request) => { if (request.installationId !== this.installationId)
                 throw Error('Routine inventory scope mismatch'); const { stdout } = await this.executeInventory(this.catalog.binary, ['cron', 'list', '--all', '--json', '--timeout', '6000'], { timeout: 8000, maxBuffer: 1048576, windowsHide: true }); const value = JSON.parse(stdout); if (!Array.isArray(value.jobs))
                 throw Error('Routine inventory unavailable'); return { complete: value.hasMore !== true && (!Number.isSafeInteger(value.total) || value.total === value.jobs.length), total: value.total ?? value.jobs.length, observedAt: new Date().toISOString(), jobs: value.jobs }; } : null) }) : null;
+        // Build the approved list and its counts from a single, already scoped
+        // snapshot. Never discover jobs or infer a count from partial coverage.
+        if (this.catalog?.fromAssignedActivity === true && this.routineJobsReader) {
+            this.catalogReader = async request => {
+                if (request?.installationId !== this.installationId) throw Error('Routine inventory scope mismatch');
+                const value = await this.routineJobsReader({ installationId: this.installationId });
+                if (!value || value.installationId !== this.installationId || !value.complete || !Array.isArray(value.definitions))
+                    return { installationId: this.installationId, sources: {} };
+                return createRoutineCatalogSource({ installationId: this.installationId, definitions: value.definitions, readJobs: async () => value })(request);
+            };
+        }
         if (this.catalogReader)
             this.used.add('routines');
         this.snapshot = this.allAdapters.length || this.catalogReader ? async (request) => { const results = await Promise.all(this.allAdapters.map(read => read(request))); const all = {}; for (const result of results) {

@@ -109,7 +109,7 @@
   <header class="chat-header">
     <div class="identity">
       <span class="avatar" aria-hidden="true"><img src={portalProfile.logo} width="43" height="43" alt="" style="max-width:100%;max-height:100%;object-fit:contain" /></span>
-      <div><h1 id="conversation-title">{portalProfile.assistantName}</h1><p><span class="presence" aria-hidden="true"></span>{loading ? 'Connecting…' : portalProfile.tagline}</p></div>
+      <div><h1 id="conversation-title">{portalProfile.assistantName}</h1><p>{#if !loading&&!error}<span class="presence" aria-hidden="true"></span>{/if}{error?'Connection needs checking':loading ? 'Connecting…' : portalProfile.tagline}</p></div>
     </div>
     <div class="header-actions">
       <button class="quiet" type="button" bind:this={historyTrigger} aria-expanded={historyOpen} aria-controls="conversation-history" onclick={() => historyOpen = !historyOpen}>

@@ -1,4 +1,5 @@
 <script lang="ts">
+ import OfficeSources from '$lib/portal/OfficeSources.svelte';
  import {Tabs} from 'bits-ui';
  import {goto} from '$app/navigation';
  import BusinessSettings from '$lib/portal/BusinessSettings.svelte';
@@ -22,7 +23,7 @@
 <div class="settings-tabs"><Tabs.List aria-label="Settings sections"><Tabs.Trigger value="business">Business</Tabs.Trigger><Tabs.Trigger value="personal">Your screen</Tabs.Trigger><Tabs.Trigger value="connections">Connections</Tabs.Trigger></Tabs.List></div>
 <Tabs.Content value="business"><BusinessSettings/><p class="guide"><a href="/guide" >Open your everyday guide →</a></p></Tabs.Content>
 <Tabs.Content value="personal"><section class="preferences"><h2>Your screen</h2><p>These choices affect this browser, not the whole business.</p><AppearanceControls/><CalendarDisplaySettings/></section><NotificationSettings/><details><summary>Install on this device</summary><InstallControls/></details></Tabs.Content>
-<Tabs.Content value="connections"><CalendarSettings/><ConnectionsSettings/><details><summary>Private office access details</summary><OfficeConnections/></details><section class="workspace-profile"><h2>Office details</h2><p>{portalProfile.businessName}</p><p>Office time: {zoneLabel()}</p><p>Your sign-in controls access to business records. Changing the look does not change that access.</p></section></Tabs.Content>
+<Tabs.Content value="connections"><OfficeSources/><CalendarSettings/><ConnectionsSettings/><details><summary>Private office access details</summary><OfficeConnections/></details><section class="workspace-profile"><h2>Office details</h2><p>{portalProfile.businessName}</p><p>Office time: {zoneLabel()}</p><p>Your sign-in controls access to business records. Changing the look does not change that access.</p></section></Tabs.Content>
 </Tabs.Root>
 <details><summary>Help and questions</summary><a href="/talk">Ask your assistant for help →</a></details>
 <style>
