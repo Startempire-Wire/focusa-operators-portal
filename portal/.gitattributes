@@ -1,0 +1,2 @@
+# Preserve upstream font-license notice bytes while accepting their original line endings.
+app/static/fonts/*-OFL.txt whitespace=-blank-at-eol

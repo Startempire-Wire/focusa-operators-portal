@@ -1,0 +1,44 @@
+/* Official shadcn-svelte Card + Nova Card styles, MIT; no global reset. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "../..";
+@theme inline {
+ --color-background:var(--bg); --color-foreground:var(--text);
+ --color-card:var(--surface); --color-card-foreground:var(--text);
+ --color-primary:var(--accent); --color-primary-foreground:var(--on-accent);
+ --color-secondary:var(--surface-alt); --color-secondary-foreground:var(--text);
+ --color-muted:var(--surface-alt); --color-muted-foreground:var(--muted);
+ --color-accent:var(--accent-bg); --color-accent-foreground:var(--text);
+ --color-border:var(--border); --color-input:var(--border); --color-ring:var(--focus);
+ --color-destructive:var(--error); --color-popover:var(--surface); --color-popover-foreground:var(--text);
+}
+
+.style-nova {
+/* MARK: Card */
+  .cn-card {
+    @apply ring-foreground/10 bg-card text-card-foreground gap-(--card-spacing) overflow-hidden rounded-xl py-(--card-spacing) text-sm ring-1 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl;
+  }
+
+  .cn-card-header {
+    @apply gap-1 rounded-t-xl px-(--card-spacing) [.border-b]:pb-(--card-spacing);
+  }
+
+  .cn-card-title {
+    @apply text-base leading-snug font-medium group-data-[size=sm]/card:text-sm;
+  }
+
+  .cn-card-description {
+    @apply text-muted-foreground text-sm;
+  }
+
+  .cn-card-content {
+    @apply px-(--card-spacing);
+  }
+
+  .cn-card-footer {
+    @apply bg-muted/50 rounded-b-xl border-t p-(--card-spacing);
+  }
+
+
+}
+.cn-font-heading{font-family:var(--font-sans);letter-spacing:-.025em}

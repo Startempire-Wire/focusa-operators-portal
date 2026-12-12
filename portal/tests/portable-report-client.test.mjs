@@ -1,0 +1,27 @@
+import{fileURLToPath}from'node:url';const root=fileURLToPath(new URL('../',import.meta.url));
+import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';import{readFileSync}from'node:fs';
+import{createReportClient,validateReportLibrary,validateReportBody}from'../app/src/lib/reports/report-client.ts';
+const hash=value=>createHash('sha256').update(value).digest('hex');
+function fixture(name){const summary={id:hash(name).slice(0,32),kind:'morning',title:name+' saved brief',reportDate:'2026-01-02',sentAt:'2026-01-02T09:30:00Z'},scope={installationId:name,saveScope:hash(name+' actor')},text=name+' report\n<unsafe>stays plain text</unsafe> — original';return {summary,library:{...scope,schema:'portal-report-library.v1',reports:[summary],total:1,omitted:0,coverage:{complete:false,scope:'saved-sent-report-register',message:'Saved reports only.'}},body:{...scope,...summary,schema:'portal-report-body.v1',text,bodySha256:hash(text),historical:true,provenance:{deliveryRechecked:false,bodyIntegrity:'matches-recorded-sha256'}}};}
+test('two unrelated clients read only assigned metadata/body with exact dates/hash and same-origin no-cache GET contract',async()=>{
+ const a=fixture('clinic'),b=fixture('repair');
+ for(const current of[a,b]){const calls=[];const client=createReportClient(async(path,options)=>{calls.push({path,options});return new Response(JSON.stringify(path==='/api/chat/reports'?current.library:current.body),{headers:{'content-type':'application/json'}});});const library=await client.library(),body=await client.body(library,current.summary.id);assert.equal(body.text,current.body.text);assert.equal(body.sentAt,current.summary.sentAt);assert.equal(body.bodySha256,current.body.bodySha256);assert.equal(body.historical,true);assert.equal(body.provenance.deliveryRechecked,false);assert(!JSON.stringify(body).includes(current===a?'repair':'clinic'));assert.deepEqual(calls.map(c=>c.path),['/api/chat/reports','/api/chat/reports/'+current.summary.id]);for(const c of calls){assert.equal(c.options.credentials,'same-origin');assert.equal(c.options.cache,'no-store');assert.equal(c.options.redirect,'error');assert.equal(c.options.method,undefined);assert(!('body'in c.options));}}
+});
+test('foreign installation, actor scope, altered text, changed original metadata and unavailable crypto all fail closed',async()=>{
+ const a=fixture('clinic'),b=fixture('repair'),lib=validateReportLibrary(a.library);
+ for(const body of[b.body,{...a.body,saveScope:b.body.saveScope},{...a.body,text:a.body.text+'tampered'},{...a.body,title:'Changed title'},{...a.body,sentAt:'2026-01-03T09:30:00Z'},{...a.body,historical:false},{...a.body,provenance:{...a.body.provenance,deliveryRechecked:true}}])await assert.rejects(validateReportBody(body,lib,a.summary),/could not be verified/);
+ await assert.rejects(validateReportBody(a.body,lib,a.summary,{}),/could not be verified/);
+ const client=createReportClient(async()=>{throw Error('must not call source')});for(const id of['../private','b'.repeat(32),'https://foreign.invalid'])await assert.rejects(client.body(lib,id));
+});
+test('unavailable/denied/malformed sources are never presented as an empty connected library or leaked raw errors',async()=>{
+ for(const status of[401,403,404,503]){const client=createReportClient(async()=>new Response(JSON.stringify({error:'RAW_PROTECTED_PROVIDER_ERROR'}),{status,headers:{'content-type':'application/json'}}));await assert.rejects(client.library(),error=>!error.message.includes('RAW_PROTECTED_PROVIDER_ERROR'))}
+ const a=fixture('clinic');for(const value of[{}, {...a.library,saveScope:'wrong'},{...a.library,reports:[a.summary,a.summary]},{...a.library,coverage:{...a.library.coverage,complete:true}},{...a.library,total:0}])assert.throws(()=>validateReportLibrary(value));
+ const client=createReportClient(async()=>new Response('<html>sign in</html>',{headers:{'content-type':'text/html'}}));await assert.rejects(client.library());
+});
+test('reader contracts project display fields only and do not retain unexpected provider identifiers or mutable shared fixture objects',async()=>{
+ const a=fixture('clinic');const library=validateReportLibrary({...a.library,providerToken:'DO_NOT_COPY',reports:[{...a.summary,recipient:'PRIVATE_ADDRESS'}]});assert(!JSON.stringify(library).includes('PRIVATE_ADDRESS'));assert(!JSON.stringify(library).includes('DO_NOT_COPY'));library.reports[0].title='Changed locally';assert.equal(a.summary.title,'clinic saved brief');const body=await validateReportBody({...a.body,recipient:'PRIVATE_ADDRESS',providerToken:'DO_NOT_COPY'},a.library,a.summary);assert(!JSON.stringify(body).includes('PRIVATE_ADDRESS'));assert(!JSON.stringify(body).includes('DO_NOT_COPY'));
+});
+test('full portable report route retains dated reader semantics and neutral route-template parity',()=>{
+ const route=readFileSync(root+'app/src/routes/briefings/+page.svelte','utf8'),template=readFileSync(root+'packages/agent-setup/frontend/routes/briefings/+page.svelte','utf8');assert.equal(route,template);assert(route.includes('$lib/executive/ExecutiveBriefings.svelte'));assert(route.includes('portalProfile.portalName||portalProfile.assistantName'));
+ const reader=readFileSync(root+'app/src/lib/executive/ExecutiveBriefings.svelte','utf8');assert(reader.includes('createReportReadSession'));assert(reader.includes('portalProfile.locale'));assert(reader.includes('portalProfile.timeZone'));assert.doesNotMatch(reader,/\{@html|agiltax|localhost|credential/);
+});

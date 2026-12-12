@@ -1,0 +1,22 @@
+Google Calendar, Gmail, Google Drive, Google Docs and Google Sheets are trademarks of Google LLC.
+
+The included unchanged product artwork is used only to identify an actual
+adapter-attested source or its original navigation, with a visible product name.
+It is not an endorsement, affiliation, partnership, authentication button or
+claim that a connection is currently working. It must not replace the portal's
+own identity. These brand assets are not licensed as MIT/Apache software.
+
+First-party artwork directory:
+https://about.google/brand-resource-center/products-and-services/
+
+First-party product UI/icon usage and legal attribution guidance:
+https://partnermarketinghub.withgoogle.com/brands/google/use-cases/product-co-branding/
+
+First-party organizational deployment guidelines:
+https://knowledge.workspace.google.com/admin/getting-started/brand-your-internal-communications-with-google-workspace
+
+Reviewed 2026-11-28. Exact downloaded URLs and SHA-256 digests are retained in
+docs/licenses/provider-icons.json; existing Docs/Sheets artwork is separately
+recorded in docs/licenses/file-type-icons.json. Serve the local assets, never a
+third-party tracking/hotlink endpoint. Preserve the artwork's aspect ratio and
+colors; do not recolor, distort or combine it into a new brand.

@@ -1,0 +1,16 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {assertBusinessEvidence,emptyBusinessEvidence} from '../shared/business-evidence.mjs';
+import {createBusinessRecordsReader} from '../server/business-records-view.mjs';
+const installationId='test-office',saveScope='a'.repeat(64),at='2026-11-28T10:00:00Z';
+const item={id:'choice-1',title:'Work choice',choice:'Continue the accepted assignment',nextStep:'The source record names the remaining acceptance step',observedAt:at,sourceLabel:'Saved worker run',qualification:'Recorded execution, not business completion.'};
+const sample=()=>({...emptyBusinessEvidence(installationId,saveScope),state:'partial',checkedAt:at,decisions:[item]});
+test('recorded choices preserve date, source and narrower qualification',()=>{const v=sample();assert.equal(assertBusinessEvidence(v,installationId,saveScope),v);});
+test('foreign installation and actor scopes are rejected',()=>{assert.throws(()=>assertBusinessEvidence(sample(),'other',saveScope));assert.throws(()=>assertBusinessEvidence(sample(),installationId,'b'.repeat(64)));});
+test('private/unknown item fields and malformed dates are rejected',()=>{for(const changes of [{secret:'no'},{observedAt:'today'},{choice:'<script>'}]){const v=sample();v.decisions=[{...item,...changes}];assert.throws(()=>assertBusinessEvidence(v,installationId,saveScope));}});
+test('unavailable cannot carry records and duplicate IDs cannot be hidden',()=>{const v=sample();v.state='unavailable';assert.throws(()=>assertBusinessEvidence(v,installationId,saveScope));v.state='partial';v.decisions.push({...item});assert.throws(()=>assertBusinessEvidence(v,installationId,saveScope));});
+test('evidence owner is never called for a forbidden actor',async()=>{let called=0;const reader=createBusinessRecordsReader({installationId,canRead:()=>false,read:()=>{throw Error('should not call')},readEvidence:()=>{called++;}});await assert.rejects(reader.read('foreign'),{status:403});assert.equal(called,0);});
+test('invalid optional evidence fails closed without losing existing records',async()=>{const reader=createBusinessRecordsReader({installationId,canRead:()=>true,read:()=>({available:true,current:true,coverage:'bounded',work:[],documents:[],upcoming:[],office:{items:[],sources:[]}}),readEvidence:()=>sample()});const v=await reader.read('engineer');assert.equal(v.evidence.state,'unavailable');assert.equal(v.available,true);});
+
+test('top-level private fields fail closed',()=>{const v=sample();v.secret='never project';assert.throws(()=>assertBusinessEvidence(v,installationId,saveScope));});
+test('authorized evidence producer receives exact derived scope and preserves records',async()=>{let scope;const reader=createBusinessRecordsReader({installationId,canRead:a=>a==='engineer',read:()=>({available:true,current:true,coverage:'bounded',work:[],documents:[],upcoming:[],office:{items:[],sources:[]}}),readEvidence:({actor,installationId,saveScope})=>{scope=saveScope;assert.equal(actor,'engineer');return{...sample(),installationId,saveScope};}});const v=await reader.read('engineer');assert.equal(v.evidence.saveScope,scope);assert.equal(v.evidence.decisions[0].nextStep,item.nextStep);assert.equal(v.evidence.decisions[0].rationale,undefined);assert.equal(v.available,true);});

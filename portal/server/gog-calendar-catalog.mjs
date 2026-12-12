@@ -1,0 +1,14 @@
+import{execFile}from'node:child_process';import{createHash}from'node:crypto';
+import{createGogCalendarSource}from'./gog-calendar-source.mjs';
+/** Existing authorized account only; selection never creates a provider calendar. */
+export function createGogCalendarCatalog({installationId,sourceId,binary,account,environment=()=>process.env,execute=null,readMeetings=async()=>[],now=Date.now,ttlMs=60000}={}){
+ if(!installationId||!sourceId||!binary||!account)throw Error('Explicit authorized provider catalog binding required');
+ const run=execute??(request=>new Promise((resolve,reject)=>execFile(request.file,request.args,{env:request.env,timeout:18000,maxBuffer:1000000,windowsHide:true},(e,out)=>e?reject(Error('Authorized calendar list unavailable')):resolve(out))));
+ let value=null,pending=null,retryAt=0,mapping=new Map();
+ async function refresh(){try{const raw=await run({file:binary,args:['calendar','calendars','--max','100','--account',account,'--json','--no-input','--readonly','--gmail-no-send'],env:await environment()}),d=typeof raw==='string'?JSON.parse(raw):raw;if(!Array.isArray(d?.calendars)||d.calendars.length>100)throw Error('Invalid authorized catalog');const next=new Map(),calendars=[];
+  for(const c of d.calendars){if(!c||!['owner','writer','reader'].includes(c.accessRole)||typeof c.id!=='string'||!c.id)continue;const id='calendar:'+createHash('sha256').update(JSON.stringify([installationId,sourceId,c.id])).digest('hex');next.set(id,c.id);let label=typeof c.summaryOverride==='string'?c.summaryOverride:typeof c.summary==='string'?c.summary:'';label=label.replace(/[\x00-\x1f<>]/g,' ').trim().slice(0,160);if(!label||/^[^\s@]+@[^\s@]+$/.test(label))label=c.primary?'Primary calendar':'Authorized calendar';calendars.push({id,label,primary:c.primary===true,timeZone:c.timeZone,provider:{id:'google-calendar',label:'Google Calendar',provenance:'verified-adapter'},readAuthorized:true});}
+  const meetingBindings=await readMeetings();mapping=next;value={installationId,state:d.nextPageToken?'partial':'current',checkedAt:new Date(now()).toISOString(),hasMore:!!d.nextPageToken,calendars,meetingBindings};retryAt=0;
+ }catch(error){retryAt=now()+Math.max(60000,error?.retryAfterMs??60000);value=null;mapping=new Map();}}
+ async function read(request){if(request?.installationId!==installationId)throw Error('Calendar catalog installation mismatch');if(!value||now()-Date.parse(value.checkedAt)>=ttlMs){if(now()>=retryAt){if(!pending)pending=refresh().finally(()=>{pending=null;});await pending;}}if(!value)throw Error('Authorized calendar list unavailable');return structuredClone(value);}
+ return Object.freeze({read,async sourceFor(id){await read({installationId});const calendarId=mapping.get(id);if(!calendarId)throw Error('Calendar no longer authorized');return createGogCalendarSource({installationId,sourceId:id,binary,account,calendarId,environment,now});}});
+}
