@@ -1,4 +1,13 @@
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{let val=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-type]').forEach(r=>r.hidden=val!=='all'&&r.dataset.type!==val);document.getElementById('bom-count').textContent=[...document.querySelectorAll('[data-type]')].filter(r=>!r.hidden).length+' modules shown';}));const search=document.getElementById('faq-search');if(search)search.addEventListener('input',()=>{let term=search.value.toLowerCase().trim(),n=0;document.querySelectorAll('.faq-group').forEach(g=>{let visible=0;g.querySelectorAll('details').forEach(d=>{d.hidden=!!term&&!d.textContent.toLowerCase().includes(term);if(!d.hidden){visible++;n++;}});g.hidden=visible===0});document.getElementById('faq-count').textContent=n+' questions shown';});
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{let val=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.querySelectorAll('[data-type]').forEach(r=>r.hidden=val!=='all'&&r.dataset.type!==val);document.getElementById('bom-count').textContent=[...document.querySelectorAll('[data-type]')].filter(r=>!r.hidden).length+' modules shown';}));const search=document.getElementById('faq-search');
+if(search){
+ const reset=document.getElementById('faq-reset'),empty=document.getElementById('faq-empty');
+ const filter=()=>{const term=search.value.toLowerCase().trim();let n=0;document.querySelectorAll('.faq-group').forEach(g=>{let visible=0;g.querySelectorAll('details').forEach(d=>{d.hidden=!!term&&!d.textContent.toLowerCase().includes(term);if(!d.hidden){visible++;n++;}});g.hidden=visible===0});document.getElementById('faq-count').textContent=n+' question'+(n===1?'':'s')+' shown';if(empty)empty.hidden=n!==0;if(reset)reset.hidden=!term;};
+ search.addEventListener('input',filter);
+ if(reset)reset.addEventListener('click',()=>{search.value='';filter();search.focus()});
+ const openAnchor=()=>{let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}const d=document.getElementById(id);if(d&&d.tagName==='DETAILS'){search.value='';filter();d.open=true;d.scrollIntoView({block:'start'})}};
+ window.addEventListener('hashchange',openAnchor);openAnchor();
+}
+
 /* Optional production binding: set data-availability-url to the reviewed same-origin
    aggregate proxy. A blank URL is deliberately disconnected in this review. */
 document.querySelectorAll('[data-ltd-counter]').forEach(card=>{
