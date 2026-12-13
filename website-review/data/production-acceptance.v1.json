@@ -123,8 +123,8 @@
     {
       "id": "CONTENT-03",
       "group": "Offer and substantive content",
-      "requirement": "55 historical FAQ IDs plus ten new questions and any additional live questions preserved; corrected claims, search, no-result and anchor behavior",
-      "evidence_required": "FAQ parity + UI tests",
+      "requirement": "All 55 historical FAQ IDs plus 39 additions (94 candidate questions), all further live questions, and anchors preserved; customer-first plain-language Q&A; each claim checked against its actual authority; search/no-results/reset and HTML/data parity.",
+      "evidence_required": "FAQ editorial review, live export reconciliation, per-claim review, exact Q&A parity and browser tests",
       "status": "not_run"
     },
     {
@@ -230,6 +230,20 @@
       "group": "Readiness and cutover",
       "requirement": "Product Hunt launch package ready only after verified evaluation, fulfillment, support and media claims; no scheduling without authorization",
       "evidence_required": "launch readiness record",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-09",
+      "group": "Working customer journeys",
+      "requirement": "WPUIAI real qualifying LTD sales and legitimate allocation commitments reconciled against 50; owner-approved policy and exact reviewed cleanup only; real customer licenses preserved; canonical merchant atomic allocation admission across standalone/bundle/QR.",
+      "evidence_required": "linked WPUIAI PR #16, private owner approval and masked reconciliation receipt, sandbox last-slot and customer entitlement regression tests",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-10",
+      "group": "Working customer journeys",
+      "requirement": "Premium original-blue lifetime counter shows verified sold and available; held/reserved distinct, unknown/stale and sold-out honest; responsive four-width and accessible, no false urgency; approved later price only after verified exhaustion.",
+      "evidence_required": "aggregate authority binding and freshness tests, state screenshots at 365/767/1024/1440, actual offer and checkout parity",
       "status": "not_run"
     }
   ],
