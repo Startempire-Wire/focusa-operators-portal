@@ -3,14 +3,15 @@
 
 ## Read in this order
 1. [BUILD-AGENT-HANDOFF.md](BUILD-AGENT-HANDOFF.md) — governing implementation and preservation contract.
-2. [Production acceptance ledger](data/production-acceptance.v1.json) — 27 requirements, all initially not_run. Record actual evidence; do not mark them passed because this document exists.
+2. [Production acceptance ledger](data/production-acceptance.v1.json) — 35 requirements, all initially not_run. Record actual evidence; do not mark them passed because this document exists.
 3. [Operator Deployment product/continuity contract](../docs/operator-deployment-product-contract-v2.md) — 38-module commercial scope, required portal, existing-customer protections and proposed terms.
 4. [Positioning baseline](../docs/operator-deployment-positioning-v1.md) — Make intelligence a business asset; two adoption paths; FDE and Private AI Operations.
 5. [Website review README](README.md) — prototype, broader audit, video and launch assets.
 6. Four review pages ([home](index.html), [software](product.html), [deployment](operator-deployment.html), [FAQ](faqs.html)), [BOM](data/deployment-bom.json), [FAQ data](data/buyer-faq.json), [CSS](assets/site.css), [JS](assets/site.js).
 7. [WPUIAI lifetime license allocation PR #16](https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16) — true sales vs test records, owner-approved reconciliation, and the authoritative 50-unit counter.
 8. [Focusa install-site reconciliation PR #762](https://github.com/Startempire-Wire/focusa/pull/762) — installer aliases, current release, activation, purchase/lease recovery, blue design, first verified work and lifecycle continuity. Coordinate actual source work with the website and WPUIAI merchant.
-9. [FAQ editorial and claim review](FAQ-EDITORIAL-REVIEW.md), then [copyable server prompt](SERVER-PROMPT.md).
+9. [Integrated experience and launch-quality contract](INTEGRATED-EXPERIENCE-CONTRACT.md) — cross-domain customer journey, shared facts, visual quality rubric, agent discovery, operational readiness and acceptance.
+10. [FAQ editorial and claim review](FAQ-EDITORIAL-REVIEW.md), then [copyable server prompt](SERVER-PROMPT.md).
 
 Authority order: existing signed customer agreements and real merchant/license/provider contracts remain authoritative for live rights and effects; owner's latest explicit directions govern the design and planned scope; the handoff governs implementation; the prototype is illustrative source material, not an exhaustive migration or approved production theme. Proposed new prices, quantities, timeline, support and milestone terms require commercial approval before publication. No new approval is needed to perform ordinary authorized discovery, archiving, implementation and isolated staging/testing. The original blue identity (sky blue, darker blue, navy, grayscale) supersedes all earlier green mockups.
 
@@ -19,7 +20,7 @@ Verified candidate inventory (updated after the FAQ and lifetime-counter revisio
 - 94 distinct FAQ records; all 55 historical identities from Focusa PR #726's proposed dataset at f8dc34ff925265a098bca1699385d9015ad91de8 are present. All 65 prior candidate Q&As were editorially reviewed/reworked; 29 more added, for 39 additions over the original 55. All 94 HTML records are synchronized with the JSON, with original question and section anchors preserved. Reconcile current live WP export and supported claims before publication.
 - 38 distinct module IDs, all present in deployment HTML; OD-013 Core, qualified release required.
 - Four static pages and shared blue/neutral CSS and JS; not tested on actual WordPress or in a browser by the author of this handoff.
-- 29 acceptance requirements, all not_run. Required widths 365/767/1024/1440, fluid clamp/grid interpolation and accessibility checks.
+- 35 acceptance requirements, all not_run. Required widths 365/767/1024/1440, fluid clamp/grid interpolation and accessibility checks.
 - Complete content/route migration ledgers are NOT yet populated from the actual site. They are explicit first-stage deliverables for the build agent.
 
 ## Seed content crosswalk — expand from real source, do not treat as complete
