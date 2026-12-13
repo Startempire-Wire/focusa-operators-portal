@@ -36,7 +36,7 @@ test('neutral generated layout equals real generic product shell with reactive a
  assert.doesNotMatch(template,/knowledgeCatalog\.generated|SimplyLucy/);
 });
 test('portable generated routes retain calendar configuration and real meeting actions in the reviewed placement',()=>{
- for(const route of ['today','calendar','settings'])assert.equal(readFileSync(join(root,'packages/agent-setup/frontend/routes',route,'+page.svelte'),'utf8'),readFileSync(join(root,'app/src/routes',route,'+page.svelte'),'utf8'),route+' source/template parity');
+ for(const route of ['today','calendar','settings','talk'])assert.equal(readFileSync(join(root,'packages/agent-setup/frontend/routes',route,'+page.svelte'),'utf8'),readFileSync(join(root,'app/src/routes',route,'+page.svelte'),'utf8'),route+' source/template parity');
  const today=readFileSync(join(root,'app/src/routes/today/+page.svelte'),'utf8');
  assert(today.includes('<ConnectedCalendar compact/><ConnectedBoard/>'),'Homepage stays a compact calendar and card preview');assert(!today.includes('<WorkspaceWelcome/>'));assert(!today.includes('<MeetingLinkActions compact/>'),'Meeting tools remain on the dedicated Calendar instead of adding duplicate homepage chrome');
  const settings=readFileSync(join(root,'app/src/routes/settings/+page.svelte'),'utf8');assert(settings.includes('<CalendarSettings/>'));assert(settings.includes('<ConnectionsSettings/>'));

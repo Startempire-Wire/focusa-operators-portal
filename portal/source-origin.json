@@ -1302,12 +1302,14 @@
     "packages/agent-setup/frontend/routes/talk/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/talk/+page.svelte",
       "sourceSha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c",
-      "sha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c"
+      "sha256": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+      "transformed": true
     },
     "app/src/routes/talk/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/talk/+page.svelte",
       "sourceSha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c",
-      "sha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c"
+      "sha256": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+      "transformed": true
     },
     "app/static/appearance.js": {
       "sourcePath": "app/static/appearance.js",
@@ -1626,7 +1628,7 @@
       "sourcePath": "app/src/lib/utilities/guide-view.test.mjs",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "cb67bf8eb4023d62d3bccf04f6485f387b19b9ba4a9d24f7db87a20d0a32d17b",
-      "sha256": "d81575a86a85ea5f8c6ec5c05ff61bded3ce657e902cf30d5f0f824659c933d6",
+      "sha256": "d418a8a6fe216ea1c4e89d083f3ff8843bd438d1b98cf8ed882faddd5c34ff07",
       "transformed": true,
       "productChanges": [
         {
@@ -1762,7 +1764,7 @@
       "sourcePath": "app/src/lib/shell/mobile-experience.css",
       "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
       "sourceSha256": "7505f211ad8e3648b408ea2affff9f9f73e8a774de3d708814eb23432ec0f8df",
-      "sha256": "68c6c2f2f28161dbbb351e24790f1135ecec25a214a85198af8b47516d060da5",
+      "sha256": "1dd14ab492774ad703ec23f444991b1ed9145e9d6540680b83c8876dee8eb93e",
       "transformed": true
     },
     "app/static/fonts/OfficeColorEmoji-0.woff2": {
@@ -1977,7 +1979,7 @@
     "app/src/lib/shell/portal-title-bar.test.mjs": "68513a8b9cb5ccf850d74ffeead456a1e38d563079e171104c0914800d22d96e",
     "docs/brand-first-shell.md": "913ab1bae87969a81f34dd05f25bbd51e6f804c8121d29979ed193a39ccdbac5",
     "packages/agent-setup/frontend-source-selection.mjs": "ac0b653bb8f260af289ffeadea5824613084f382c9e5f934d9ad05f2a35ca878",
-    "tests/frontend-source-selection.test.mjs": "7a125be18d1098e6793aeaafbd7a594af6e3bfc3d914078b1837dc53028c4145",
+    "tests/frontend-source-selection.test.mjs": "8a4de91a9a382b34c382178d8d43281cf3f30f45c2c33c3db6a399d1a597b6ef",
     "docs/setup/frontend-transfer-source-parity.md": "ec6ff9bd8155ef779ca4e38123b6297cbe52d2d87d9904e304bd98dc3ef915d8",
     "app/src/routes/briefings/+page.svelte": "170dead5c107c6a5f81e3de35ea4ea35b3397862a5cd6de28e5cb016c980890b",
     "app/src/lib/reports/ReportLibrary.svelte": "dee63c1e94e930eeff318aad06171bed770d613ffe1e9ecdaa49e1451eee4411",
@@ -2074,7 +2076,7 @@
     "packages/agent-setup/frontend/routes/today/+page.svelte": "aeff9e8d4c5dd6c1d5fd0a41cc90ad224427b41fb943cf5bacd5b3e9ee41adf3",
     "shared/portal-agent-controls.test.mjs": "d74191a353ab883830531ad8db0a9492f030e9abc6466e9719a8c59816af5e8d",
     "shared/portal-presentation.mjs": "31135f92bfc99955d37ae531efd9884ea6d4b446107c1123a34c6048466218bf",
-    "app/src/lib/calendar/ConnectedCalendar.svelte": "cb23e45e1814029436fa02c46eb45c224f8424bcc660f4e25a88948418797aa7",
+    "app/src/lib/calendar/ConnectedCalendar.svelte": "56925404b0e41ca295de4eb3100b43334e2feb2b9acfba1361457ead125eacd2",
     "app/src/lib/calendar/presentation.ts": "de3968dddbb51144fc8af7f2d9fe05fd4de191019aa2d079bb5d457af57ca010",
     "app/src/routes/calendar/+page.svelte": "ee4699d6cf7612781b7a8cd67c491f2e72c06c303f36a016376911811df5dcb4",
     "docs/calendar-foundation.md": "756c129f23009e214c063538d2a97ffe27560d37a6f9b12922256529917f4b1c",
@@ -2331,10 +2333,13 @@
     "app/src/lib/portal/OfficeFeature.svelte": "42cb88a51ac7e2c8cf4ad3bec96a08a1add35c51bd7b7d7e0cfd5ca32be1995a",
     "app/src/lib/portal/OfficeSources.svelte": "156be9166cec79c9cba68ab421c0cdd8eff4938432ca28ce0c1f552d8bfc1b28",
     "app/src/lib/portal/features.svelte.ts": "72e198cfcb9c4b0a73aec8e364b09044827eddf6f4bf2e326a7d86cd8d2b183c",
-    "app/src/lib/shell/mobile-experience.css": "68c6c2f2f28161dbbb351e24790f1135ecec25a214a85198af8b47516d060da5",
+    "app/src/lib/shell/mobile-experience.css": "1dd14ab492774ad703ec23f444991b1ed9145e9d6540680b83c8876dee8eb93e",
     "app/src/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
     "packages/agent-setup/frontend/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
-    "server/portal-core-runtime.mjs": "d356f6dcdaa3615a5a593946bd26b74555917aad757100f53578b495ae853551"
+    "server/portal-core-runtime.mjs": "d356f6dcdaa3615a5a593946bd26b74555917aad757100f53578b495ae853551",
+    "app/src/lib/utilities/guide-view.test.mjs": "d418a8a6fe216ea1c4e89d083f3ff8843bd438d1b98cf8ed882faddd5c34ff07",
+    "app/src/routes/talk/+page.svelte": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+    "packages/agent-setup/frontend/routes/talk/+page.svelte": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da"
   },
   "postExtractionPolicy": "Initial extraction/source hashes are retained. Current sha256 values and productAuthoredFileHashes cover reviewed product-source increments; they do not claim a customer deployment or business outcome.",
   "provenanceReconciliations": [

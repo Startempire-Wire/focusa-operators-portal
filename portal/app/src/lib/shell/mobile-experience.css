@@ -14,14 +14,14 @@
  :root[data-density=compact]{--page-pad:.875rem;--space:.7rem;--card-pad:.875rem;--reading-line:1.5;--density-heading:1.5rem}
  main :is(input:not([type='checkbox']):not([type='radio']),select,textarea){font-size:1rem!important}
  html{scroll-padding-top:var(--portal-header-height,64px);scroll-padding-bottom:calc(var(--mobile-dock-height,72px) + 1rem)}
- .portal-chrome,:root[data-density=compact] .portal-chrome{display:grid;grid-template-columns:minmax(0,1fr) 176px;align-items:center;position:sticky;top:0;z-index:30;min-height:64px;padding:env(safe-area-inset-top,0px) .75rem 0;background:color-mix(in srgb,var(--surface) 96%,transparent);border-bottom:1px solid var(--border);backdrop-filter:none}
+ .portal-chrome,:root[data-density=compact] .portal-chrome{display:grid;grid-template-columns:minmax(0,1fr) 18rem;align-items:center;position:sticky;top:0;z-index:30;min-height:64px;padding:env(safe-area-inset-top,0px) .75rem 0;background:color-mix(in srgb,var(--surface) 96%,transparent);border-bottom:1px solid var(--border);backdrop-filter:none}
  .portal-chrome .portal-title-bar,:root[data-density=compact] .portal-chrome .portal-title-bar{padding:0;min-height:63px;border:0;background:transparent}
  .portal-brand,:root[data-density=compact] .portal-brand{gap:.45rem}.portal-brand img,:root[data-density=compact] .portal-brand img{width:30px;height:30px;border-radius:10px}
  .portal-brand strong,:root[data-density=compact] .portal-brand strong{font-size:.9rem;font-weight:720;max-width:none;line-height:1.3;letter-spacing:-.025em;white-space:normal;overflow:visible;text-overflow:clip}.portal-brand small{display:none}
  .portal-chrome .global-tools,:root[data-density=compact] .portal-chrome .global-tools{position:static;padding:0;min-height:48px;border:0;background:transparent;backdrop-filter:none;gap:0}
- .portal-chrome .tool-buttons{justify-content:flex-end;gap:0}.portal-chrome .appearance-slot{margin:0;flex:0 0 44px}
- .portal-chrome .utility-button,:root[data-density=compact] .portal-chrome .utility-button{width:44px;min-width:44px;min-height:48px!important;padding:0;border:0;border-radius:12px;color:var(--muted)}
- .portal-chrome .utility-button>span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+ :root .portal-chrome .tool-buttons{flex:1;justify-content:space-around;gap:0}.portal-chrome .appearance-slot{margin:0;flex:0 0 44px}
+ :root .portal-chrome .utility-button,:root[data-density=compact] .portal-chrome .utility-button{flex:1 1 auto;width:auto;min-width:44px;min-height:44px!important;gap:.25rem;flex-direction:row;font-size:.8rem;padding:0;border:0;border-radius:12px;color:var(--muted)}
+ :root .portal-chrome .utility-button>span{position:static;clip:auto;width:auto;height:auto;padding:0;margin:0;overflow:visible}
  :root .app-shell .sidebar{display:none!important}
  :root .app-shell{--notification-bottom-offset:calc(var(--mobile-dock-height,72px) + .5rem)}
  :root .app-shell .mobile-dock{display:flex;flex-wrap:wrap;gap:0;padding:.4rem max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left));background:color-mix(in srgb,var(--surface) 96%,transparent);box-shadow:0 -4px 24px #00000007;border-top:1px solid var(--border)}
@@ -199,13 +199,10 @@
  :root main .settings-tabs [role=tab]{font-size:.82rem!important;letter-spacing:-.02em;padding-inline:.1rem}
  :root main .office-views a{padding-inline:.2rem}
 }
-@media(max-width:420px){
+@media(max-width:639px){
  :root .portal-chrome,:root[data-density=compact] .portal-chrome{grid-template-columns:1fr;gap:0;padding:.25rem .75rem 0}
  :root .portal-chrome .portal-title-bar{min-height:44px}
  :root .portal-chrome .global-tools{min-height:44px}
- :root .portal-chrome .tool-buttons{flex:1;justify-content:space-around}
- :root .portal-chrome .utility-button,:root[data-density=compact] .portal-chrome .utility-button{flex:1 1 auto;width:auto;min-height:44px!important;gap:.25rem;flex-direction:row;font-size:.8rem}
- :root .portal-chrome .utility-button>span{position:static;clip:auto;width:auto;height:auto;padding:0;margin:0;overflow:visible}
 }
 @media(min-width:1024px){
  :root .portal-chrome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--border)}

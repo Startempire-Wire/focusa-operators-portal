@@ -8,3 +8,26 @@ test('all structured guide text remains editable without an owner-facing static-
 test('structured editing fields use the shared light and dark theme surfaces and readable text tokens',()=>{for(const path of['GuideBlocksEditor.svelte','GuideInlineEditor.svelte']){const source=readFileSync(new URL(path,import.meta.url),'utf8');assert(!source.includes('--panel'));assert(!source.includes('--line,'));assert(source.includes('background:var(--surface-alt,var(--surface,#fff))'));assert(source.includes('color:var(--text,inherit)'));assert(source.includes('var(--border,'));assert(source.includes('textarea,input,select'));}});
 
 test('mobile reader controls link to the canonical guide sections without altering paper or editor rendering',async()=>{const{default:Reader}=await server.ssrLoadModule('/src/lib/utilities/GuideReader.svelte'),{render}=await server.ssrLoadModule('svelte/server');const output=render(Reader,{props:{guide:{mode:'configured',title:'Portable guide',intro:'Approved introduction.',sections:[{id:'first',title:'Start here',kind:'paragraphs',body:['Original approved text.']}]}}}).body;assert.match(output,/About this guide/);assert.match(output,/Find a section/);const target=output.match(/href="#([^"]+)"/);assert(target);assert(output.includes('id="'+target[1]+'"'));assert.equal((output.match(/Original approved text\./g)||[]).length,1);const editor=readFileSync(new URL('../portal/BusinessSettings.svelte',import.meta.url),'utf8');assert(!editor.includes('GuideReader'));});
+
+test('Talk uses the configured chat mode and never promises an embedded draft for a private link',async()=>{
+ const {default:Talk}=await server.ssrLoadModule('/src/routes/talk/+page.svelte');
+ const {features,publishFeatures}=await server.ssrLoadModule('/src/lib/portal/features.svelte.ts');
+ const {render}=await server.ssrLoadModule('svelte/server');
+ const before={...features};
+ try{
+  const page=(chat,assistantLink)=>{
+   publishFeatures({status:'core-ready',capabilities:{office:{chat},assistantLink}});
+   return render(Talk).body;
+  };
+  const external=page(false,'https://chat.example.test/office');
+  assert.match(external,/opens in a new tab/);
+  assert.match(external,/href="https:\/\/chat\.example\.test\/office"/);
+  assert.doesNotMatch(external,/small window|your draft stays/);
+  const missing=page(false,null);
+  assert.match(missing,/Chat is not connected/);
+  assert.doesNotMatch(missing,/small window|new tab/);
+  const embedded=page(true,null);
+  assert.match(embedded,/small window/);
+  assert.doesNotMatch(embedded,/new tab/);
+ }finally{Object.assign(features,before);}
+});
