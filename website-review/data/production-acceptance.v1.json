@@ -245,7 +245,50 @@
       "requirement": "Premium original-blue lifetime counter shows verified sold and available; held/reserved distinct, unknown/stale and sold-out honest; responsive four-width and accessible, no false urgency; approved later price only after verified exhaustion.",
       "evidence_required": "aggregate authority binding and freshness tests, state screenshots at 365/767/1024/1440, actual offer and checkout parity",
       "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-01",
+      "group": "Single authority for public facts",
+      "requirement": "Homepage/product/pricing/FAQ/deployment/install/status/receipt data agree with actual applicable merchant offer, release and scope version. Verify original 3 direct purchase paths and facade grants; no widening authority to fix navigation. Reject unapproved or stale facts.",
+      "evidence_required": "Versioned source-to-consumer matrix, automated parity checks, actual direct UIAI-only path and negative facade tests",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-02",
+      "group": "Cross-domain handoff and resume",
+      "requirement": "Evaluate, direct purchase of each offer, service inquiry/booking, existing license, existing deployment, interrupted checkout/activation and sold-out/unavailable journeys reach owner-confirmed states. Preserve exact original request and authorized return destination. Test replay, lost response, expiry and wrong account; no duplicate effect or private data leakage.",
+      "evidence_required": "Actual staged URL/action transitions, sandbox receipts, negative and recovery cases; qualified first-work receipt where applicable",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-03",
+      "group": "Customer decision and fixed-scope fit",
+      "requirement": "Package matrix and printable/public-safe scope summary generated from applicable approved source; full module boundaries and separate costs clear. Existing application/meeting path accepts minimum fit/contact information, acknowledges only after real receipt, never issues a binding quote or demands unnecessary meeting for software.",
+      "evidence_required": "Content parity, scope/offer version, print/mobile view, sandbox lead receipt and no duplicate",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-04",
+      "group": "Visual quality across customer touchpoints",
+      "requirement": "Review actual before/after captures for brand, editorial hierarchy, diagrams, real proof, commercial UI and transactional/error states at required widths and themes; match original blue tokens and maintain customer portal white-label independence.",
+      "evidence_required": "Reference board, component/token inventory, matched captures and resolved visual defect checklist",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-05",
+      "group": "Machine-readable and human-readable parity",
+      "requirement": "Discover existing canonical agent/product/install metadata, and fill only missing public discovery through the owning source. Approved offers, versioned availability, supported routes, published FAQ/BOM and human content agree; essential links/content survive no JS; no private review data or new unauthenticated write path.",
+      "evidence_required": "Public-safe discovery schema/links, structured data parity, clean agent discovery test and privacy negatives",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-06",
+      "group": "Operational launch resilience and actual outcomes",
+      "requirement": "Consent-safe cross-domain funnel distinguishes clicks, paid receipts, license, install, first work and qualified service leads; bounded launch-capacity and failure tests; named support/monitor owner; rollback preserves genuine post-cutover orders, licenses and meetings. Keep launch/film/commercial approvals separate from safe site improvements.",
+      "evidence_required": "Sandbox event/receipt reconciliation, monitoring/support runbook, capacity/recovery/rollback evidence and approved launch asset checklist",
+      "status": "not_run"
     }
   ],
-  "settlement": "No production-complete claim until mandatory live functionality, authorized offer, preservation, visual and recovery receipts pass. Keep unrelated media and unapproved price work separate; do not invent external-user-testing prerequisite. Existing customer agreements unchanged."
+  "settlement": "No production-complete claim until mandatory live functionality, authorized offer, preservation, visual and recovery receipts pass. Keep unrelated media and unapproved price work separate; do not invent external-user-testing prerequisite. Existing customer agreements unchanged.",
+  "integration_authority": "website-review/INTEGRATED-EXPERIENCE-CONTRACT.md"
 }
