@@ -1,4 +1,4 @@
-Modernize Focusa.dev end to end: https://github.com/Startempire-Wire/focusa-operators-portal/pull/4 — read website-review/START-HERE.md, BUILD-AGENT-HANDOFF.md, data/production-acceptance.v1.json, INTEGRATED-EXPERIENCE-CONTRACT.md, TYPOGRAPHY-ICONOGRAPHY-RHYTHM.md and linked contracts. Prototype only; preserve real WP.
+Modernize Focusa.dev end to end: https://github.com/Startempire-Wire/focusa-operators-portal/pull/4 — read website-review/START-HERE.md and ALL linked contracts, including TYPOGRAPHY-ICONOGRAPHY-RHYTHM.md. Prototype only; preserve real WP.
 
 Find WP/theme, Meet/calendar, merchant and license owners. Archive/verify restore; map every existing section, route, action and offer. Preserve substantive content, meetings/applications, 3 direct LTD checkout paths, QR, evaluation/activation/manage, install/docs/status, media, legal, data and existing agreements. Polish/reorganize; reconcile live FAQ with all 94 candidate IDs, including original 55. Deliver 38-module BOM, fixed scope, mandatory white-label portal and two adoption paths. No unapproved live price/support changes.
 
