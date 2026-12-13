@@ -6,4 +6,6 @@ Use original sky/deep blue/navy and grayscale, no green/teal. Study Stripe, Line
 
 Licensing: https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16 — reconcile true purchases against 50 LTDs, review questionable/test records WITH ME before cleanup; preserve real customers. Build authority-backed beautiful counter, no guessed numbers, atomic stock/checkout and approved post-LTD transition.
 
-Implement in owning repos, link PRs, parallelize, test staged journeys with sandbox receipts (no live payments/bookings), fix regressions, verify screenshots/rollback and authorized release. Isolate actual blockers; keep unaffected work moving. Return exact PRs, preview, evidence and parity ledger. No report-only loops, no external tester prerequisite, no waiting for another prompt.
+Install subdomain: https://github.com/Startempire-Wire/focusa/pull/762 — reconcile routes, signed releases, activation and first use.
+
+Implement in owning repos, link PRs, parallelize, test staged journeys with sandbox receipts (no live payments/bookings), fix regressions, verify screenshots/rollback and authorized release. Isolate actual blockers; keep unaffected work moving. Return PRs, preview, receipts and parity ledger. No report-only loops, external tester gates or waiting.
