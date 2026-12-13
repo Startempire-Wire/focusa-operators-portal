@@ -34,8 +34,41 @@ export function assessment(snapshot){
   }
   const total=unresolved.length?null:ordered.reduce((n,t)=>n+t.expected,0);
   const report={id,revision,starterDigest,scope:'Standalone assessment. Proposed implementation only; no installation, billing or access grant.',workflows,sources,ordered,unresolved,total,calendar:'Conditional on staffing and customer review. Hours are not elapsed time.',terms:'Provisional assumptions, not a quote. Legacy agreements control. Training and ongoing support are separately bounded.'};
+  // A sample assessment is never a grant, a scheduler request or evidence of delivery.
+  const plan=snapshot.firstOutcome;
+  if(plan!==undefined){
+    const workflow=workflows.find(w=>w.id===plan?.workflow);
+    requireThat(workflow && typeof workflow.goal==='string' && workflow.goal.trim(),'invalid_first_workflow');
+    const text=key=>{
+      const value=plan[key];
+      requireThat(typeof value==='string' && value.trim() && value.length<=500,'invalid_first_outcome');
+      return value.trim();
+    };
+    const prerequisites=workflow.sources.map(id=>{
+      const source=sources.find(s=>s.id===id);
+      return {id,observed:source.status==='observed' && token(source.evidence),liveGrant:false};
+    });
+    report.firstOutcome={workflow:workflow.id,goal:workflow.goal,owner:text('owner'),
+      prerequisites,baseline:plan.baseline==null?null:text('baseline'),
+      supervisedCheck:text('supervisedCheck'),exceptions:text('exceptions'),
+      routine:text('routine'),expansion:text('expansion'),
+      status:prerequisites.every(p=>p.observed)?'proposal_only':'evidence_missing',
+      verified:false,scheduled:false,accepted:false};
+  }
   const bytes=JSON.stringify(report,null,2);
   return {bytes,sha256:digest(bytes),report};
+}
+export function outcomeRows(plan){
+  if(!plan)return [['First outcome','Choose one measurable result with the customer before commissioning.']];
+  return [
+    ['Customer goal',plan.goal],['Responsible reviewer',plan.owner],
+    ['Baseline',plan.baseline??'Not measured. Establish a baseline before claiming improvement.'],
+    ['Required sources',plan.prerequisites.map(p=>`${p.id}: ${p.observed?'sample evidence only':'missing evidence'}; no live grant`).join('; ')],
+    ['Before access','Confirm signed scope, confidentiality, applicable data terms and source-specific read permission.'],
+    ['Supervised check',plan.supervisedCheck],['Stop and review',plan.exceptions],
+    ['Candidate routine',plan.routine],['Separate expansion',plan.expansion],
+    ['Decision','Not run, scheduled or accepted. A first result does not authorize payment or replace deployment acceptance.']
+  ];
 }
 export function agreementPack(id,revision){
   requireThat(token(id)&&token(revision),'invalid_scope');
@@ -57,7 +90,7 @@ export function reviewRoom({snapshot, members, session, now=Date.now}){
   requireThat(token(tenant) && members.every(m=>m.tenant===tenant),'foreign_tenant');
   const pack=agreementPack(id,revision), result=assessment(snapshot);
   const grants=new Map(members.map(m=>[m.actor,structuredClone(m)]));
-  requireThat(grants.size===members.length && new Set(members.map(m=>m.tenant)).size===1 && members.every(m=>token(m.tenant)&&m.engagement===id),'invalid_membership');
+  requireThat(grants.size===members.length && new Set(members.map(m=>m.tenant)).size===1 && members.every(m=>token(m.tenant)&&token(m.actor)&&m.engagement===id&&Array.isArray(m.roles)&&m.roles.every(token)),'invalid_membership');
   const events=[];
   async function identity(request){
     const s=await session(request), m=grants.get(s?.actor);
@@ -78,6 +111,12 @@ export function reviewRoom({snapshot, members, session, now=Date.now}){
       requireThat(role && m.roles.includes(role),'role');
       const prior=events.filter(e=>e.code===doc.code);
       requireThat(!prior.some(e=>['revise','decline','correct','revoke'].includes(e.type)),'reissue_required');
+      if(doc.code==='T07' && ['accept','sign','countersign'].includes(action.type)){
+        const acknowledgment=events.filter(e=>e.code==='T06');
+        requireThat(!acknowledgment.some(e=>['revise','decline'].includes(e.type)) &&
+          acknowledgment.some(e=>e.type==='sign' && e.limitsConfirmed &&
+            (action.type==='countersign' || e.actor===m.actor)),'understanding_first');
+      }
       if(action.type==='sign'){
         requireThat(prior.some(e=>e.type==='accept'&&e.actor===m.actor),'accept_first');
         if(doc.code==='T06')requireThat(action.limitsConfirmed===true,'capability_review_required');
@@ -88,7 +127,13 @@ export function reviewRoom({snapshot, members, session, now=Date.now}){
       if(action.type==='correct')requireThat(doc.code==='T09','acceptance_only');
       requireThat(!prior.some(e=>e.type===action.type && e.actor===m.actor),'duplicate');
       const record={synthetic:true,legalEffect:false,actor:m.actor,role,id,revision,code:doc.code,digest:doc.sha256,type:action.type,at:now(),previous:events.at(-1)?.hash??null};
-      if(doc.code==='T06'&&action.type==='sign')record.responses=action.responses.map(x=>x.trim());
+      if(doc.code==='T06'&&action.type==='sign'){
+        record.responses=action.responses.map(x=>x.trim());
+        record.limitsConfirmed=true;
+      }
+      if(doc.code==='T07' && ['accept','sign'].includes(action.type)){
+        record.understandingRef=events.find(e=>e.code==='T06'&&e.type==='sign'&&e.actor===m.actor).hash;
+      }
       if(action.type==='revoke')record.source=action.source;
       record.hash=digest(JSON.stringify(record));events.push(record);return structuredClone(record);
     }
