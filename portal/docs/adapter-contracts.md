@@ -27,6 +27,17 @@ The existing explicit scope contains project identity, root fingerprint and work
 
 Use the assigned cloud engine through an explicit adapter. `planUiAiReadChecks` plans health/browser-health reads only; health is not actual page rendering. Real verification needs the approved authenticated browser/session, phone/middle-width/desktop views and interaction evidence. No Windows endpoint, remote wake or second browser is a default.
 
-## Remaining adapters
+## Full-runtime adapters and return deployment
 
-Conversation/history/send, business search and report-body/library navigation need actual typed implementations with exact existing authority, source scope, original-request identities and receipts. The neutral utility factories are absent rather than connected to a previous customer's backend. They are operating-partner integration work, not owner homework. A clean empty source installation is not a fully connected business office.
+Generic conversation/history/send, business records/search, retained Team and
+report-body/library implementations are included. Their installation-owned
+readers, authority and transports are explicit inputs; an empty source instance
+is not a connected business office. See `server/chat-server.mjs`,
+`server/source-owner-adapters.mjs` and `shared/portal-extended-controls.mjs`.
+
+The full runtime also accepts injected `networkSnapshotReader`,
+`predictionReader` and `routineJobsReader`; the standalone core already exposes
+these owners. The narrow system capability/read chain is shared rather than
+substituted with general health metadata. See
+[development and existing-server integration](development-to-existing-server.md)
+for protected edge/header, state migration and release boundaries.
