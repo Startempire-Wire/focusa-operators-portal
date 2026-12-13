@@ -2,9 +2,10 @@ import { createPortalCalendarConfiguration } from '../portal/server/portal-calen
 import { createPortalNotificationService } from '../portal/server/portal-notification-service.mjs';
 import { PortalApplication } from '../portal/server/portal-application.mjs';
 import { calendarReader } from './calendar.mjs';
+import { createAdminNetworkCollector } from '../portal/server/admin-network-collector.mjs';
 import { activityReader } from './activity.mjs';
 import { join } from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { randomBytes,createHash } from 'node:crypto';
 import { existsSync,lstatSync,readFileSync,renameSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -23,10 +24,67 @@ export function recover(dir,manifest) {
  }
  renameSync(lock,join(dir,'retired-lock-'+Date.now()+'.json'));
 }
-export async function start(dir,config,frontendDirectory,frontendManifestSha256) {
+// Read only the same redacted owner projection used by Bots. A shared
+// board must never turn a private activity feed into a viewer's catalog.
+export function workflowOptions(manifest,readActivity) {
+ const {installationId,access:{ownerActors,viewerActors}}=manifest;
+ if(ownerActors.length!==1||viewerActors.length!==0)return {};
+ const actor=ownerActors[0],sourceId='enabled-workflows',optionId='primary';
+ const saveScope=createHash('sha256').update(JSON.stringify({actor,installationId})).digest('hex');
+ return {
+  coreOptions:{
+   routineCatalog:{sourceId,optionId,fromAssignedActivity:true},
+   connections:{
+    approvedSources:[{id:sourceId,label:'Scheduled workflows',cardTypes:['routines'],options:[{id:optionId,label:'Enabled workflows'}]}],
+    defaults:[{typeId:'routines',sourceId,optionId,enabled:true,refreshSeconds:60}]
+   }
+  },
+  routineJobsReader:async request=>{
+   if(request.installationId!==installationId)throw Error('Workflow scope mismatch');
+   const v=await readActivity({installationId,actor,saveScope});
+   if(v.installationId!==installationId||v.saveScope!==saveScope||v.state!=='current')return null;
+   const rows=v.workers.filter(w=>w.kind==='automation-worker');
+   const jobs=rows.map(({id,status,observedAt})=>({id,enabled:true,
+    ...(['completed','failed'].includes(status)?{lastRunStatus:status,lastRunAt:observedAt}:{})}));
+   return {installationId,complete:true,total:jobs.length,observedAt:v.checkedAt,jobs,
+    definitions:rows.map(({id,name})=>({id,label:name,jobIds:[id],enabledWhen:'all'}))};
+  }
+ };
+}
+// The private installation declares scope. A Tailscale sighting never grants
+// access, creates a machine assignment or exposes an unassigned computer.
+export function networkOptions(manifest,binding,readStatus) {
+ if(binding===undefined)return {};
+ const {installationId,access:{ownerActors}}=manifest;
+ const validId=id=>typeof id==='string'&&/^[A-Za-z0-9][A-Za-z0-9._:@+-]{0,127}$/.test(id);
+ const invalid=()=>{throw Error('Invalid private computer assignments');};
+ if(!binding||binding.provider!=='tailscale'||binding.installationId!==installationId||
+    !ownerActors.includes(binding.actor)||!Array.isArray(binding.devices)||!binding.devices.length||
+    binding.devices.length>100||!validId(binding.localDeviceId))invalid();
+ const deviceAssignments=binding.devices.map(row=>{
+  if(!validId(row?.deviceId)||!['cloud','windows','linux','mac','other'].includes(row.kind)||
+     typeof row.label!=='string'||!row.label.trim()||row.label.length>100||/[<>\x00-\x1f]/.test(row.label))invalid();
+  return {deviceId:row.deviceId,label:row.label.trim(),kind:row.kind};
+ });
+ const allowedDeviceIds=deviceAssignments.map(row=>row.deviceId);
+ if(!allowedDeviceIds.includes(binding.localDeviceId)||new Set(allowedDeviceIds).size!==allowedDeviceIds.length)invalid();
+ const network={adminActors:[binding.actor],allowedDeviceIds,deviceAssignments};
+ const networkSnapshotReader=createAdminNetworkCollector({installationId,
+  cloudDeviceId:binding.localDeviceId,assignedDeviceIds:allowedDeviceIds,
+  ...(readStatus?{execute:async()=>({stdout:JSON.stringify(await readStatus())})}:{})});
+ return {network,networkSnapshotReader};
+}
+export async function start(dir,config,frontendDirectory,frontendManifestSha256,{readStatus}={}) {
  const {manifest:m}=config,origin='https://'+m.hostname,key=randomBytes(48).toString('hex');
+ const readActivity=activityReader(join(dir,'feed'),m);
+ const {coreOptions,...workflow}=config.observer?workflowOptions(m,readActivity):{};
+ const {network,networkSnapshotReader}=networkOptions(m,config.network,readStatus);
  const app=new PortalApplication({mode:'core',bundleDirectory:join(dir,'bundle'),stateRoot:join(dir,'runtime'),
-  bridgeSecret:key,origin,port:0,frontendDirectory,frontendManifestSha256,
+  bridgeSecret:key,origin,port:0,frontendDirectory,frontendManifestSha256,assistantLink:config.assistantLink??null,
+  // Use only dedicated, operator-provisioned bindings. The core validates
+  // the installation, account, read actors and root marker before reading.
+  ...(config.recordSource?{sourceOptions:{binding:config.recordSource}}:{}),
+  ...(config.reportSource?{reportOptions:{binding:config.reportSource}}:{}),
   calendarConfigurationFactory:config.calendar?({db,installationId})=>{
    const reader=calendarReader(config), bound=config.calendar.actor;
    const selection={calendarIds:['owner-calendar'],meetingBindingId:null};
@@ -49,7 +107,9 @@ export async function start(dir,config,frontendDirectory,frontendManifestSha256)
    throw Object.assign(Error('This installation is observing runs only.'),{status:403});
   },
   workforceReadinessReader:async()=>({readyTemplateIds:[],route:'unknown',checkedAt:new Date().toISOString(),reason:'Tracking only. Starting new assignments requires an enrolled execution provider.'}),
-  workforceSupplementalActivityReader:activityReader(join(dir,'feed'),m)
+  ...workflow,...(network?{networkSnapshotReader}:{}),
+  ...(coreOptions||network?{coreOptions:{...coreOptions,...(network?{network}:{})}}:{}),
+  workforceSupplementalActivityReader:readActivity
  });
  await app.start();
  const port=app.address.port;

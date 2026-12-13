@@ -68,7 +68,7 @@
   fieldset { min-width:0; margin:0; padding:0; border:0; }
   legend { font-size:.8rem; color:var(--muted); margin-bottom:.35rem; }
   .choices { display:flex; flex-wrap:wrap; border:1px solid var(--border); border-radius:.65rem; padding:2px; gap:2px; }
-  button { display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:1 1 4rem; min-width:44px; min-height:44px; padding:.35rem; font-size:.875rem; border:0; border-radius:.45rem; background:transparent; color:var(--text); cursor:pointer; }
+  button { display:inline-flex;align-items:center;justify-content:center;gap:.35rem;flex:1 1 max-content; min-width:44px; min-inline-size:max-content; white-space:nowrap; overflow-wrap:normal; min-height:44px; padding:.35rem; font-size:.875rem; border:0; border-radius:.45rem; background:transparent; color:var(--text); cursor:pointer; }
   fieldset:disabled button { opacity:.5; cursor:wait; }
   button[aria-pressed='true'] { background:var(--accent); color:var(--on-accent); font-weight:750; }
   .appearance-controls.compact{display:block}.compact legend{font-weight:650;font-size:.75rem;margin:0 .5rem 0 0;color:var(--muted)}.compact fieldset{display:flex;align-items:center;gap:.4rem}.compact .choices{flex-wrap:nowrap;background:var(--surface)}.compact button{min-height:44px!important;min-width:0;flex:0 0 auto;font-size:.82rem;padding:.4rem .6rem}.compact button[aria-pressed='true']{background:var(--accent-bg);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 30%,transparent)}

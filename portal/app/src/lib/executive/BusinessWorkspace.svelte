@@ -1,4 +1,5 @@
 <script lang="ts">
+ import {features} from '$lib/portal/features.svelte';
  import{isUnreviewedOperatorRecord}from'../../../../shared/business-record-audience.mjs';
  import {RefreshCw,Search,SlidersHorizontal} from '@lucide/svelte';
  import SourceLink from '$lib/links/SourceLink.svelte';
@@ -14,7 +15,7 @@
  let {page='today',ref=''}=$props<{page?:string;ref?:string}>();
  type Source={id:string;label:string;state:string;message:string;checkedAt:string|null;expiresAt:string|null};
  type Row=OfficeRow&{business:string;title:string;summary:string;recordedStatus:string;amount:string;due:string;checkedAt:string|null;next:string;href:string|null;recordHref:string|null;sourceKey?:string;requestReference?:BusinessReference;manual?:boolean;qualification?:string};
- type View={revision:string;current:boolean;sourceCheckedAt:string|null;work:unknown[];documents:{title:string;href:string;business:string;modifiedAt:string|null;qualification:string}[];upcoming:{title:string;at:string;business:string;href:string|null;qualification:string;sourceCurrent:boolean}[];office?:{items:Row[];sources:Source[];coverage:string}};
+ type View={revision:string;available:boolean;current:boolean;sourceCheckedAt:string|null;work:unknown[];documents:{title:string;href:string;business:string;modifiedAt:string|null;qualification:string}[];upcoming:{title:string;at:string;business:string;href:string|null;qualification:string;sourceCurrent:boolean}[];office?:{items:Row[];sources:Source[];coverage:string}};
  type Action={id:string;title:string;details:string;status:string;created_at:string};
  const tech=/\b(?:OpenClaw|Codex|Beads|MCP|Wrangler|Playwright|debug|engineering|developer|OAuth|gateway|schema|worktree|scheduler|sha256|gog|capability[ -]proof|integration[ -]test|P[0-4])\b|\/(?:home|srv|api)\/|\b[a-f0-9]{32,}\b/i;
  let data=$state<View|null>(null),actions=$state<Action[]>([]),loading=$state(true),busy=$state(false),error=$state(''),contextError=$state(''),query=$state(''),clock=$state(Date.now()),mounted=$state(false),lastOpened=$state(''),lastFocused=$state('');
@@ -103,7 +104,7 @@
    const next=await session.readBusinessView();if(!currentSession(session))return;
    if(typeof next.revision!=='string'||!Array.isArray(next.work)||!Array.isArray(next.documents))throw Error('Your business records could not be opened.');data=next;error='';
    if(page==='today'||workPage||page==='activity'||page==='search'||page==='knowledge'){
-    try{const c=await session.readContext();if(!currentSession(session))return;actions=c.actionCoverage==='unclassified'?[]:Array.isArray(c.actions)?c.actions:[];contextError=c.actionCoverage==='unclassified'?'Earlier saved requests need a confirmed business link before they can be shown here.':'';}
+    try{const c=await session.readContext();if(!currentSession(session))return;actions=c.actionCoverage==='unclassified'?[]:Array.isArray(c.actions)?c.actions:[];contextError=c.actionCoverage==='unavailable'&&localView==='requests'?'Saved chat requests are not connected to this office.':c.actionCoverage==='unclassified'?'Earlier saved requests need a confirmed business link before they can be shown here.':'';}
     catch(e){if(!currentSession(session))return;if(!data)throw e;contextError='Saved office requests could not be checked. Any shown are the last available records.';}
    }
   }catch(e){if(!mounted||session&&!currentSession(session))return;failed(e);if(data)data={...data,current:false,office:data.office?{...data.office,sources:data.office.sources.map(s=>({...s,state:'stale'}))}:undefined};}
@@ -125,12 +126,14 @@
 
 <svelte:head><title>{title} · {portalProfile.portalName||portalProfile.assistantName}</title></svelte:head>
 <div class="office-workspace">
- <header><h1>{title}</h1><div class="utilities">{#if workPage&&!['requests','conversations'].includes(page)&&!recordRef}<div id="new-request" tabindex="-1">{#if data&&requestSession}{#key requestSession.scopeKey}<OfficeRequestComposer session={requestSession} onSaved={load} onFailure={failed} requestIds={items.flatMap(i=>i.requestReference?[i.requestReference.requestId]:[])} />{/key}{/if}</div>{/if}{#if page==='today'}<a href="/work?view=requests#new-request">New request</a>{/if}<button class="quiet refresh-control" onclick={load} disabled={busy} aria-label={busy?'Checking records':'Refresh records'} title="Refresh records"><RefreshCw size={18} aria-hidden="true"/><span>{busy?'Checking…':'Refresh records'}</span></button></div></header>
+ <header><h1>{title}</h1><div class="utilities">{#if workPage&&!['requests','conversations'].includes(page)&&!recordRef}<div id="new-request" tabindex="-1"> {#if features.office.chat===false}
+   {#if features.assistantLink}<a class="chat-request" href="/talk">Ask {portalProfile.assistantName} →</a>{/if}
+  {:else if features.checked&&data&&requestSession}{#key requestSession.scopeKey}<OfficeRequestComposer session={requestSession} onSaved={load} onFailure={failed} requestIds={items.flatMap(i=>i.requestReference?[i.requestReference.requestId]:[])} />{/key}{/if}</div>{/if}{#if page==='today'}<a href="/work?view=requests#new-request">New request</a>{/if}<button class="quiet refresh-control" onclick={load} disabled={busy} aria-label={busy?'Checking records':'Refresh records'} title="Refresh records"><RefreshCw size={18} aria-hidden="true"/><span>{busy?'Checking…':'Refresh records'}</span></button></div></header>
  {#if page==='today'&&data&&!sources.length}<WorkspaceWelcome />{/if}
  {#if loading}<p role="status">Opening your work…</p>{/if}
  {#if error}<div class="notice" role="alert"><p>{error}</p>{#if !data}<a class="reopen-office" href={browser?$route.url.pathname+$route.url.search:"/work"} data-sveltekit-reload>Reopen this view</a>{/if}</div>{/if}
  {#if contextError&&!(data&&sources.length)}<p class="notice" role="alert">{contextError}</p>{/if}
- {#if data&&sources.length}<div class="coverage" class:needs-check={affectedSources.length>0||olderSources.length>0||!!contextError}><details><summary>{affectedSources.length||olderSources.length||contextError?'Some sources need a fresh check':'Source dates & coverage'}</summary>{#if affectedSources.length||olderSources.length||contextError}<p>Some office information is incomplete or needs a fresh check. A missing item does not mean nothing needs you.</p>{/if}{#if contextError}<p>{contextError}</p>{/if}{#each sources as s(s.id)}<p><strong>{s.label}</strong> · {date(s.checkedAt,true)}<br/>{s.message}</p>{/each}</details></div>{/if}
+ {#if data&&sources.length&&data.available!==false}<div class="coverage" class:needs-check={affectedSources.length>0||olderSources.length>0||!!contextError}><details><summary>{affectedSources.length||olderSources.length||contextError?'Some sources need a fresh check':'Source dates & coverage'}</summary>{#if affectedSources.length||olderSources.length||contextError}<p>Some office information is incomplete or needs a fresh check. A missing item does not mean nothing needs you.</p>{/if}{#if contextError}<p>{contextError}</p>{/if}{#each sources as s(s.id)}<p><strong>{s.label}</strong> · {date(s.checkedAt,true)}<br/>{s.message}</p>{/each}</details></div>{/if}
  {#if !recordRef}
 
   {#if page==='today'}
@@ -144,7 +147,9 @@
    {#if resolved.unknown}<p class="notice" role="status">That view is not part of this office. Showing {VIEW_LABELS[localView]??localView}. Nothing was removed, re-sent or changed.</p>{/if}
    <p class="qualification" id="record-note">{viewNote}</p>
    {#if resolved.unbound}<p class="notice" role="status">{truth[localView]??'This view needs an authorized source that is not connected yet.'} <a href="/talk">Ask {portalProfile.assistantName} about it →</a></p>{/if}
-   {#if !resolved.unbound}
+   {#if !resolved.unbound&&data?.available===false&&!rows.length&&!error}
+    <p class="empty">This office has no connected {page==='money'?'billing':page==='knowledge'?'document':page==='work'?'work':'business records'} source yet. <a href="/settings?section=connections#office-sources">View office connections →</a></p>
+   {:else if !resolved.unbound}
     <div class="record-toolbar"><label class="search"><span class="sr-only">{page==='search'?'Search connected records':'Search these records'}</span><Search size={18} aria-hidden="true"/><input type="search" bind:this={searchInput} bind:value={query} maxlength="240" autocomplete="off" spellcheck="false" placeholder="Search these records" /></label>
     {#if showFilters}<button class="filter-toggle quiet" data-filtered={facetFilterCount>0} aria-label={facetFilterCount?`Filters, ${facetFilterCount} applied`:'Filters'} aria-expanded={filtersOpen} aria-controls="record-filters" onclick={()=>filtersOpen=!filtersOpen}><SlidersHorizontal size={18} aria-hidden="true"/><span>Filters</span>{#if facetFilterCount}<span class="filter-dot" aria-hidden="true"></span>{/if}</button>{/if}</div>{#if showFilters}<div id="record-filters" class="filters" class:filters-open={filtersOpen} aria-label="Record filters">
      {#if visibleFacets.kinds.length}<fieldset><legend>Kind</legend><div class="chips">{#each visibleFacets.kinds as f}<label><input type="radio" name="kind" value={f.value} bind:group={kindFilter} /><span>{f.label} ({f.count})</span></label>{/each}<label><input type="radio" name="kind" value="" bind:group={kindFilter} /><span>All</span></label></div></fieldset>{/if}
@@ -156,7 +161,7 @@
     {#if page==='search'&&!anyFilter}<p class="qualification">Enter a subject, document title, amount or recorded context to search connected records.</p>{:else}
      <ul class="matter-list record-list">{#each visible as i(i.id)}<li id={rowId(i)} tabindex="-1"><a class="record-link" href={rowLink(i)}><span class="record-identity"><span class="matter-title">{i.title}</span>{#if i.amount}<span class="amount">{i.amount}</span>{/if}</span><span class="record-meta"><span>{i.business}</span><span>Recorded {date(i.observedAt)}</span></span><span class="record-action-line"><span class="state">{status(i)}{i.due?` · ${recordedTimingLabel(i)} ${i.due}`:''}</span><span class="record-open">{i.kind==='request'?'Open request':'Review'} <span aria-hidden="true">→</span></span></span>{#if i.kind==='document'||i.kind==='source_document'}<span class="record-next">Next: check the original client and service match</span>{/if}</a></li>{/each}</ul>
      {#if localView==='clients'&&clientTotal>visible.length}<p class="qualification" role="status">Showing the first {visible.length} of {clientTotal} recorded rows, soonest recorded due date first. The full register stays in its own sheet.</p>{/if}
-   {#if !loading&&data&&!visible.length}<p class="empty">{anyFilter?'No matching records in this connected view. Other sources may not be connected.':'No records in this connected category. Other sources may still need checking.'}</p>{/if}
+   {#if !loading&&data&&!visible.length&&data.available!==false}<p class="empty">{anyFilter?'No matching records in this connected view. Other sources may not be connected.':'No records in this connected category. Other sources may still need checking.'}</p>{/if}
     {/if}
    {/if}
   {/if}
@@ -210,7 +215,7 @@
  .local-nav a.active{color:var(--accent);background:transparent;box-shadow:inset 0 -3px var(--accent);font-weight:700}
  .local-nav a:focus-visible{outline-offset:-3px}
 
- .notice p{margin:0}.reopen-office{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.65rem;padding:.45rem .8rem;border:1px solid var(--accent);border-radius:.6rem;background:var(--accent);color:var(--on-accent);font-weight:650;text-decoration:none}
+ .chat-request{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-size:.875rem;font-weight:650}.notice p{margin:0}.reopen-office{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:.65rem;padding:.45rem .8rem;border:1px solid var(--accent);border-radius:.6rem;background:var(--accent);color:var(--on-accent);font-weight:650;text-decoration:none}
 
 
  /* Mobile work lists: separate each card and keep content away from its edges. */

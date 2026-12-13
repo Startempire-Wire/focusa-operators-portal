@@ -1,5 +1,11 @@
 # Change history
 
+## Corrective source review — 2026-12-12 (no live deployment)
+
+- Restore omitted shared mobile presentation, compact chrome and More navigation, separate Settings tabs, quiet overview and technical workspace shell.
+- Retain portable workforce, authority, durable notification and calendar owners; require responsive CSS and licensed color-font assets in transferable source selection.
+- Correct the distinction between source-accounted and visually accepted; see `docs/interface-parity-20261212.md`. The original tag is not rewritten.
+
 ## 0.2.0-dev.1 — Complete portable object-oriented source reconciliation
 
 - Reconcile all 110 observed deployed literal-import modules and 25 route entries to generic product implementations; keep private installation bindings/data out of source.

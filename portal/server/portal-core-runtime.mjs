@@ -98,6 +98,17 @@ export class PortalCoreRuntime {
         this.catalogReader = this.catalog ? createRoutineCatalogSource({ installationId: this.installationId, definitions: this.catalog.definitions, cacheMs: this.catalog.cacheMs ?? 60000, timeoutMs: this.catalog.timeoutMs ?? 6000, readJobs: this.routineJobsReader ?? (this.catalog.nativeStore ? createNativeRoutineInventoryReader({ installationId: this.installationId, ...this.catalog.nativeStore, jobIds: this.catalog.definitions.flatMap(d => d.jobIds) }) : null) ?? (this.catalog.binary ? async (request) => { if (request.installationId !== this.installationId)
                 throw Error('Routine inventory scope mismatch'); const { stdout } = await this.executeInventory(this.catalog.binary, ['cron', 'list', '--all', '--json', '--timeout', '6000'], { timeout: 8000, maxBuffer: 1048576, windowsHide: true }); const value = JSON.parse(stdout); if (!Array.isArray(value.jobs))
                 throw Error('Routine inventory unavailable'); return { complete: value.hasMore !== true && (!Number.isSafeInteger(value.total) || value.total === value.jobs.length), total: value.total ?? value.jobs.length, observedAt: new Date().toISOString(), jobs: value.jobs }; } : null) }) : null;
+        // Build the approved list and its counts from a single, already scoped
+        // snapshot. Never discover jobs or infer a count from partial coverage.
+        if (this.catalog?.fromAssignedActivity === true && this.routineJobsReader) {
+            this.catalogReader = async request => {
+                if (request?.installationId !== this.installationId) throw Error('Routine inventory scope mismatch');
+                const value = await this.routineJobsReader({ installationId: this.installationId });
+                if (!value || value.installationId !== this.installationId || !value.complete || !Array.isArray(value.definitions))
+                    return { installationId: this.installationId, sources: {} };
+                return createRoutineCatalogSource({ installationId: this.installationId, definitions: value.definitions, readJobs: async () => value })(request);
+            };
+        }
         if (this.catalogReader)
             this.used.add('routines');
         this.snapshot = this.allAdapters.length || this.catalogReader ? async (request) => { const results = await Promise.all(this.allAdapters.map(read => read(request))); const all = {}; for (const result of results) {
@@ -131,7 +142,7 @@ export class PortalCoreRuntime {
         this.connectionOperator = this.recovery ? request => this.recoveryConnections.some(binding => binding.sourceId === request.sourceId && binding.optionId === request.optionId) ? this.recovery.onNeedsOperator(request) : this.initialDispatch?.(request) ?? {} : this.initialDispatch;
         this.recoveryHttp = this.recovery ? { handle: (req, res, actor) => portalOperatorRecoveryHttp(req, res, this.recovery, actor, this.origin) } : null;
         this.connections = this.config.connections ? createPortalConnectionRuntime({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, config: this.config.connections, providers: this.providers, onNeedsOperator: this.connectionOperator, canResolveOperator: this.recovery?.canResolveConnection ?? null, origin: this.origin }) : null;
-        this.store = createBusinessWidgetBoard({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, agentBindings: this.agentBindings, snapshotTimeoutMs: this.config.snapshotTimeoutMs ?? 5000, readSnapshot: this.connections?.readSnapshot ?? this.readWidgetSnapshot ?? this.snapshot, initialWidgets: defaultWidgetLayout(['operating-partner', 'needs-you', 'inbox', 'bookings', 'reports', 'routines', 'documents', 'issues-recovery'].sort((a, b) => Number(this.used.has(b)) - Number(this.used.has(a)))) });
+        this.store = createBusinessWidgetBoard({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, agentBindings: this.agentBindings, routinesFromWorkforce: this.catalog?.fromAssignedActivity === true && !!this.routineJobsReader, snapshotTimeoutMs: this.config.snapshotTimeoutMs ?? 5000, readSnapshot: this.connections?.readSnapshot ?? this.readWidgetSnapshot ?? this.snapshot, initialWidgets: defaultWidgetLayout(['operating-partner', 'needs-you', 'inbox', 'bookings', 'reports', 'routines', 'documents', 'issues-recovery'].sort((a, b) => Number(this.used.has(b)) - Number(this.used.has(a)))) });
         this.board = createBusinessWidgetBoardHttp({ store: this.store, origin: this.origin });
         this.view = this.networkInternal ? createAdminNetworkView({ ...this.networkInternal, installationId: this.installationId, readSnapshot: this.networkSnapshotReader ?? createAdminNetworkCollector({ ...this.networkInternal, installationId: this.installationId }) }) : null;
         this.predictions = null;

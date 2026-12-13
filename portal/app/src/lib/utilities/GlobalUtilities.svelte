@@ -7,7 +7,7 @@
  import AppearanceControls from '$lib/shell/AppearanceControls.svelte';
  import {lazyConnection,guidePath} from './lazy-connection.mjs';
  import type {UtilityLoader,UtilityComponent} from './context';
- let {showBrand=true,assistantName='Your assistant',businessName='Your business',portalName,guide,guideHref='/user-guide.html',navigationKey='',loadSearch,loadChat,chatRequest=0,mobileNavigation=false}:{showBrand?:boolean;assistantName?:string;businessName?:string;portalName?:string;guide?:PortalGuide;guideHref?:string;navigationKey?:string;loadSearch?:UtilityLoader;loadChat?:UtilityLoader;chatRequest?:number;mobileNavigation?:boolean}=$props();
+ let {fullPage=false,showBrand=true,assistantName='Your assistant',businessName='Your business',portalName,guide,guideHref='/user-guide.html',navigationKey='',loadSearch,loadChat,chatRequest=0,mobileNavigation=false}: {fullPage?:boolean;showBrand?:boolean;assistantName?:string;businessName?:string;portalName?:string;guide?:PortalGuide;guideHref?:string;navigationKey?:string;loadSearch?:UtilityLoader;loadChat?:UtilityLoader;chatRequest?:number;mobileNavigation?:boolean}=$props();
  // Factories are supplied by this installation, never discovered from a global account.
  const searchConnection=untrack(()=>lazyConnection(loadSearch)),chatConnection=untrack(()=>lazyConnection(loadChat));
  let guideOpen=$state(false),searchOpen=$state(false),themeOpen=$state(false),chatOpen=$state(false),chatStarted=$state(false);
@@ -48,7 +48,7 @@
  });
 </script>
 <div class="global-tools" bind:this={toolbar} role="group" aria-label="Office tools">
- {#if showBrand}<span class="business-name" title={businessName}>{businessName}</span>{/if}
+ {#if showBrand}<span class="business-name" title={portalName||assistantName}>{portalName||assistantName}</span>{/if}
  <div class="tool-buttons">
   <Dialog.Root bind:open={guideOpen}>
    <Dialog.Trigger class="utility-button"><BookOpen size={18} aria-hidden="true"/><span>Guide</span></Dialog.Trigger>
@@ -76,7 +76,7 @@
 </div>
 {#if chatStarted}
  <!-- Deliberately retain one mounted conversation when minimized or navigating. No draft copying. -->
- <section id="global-assistant-window" class="assistant-dock" class:with-mobile-navigation={mobileNavigation} class:minimized={!chatOpen} aria-label={`Talk with ${assistantName}`} aria-hidden={!chatOpen} inert={!chatOpen} tabindex="-1" bind:this={dock} onkeydown={event=>{if(event.key==='Escape'){event.stopPropagation();minimize();}}}>
+ <section id="global-assistant-window" class="assistant-dock" class:route-conversation={fullPage} class:with-mobile-navigation={mobileNavigation} class:minimized={!chatOpen} aria-label={`Talk with ${assistantName}`} aria-hidden={!chatOpen} inert={!chatOpen} tabindex="-1" bind:this={dock} onkeydown={event=>{if(event.key==='Escape'){event.stopPropagation();minimize();}}}>
   <header class="dock-heading"><strong><MessageCircle size={18} aria-hidden="true"/>Talk with {assistantName}</strong><div><button class="utility-icon" onclick={minimize} aria-label="Minimize conversation"><Minus size={19}/></button><button class="utility-icon" onclick={minimize} aria-label="Close conversation window; keep draft"><X size={19}/></button></div></header>
   <div class="dock-body">
    {#if chatView}{@const ChatView=chatView.component}<ChatView {...chatView.props}/>
@@ -98,7 +98,7 @@
  :global(.utility-overlay){position:fixed;inset:0;z-index:70;background:color-mix(in srgb,#07101d 55%,transparent);backdrop-filter:blur(3px)}
  :global(.utility-dialog){position:fixed;z-index:71;top:50%;left:50%;transform:translate(-50%,-50%);width:min(64rem,calc(100vw - 1rem));height:min(50rem,calc(100dvh - 2rem));min-width:0;display:flex;flex-direction:column;border:1px solid var(--border);border-radius:var(--business-card-radius,1rem);background:var(--surface);color:var(--text);box-shadow:0 24px 80px #0005;overflow:hidden}
  .utility-heading{display:flex;flex:0 0 auto;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--border)}
- :global(.utility-title){font-family:'Inter','Office Emoji',sans-serif;font-size:1.1rem;font-weight:750;margin:0;line-height:1.4}:global(.utility-description){font-size:.85rem;color:var(--muted);margin:.2rem 0 0;line-height:1.5}
+ :global(.utility-title){font-family:'Office Color Emoji','Inter',sans-serif;font-size:1.1rem;font-weight:750;margin:0;line-height:1.4}:global(.utility-description){font-size:.85rem;color:var(--muted);margin:.2rem 0 0;line-height:1.5}
  .utility-guide-body{overflow:auto;min-height:0;flex:1}.utility-guide-body:has(iframe){display:flex;overflow:hidden}iframe{display:block;border:0;width:100%;flex:1;min-height:0;background:var(--surface)}.utility-search-body{overflow:auto;min-height:0;padding:var(--card-pad);flex:1}
  :global(.utility-appearance){z-index:72;width:min(24rem,calc(100vw - 1rem));max-height:calc(100dvh - 5rem);overflow:auto;padding:1rem;border:1px solid var(--border);border-radius:.85rem;background:var(--surface);color:var(--text);box-shadow:0 12px 36px #0003}
  :global(.utility-appearance h2){font-size:1rem;margin:0}:global(.utility-appearance p){font-size:.85rem;color:var(--muted);margin:.4rem 0 1rem;line-height:1.5}:global(.appearance-done){display:block;margin-top:1rem;min-height:44px;padding:.5rem .9rem;border:1px solid var(--border);border-radius:.6rem;background:var(--surface-alt);color:var(--text);font:inherit;cursor:pointer}

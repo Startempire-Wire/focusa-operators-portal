@@ -1,5 +1,7 @@
 # Focusa Operators Portal
 
+**[Default baseline and comparison](docs/default-portal-baseline.md)** · Use the integrated product for new installations.
+
 > **Current product:** [portable application](portal/) · [operations and recovery](ops/) · [inventory, gaps and priorities](docs/operators-portal-product-audit.md).
 > Use `portal/` and `ops/` as the single source for new releases. The root-level app and its original instructions below are historical. Never deploy the older root app over the current product. Installation data stays outside Git.
 

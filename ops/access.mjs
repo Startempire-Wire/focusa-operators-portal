@@ -59,6 +59,8 @@ export function gateway({manifest,port,auth},core,identity=new AccessIdentity(au
   const actor=await identity.resolve(req.headers['cf-access-jwt-assertion']);
   if(!actor||!actors.has(actor))return stop(403);
   let url;try{url=new URL(req.url,origin);}catch{return stop(400);}
+  // Never expose the internal health document, process identity or control routes.
+  if(req.method==='GET'&&req.url==='/api/core/health')url.pathname='/api/chat/office-status';
   if(url.origin!==origin||url.pathname.startsWith('/api/core')||url.pathname==='/_health')return stop(404);
   if(req.method==='POST'){
    if(req.headers.origin!==origin||!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))return stop(403);
@@ -70,6 +72,12 @@ export function gateway({manifest,port,auth},core,identity=new AccessIdentity(au
    if(req.headers[k]!==undefined)headers[k]=req.headers[k];
   }
   let path=url.pathname;
+  // Keep old Team bookmarks working without serving a second copy of the app.
+  // Only authenticated reads reach this point. Use the canonical path for hydration.
+  if(path==='/settings/team'||path==='/settings/team.html'){
+   res.setHeader('Location','/team'+url.search);
+   return stop(307);
+  }
   if(/^\/(work|money|knowledge)\/[a-zA-Z0-9._:-]+$/.test(path))path='/index.html';
   const proxy=http.request({hostname:'127.0.0.1',port:core.port,method:req.method,path:path+url.search,headers},out=>{
    for(const k of ['content-type','content-length','vary','x-accel-buffering','retry-after'])if(out.headers[k])res.setHeader(k,out.headers[k]);

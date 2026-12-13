@@ -10,7 +10,7 @@
     "packages/agent-setup/core-service.mjs": {
       "sourcePath": "packages/agent-setup/core-service.mjs",
       "sourceSha256": "a82dba70e8b657c011a98f0516376788b93a4dc1bf7a94259eaa1d69db1cc984",
-      "sha256": "d6b2d4d7839e529cb812c7e766d43814ca4c84adea1bb76348823d3fbbe33b64",
+      "sha256": "bfdfaf93379314c66331f5e60ef3f75c0683d429ea37c388ac4bfb1c3aad6782",
       "transformed": true,
       "productChanges": [
         {
@@ -146,7 +146,7 @@
       "sourcePath": "server/portal-core-runtime.mjs",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "2446450438fcbc2214de549bb4a96f048ea924ee4147a3ac82bd9b8c7f9b1cd0",
-      "sha256": "a1699876be20a54a54e0debfb5e4136afb0d4e34058e510e6f606a93ed23f821",
+      "sha256": "084e16da47ccfa6c6f92ada8f87c490c0047a3db9477c087d60f28b0c5c40668",
       "transformed": true,
       "productChanges": [
         {
@@ -339,14 +339,15 @@
       "sourcePath": "server/business-widget-board.mjs",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "f412a7cf94fca8c136dd26aa3002e432f4d78d3c41134cc097691305a981e248",
-      "sha256": "2296584e35178442a977a5bf9ab4d82ea15743f07eb7a89d40b2d6fe1acfb3fd",
+      "sha256": "4e257a9b1906d2cf3d3517bd59f4c244065fc5543b90d9050c571dfd404a3988",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
           "baseProductCommit": "bba7a0926bbdfc5ea89576a39db06b99901054d0",
           "change": "Generic actor continuity and forecast UI canonical-operation/receipt correction; no native runtime or authority change."
         }
-      ]
+      ],
+      "transformed": true
     },
     "shared/portal-board-order.mjs": {
       "sourcePath": "shared/portal-board-order.mjs",
@@ -373,14 +374,15 @@
     "server/admin-network-collector.mjs": {
       "sourcePath": "server/admin-network-collector.mjs",
       "sourceSha256": "4aad9e601436beb520d28e9ede6bb670be60d860271a6c462edaa1bd7f36fb41",
-      "sha256": "dfe71b7a60cf276eedb8b94e0149d0ff69217aa383626c4e637b6cfda55f110c",
+      "sha256": "5d725ec850a148fcccd2db68b286fb8b3e3e33769b6c4269a2e81eb0c6ec4bee",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
           "baseProductCommit": "51367fd7abc903aec2dee55363904308a6ef4259",
           "change": "Reconciled current tracked source and explicit portable quality changes; historical actor/time not inferred."
         }
-      ]
+      ],
+      "transformed": true
     },
     "server/portable-business-feed.mjs": {
       "sourcePath": "server/portable-business-feed.mjs",
@@ -549,12 +551,20 @@
       "sourcePath": "app/src/lib/portal/LiveUpdateNote.svelte",
       "sourceCommit": "1a8b950d2c34f90973e7bf32feeb4e611edf41c5",
       "sourceSha256": "ca3093eb25d8205433de8510907eb17df2a722132ba02b48fe9927eb729538d8",
-      "sha256": "21f83d5360c1c594b23b827c8e983d4f4d264e114aea0ec9da513a545b0ee509",
+      "sha256": "f680701cc3e38d6a2f4a43ad4984e4667c0ed7f2bb64c29c8937c68464d65014",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
           "baseProductCommit": "51367fd7abc903aec2dee55363904308a6ef4259",
           "change": "Reconciled current tracked source and explicit portable quality changes; historical actor/time not inferred."
+        }
+      ],
+      "reviewedSourceUpdates": [
+        {
+          "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+          "sourcePath": "app/src/lib/portal/LiveUpdateNote.svelte",
+          "sourceSha256": "f680701cc3e38d6a2f4a43ad4984e4667c0ed7f2bb64c29c8937c68464d65014",
+          "change": "Reviewed generic responsive/interface correction after actual rebuilt-browser comparison; no installation data or bindings copied."
         }
       ]
     },
@@ -568,7 +578,7 @@
       "sourcePath": "app/src/lib/utilities/GlobalUtilities.svelte",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "6b2aff29d2cf9de6b416615c6d9dac8c0cc0961b1e97bed53083efaac0b5630d",
-      "sha256": "4810b0653963f8561a7e329c51f3c0dfc11e41fd8a60f78e90dc3ce854734475",
+      "sha256": "3d3e4740075dec53c0fc06d52a5dbff6f0024dfa70ad2e09b048810f67afc9db",
       "initialExtractedSha256": "6b2aff29d2cf9de6b416615c6d9dac8c0cc0961b1e97bed53083efaac0b5630d",
       "modifiedAfterExtraction": true,
       "transformed": true,
@@ -581,6 +591,14 @@
         {
           "baseProductCommit": "3ef985df6f0ddecaee3d9902fc5dd02b2f33dc50",
           "change": "Reader-only modal avoids repeated hero; canonical guide template and derived route remain aligned."
+        }
+      ],
+      "reviewedSourceUpdates": [
+        {
+          "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+          "sourcePath": "app/src/lib/utilities/GlobalUtilities.svelte",
+          "sourceSha256": "3d3e4740075dec53c0fc06d52a5dbff6f0024dfa70ad2e09b048810f67afc9db",
+          "change": "Reviewed generic responsive/interface correction after actual rebuilt-browser comparison; no installation data or bindings copied."
         }
       ]
     },
@@ -652,20 +670,21 @@
     "app/src/lib/portal/ConnectionsSettings.svelte": {
       "sourcePath": "app/src/lib/portal/ConnectionsSettings.svelte",
       "sourceSha256": "46bbc6cf3619535720d96cf69d719f96c0806070623aca7a962390906162f27a",
-      "sha256": "36c8b794e05680f6385cfd506a527ba1c62ab27b275a70d2184c858ed0e90927",
+      "sha256": "5c29efedf432de7cec0f035f67b933db7124ea47ab1e4b20dd76bd58e5fe0a15",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
           "baseProductCommit": "f6d4c48f77f2906f6525516e2800588a152c64a8",
           "change": "Reviewed portable calendar presentation/preferences/paging, Business and Foresight navigation, and component-local mobile spacing; existing source/grant semantics retained."
         }
-      ]
+      ],
+      "transformed": true
     },
     "app/src/lib/widgets/ConnectedBoard.svelte": {
       "sourcePath": "app/src/lib/widgets/ConnectedBoard.svelte",
       "sourceCommit": "9ea23c2aa7fc99439c504c71cf2c57604180dde6",
       "sourceSha256": "6a871ed6b2c96fd386f573ae98b87a0881d8f616ec87655b4c24e0efeb6ad04f",
-      "sha256": "d78b6d09a9464fae8c416489d0d715663e68b54e13976692e4f642746e608b6a",
+      "sha256": "6a871ed6b2c96fd386f573ae98b87a0881d8f616ec87655b4c24e0efeb6ad04f",
       "transformed": true,
       "productChanges": [
         {
@@ -716,7 +735,7 @@
       "sourcePath": "app/src/lib/widgets/BusinessInsightCard.svelte",
       "sourceCommit": "9ea23c2aa7fc99439c504c71cf2c57604180dde6",
       "sourceSha256": "c8cf0bb1ff602422ed73b5c69945c13b5ec77db9aac946aa9ce8b9d9272c8d6f",
-      "sha256": "c8cf0bb1ff602422ed73b5c69945c13b5ec77db9aac946aa9ce8b9d9272c8d6f",
+      "sha256": "6ff097728030eb3ecd255213b007884fd0e7001283c3e1ac51843f9770e3189f",
       "initialExtractedSha256": "ea47b6462a8564ba1f13ecb01cedcb7ac9f2716172645c9a684054a796cc8d4d",
       "modifiedAfterExtraction": true,
       "productChanges": [
@@ -738,7 +757,15 @@
           "change": "Small-screen preview through1023px aligns tablet shell; retain bounded configuration and full source access."
         }
       ],
-      "transformed": false
+      "transformed": false,
+      "reviewedSourceUpdates": [
+        {
+          "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+          "sourcePath": "app/src/lib/widgets/BusinessInsightCard.svelte",
+          "sourceSha256": "6ff097728030eb3ecd255213b007884fd0e7001283c3e1ac51843f9770e3189f",
+          "change": "Reviewed generic responsive/interface correction after actual rebuilt-browser comparison; no installation data or bindings copied."
+        }
+      ]
     },
     "app/src/lib/portal/WorkspaceWelcome.svelte": {
       "sourcePath": "app/src/lib/portal/WorkspaceWelcome.svelte",
@@ -761,7 +788,7 @@
       "sourcePath": "app/src/lib/portal/BusinessSettings.svelte",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "c89a89689a6a5b033cafbfcad5570975b96f9645ca68e5d630a9f85d1fc3cd0b",
-      "sha256": "a8f5de69f9ff1a784aff314367d7051114267b120ce42a321b7d90b51c8670e0",
+      "sha256": "e948f0398577d807ca762344e5d7997409b8286b11b5b83a3ebe6f09539c0ffe",
       "transformed": true,
       "productChanges": [
         {
@@ -1027,7 +1054,7 @@
     "app/src/lib/shell/AppearanceControls.svelte": {
       "sourcePath": "app/src/lib/shell/AppearanceControls.svelte",
       "sourceSha256": "396214bfbdcdad6da5c89f28fecca0b82415cf69a0f2f23cac32022b504802f2",
-      "sha256": "ca492e94b70480172ab9dfd372bcb19fafd8129908b13640aae7d55e64a2d425",
+      "sha256": "ae9a7af5df1b6192e2572dcae6a348f9ca0bb7311dc0af2a7420d5295b58b0fc",
       "transformed": true
     },
     "app/src/lib/shell/InstallControls.svelte": {
@@ -1063,7 +1090,7 @@
       "sourcePath": "app/src/lib/shell/appearance.css",
       "sourceCommit": "6b4edbe9143d8bdb32b2b0ea06a2c38524fb1119",
       "sourceSha256": "2b4fa296730d51bc63d8e1846c4682cce92eb873c8cd1f9fd4263d5f2a6c3c37",
-      "sha256": "090b2696e32236dc0c60543e18dbe821bce7c671f3f17b404abd690f88f20c8a",
+      "sha256": "0d55b5c034cf83d60a47ea7a5bf44a624f0515440456438df9df15536fb0fcfe",
       "transformed": true,
       "productChanges": [
         {
@@ -1075,13 +1102,29 @@
           "change": "Reconciled current tracked source and explicit portable quality changes; historical actor/time not inferred."
         }
       ],
-      "modifiedAfterExtraction": true
+      "modifiedAfterExtraction": true,
+      "reviewedSourceUpdates": [
+        {
+          "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+          "sourcePath": "app/src/lib/shell/appearance.css",
+          "sourceSha256": "0d55b5c034cf83d60a47ea7a5bf44a624f0515440456438df9df15536fb0fcfe",
+          "change": "Reviewed generic responsive/interface correction after actual rebuilt-browser comparison; no installation data or bindings copied."
+        }
+      ]
     },
     "app/src/lib/shell/emoji.css": {
       "sourcePath": "app/src/lib/shell/emoji.css",
       "sourceSha256": "94cd29b552d9218e6b7ecbef1839076f8a1abd2632b33f15045442f26dd438cf",
-      "sha256": "6b82a951f448deee06e056bef1834005addf451452df9c420938bb0abba6e390",
-      "transformed": true
+      "sha256": "c127ea1f29dfd3fd8d4e1f29bd40561cb117a26009bf58cd3827f0d1f59f03dd",
+      "transformed": true,
+      "reviewedSourceUpdates": [
+        {
+          "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+          "sourcePath": "app/src/lib/shell/emoji.css",
+          "sourceSha256": "c127ea1f29dfd3fd8d4e1f29bd40561cb117a26009bf58cd3827f0d1f59f03dd",
+          "change": "Reviewed generic responsive/interface correction after actual rebuilt-browser comparison; no installation data or bindings copied."
+        }
+      ]
     },
     "app/scripts/build-software-credits.mjs": {
       "sourcePath": "app/scripts/build-software-credits.mjs",
@@ -1098,26 +1141,28 @@
     "packages/agent-setup/frontend/routes/settings/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/settings/+page.svelte",
       "sourceSha256": "ffaa1fe9f8ad173dea90652bc1422ac7b0628c8476498a1246e24f9ecfaa1d5d",
-      "sha256": "04ea47f8b8accbf0f58d85663e919f774f4e3ebf93c7306531db46429cac986c",
+      "sha256": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
           "baseProductCommit": "f6d4c48f77f2906f6525516e2800588a152c64a8",
           "change": "Reviewed portable calendar presentation/preferences/paging, Business and Foresight navigation, and component-local mobile spacing; existing source/grant semantics retained."
         }
-      ]
+      ],
+      "transformed": true
     },
     "app/src/routes/settings/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/settings/+page.svelte",
       "sourceSha256": "ffaa1fe9f8ad173dea90652bc1422ac7b0628c8476498a1246e24f9ecfaa1d5d",
-      "sha256": "04ea47f8b8accbf0f58d85663e919f774f4e3ebf93c7306531db46429cac986c",
+      "sha256": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
           "baseProductCommit": "f6d4c48f77f2906f6525516e2800588a152c64a8",
           "change": "Reviewed portable calendar presentation/preferences/paging, Business and Foresight navigation, and component-local mobile spacing; existing source/grant semantics retained."
         }
-      ]
+      ],
+      "transformed": true
     },
     "packages/agent-setup/frontend/routes/team/computers/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/team/computers/+page.svelte",
@@ -1156,7 +1201,7 @@
     "packages/agent-setup/frontend/routes/+layout.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/+layout.svelte",
       "sourceSha256": "35db4aa4a862f7fc72f77644391419c3ea276eea79dbe77789460e0be574a74f",
-      "sha256": "1703e77ce149cadfb98e4243bfbc2df32f7914d24753943ea71f8e17a0dc82e7",
+      "sha256": "a4fc0f455ef51529c9c01c02277ba0735dac82ae892515907617b84e169b5695",
       "transformed": true,
       "initialExtractedSha256": "563dabc55506eeb557fefd031997c564ace304e56e631e110e8acccda4a66ae8",
       "modifiedAfterExtraction": true,
@@ -1178,7 +1223,7 @@
     "app/src/routes/+layout.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/+layout.svelte",
       "sourceSha256": "35db4aa4a862f7fc72f77644391419c3ea276eea79dbe77789460e0be574a74f",
-      "sha256": "1703e77ce149cadfb98e4243bfbc2df32f7914d24753943ea71f8e17a0dc82e7",
+      "sha256": "a4fc0f455ef51529c9c01c02277ba0735dac82ae892515907617b84e169b5695",
       "transformed": true,
       "initialExtractedSha256": "563dabc55506eeb557fefd031997c564ace304e56e631e110e8acccda4a66ae8",
       "modifiedAfterExtraction": true,
@@ -1201,7 +1246,7 @@
     "packages/agent-setup/frontend/routes/today/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/today/+page.svelte",
       "sourceSha256": "debf10bf8ab383cac255995438251900a6ebbbb4aa7c8d65421d9211f26b8876",
-      "sha256": "07ce023aa70d8e08dcfbf879c4ee217425b79e92a6136a9c52206e8963b16268",
+      "sha256": "c707d98cedc0211c16154c1b0bb9928ff1c60cfcfd95f8dbb9ba370cd2506bd0",
       "transformed": true,
       "modifiedAfterExtraction": true,
       "productChanges": [
@@ -1230,7 +1275,7 @@
     "app/src/routes/today/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/today/+page.svelte",
       "sourceSha256": "debf10bf8ab383cac255995438251900a6ebbbb4aa7c8d65421d9211f26b8876",
-      "sha256": "07ce023aa70d8e08dcfbf879c4ee217425b79e92a6136a9c52206e8963b16268",
+      "sha256": "c707d98cedc0211c16154c1b0bb9928ff1c60cfcfd95f8dbb9ba370cd2506bd0",
       "transformed": true,
       "modifiedAfterExtraction": true,
       "productChanges": [
@@ -1259,12 +1304,14 @@
     "packages/agent-setup/frontend/routes/talk/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/talk/+page.svelte",
       "sourceSha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c",
-      "sha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c"
+      "sha256": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+      "transformed": true
     },
     "app/src/routes/talk/+page.svelte": {
       "sourcePath": "packages/agent-setup/frontend/routes/talk/+page.svelte",
       "sourceSha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c",
-      "sha256": "d1cbfe92275e9e73f85406ff452f57a41b20bc7de6846baef21e26491c8c2e4c"
+      "sha256": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+      "transformed": true
     },
     "app/static/appearance.js": {
       "sourcePath": "app/static/appearance.js",
@@ -1583,7 +1630,7 @@
       "sourcePath": "app/src/lib/utilities/guide-view.test.mjs",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "cb67bf8eb4023d62d3bccf04f6485f387b19b9ba4a9d24f7db87a20d0a32d17b",
-      "sha256": "d81575a86a85ea5f8c6ec5c05ff61bded3ce657e902cf30d5f0f824659c933d6",
+      "sha256": "d418a8a6fe216ea1c4e89d083f3ff8843bd438d1b98cf8ed882faddd5c34ff07",
       "transformed": true,
       "productChanges": [
         {
@@ -1714,6 +1761,79 @@
       "sourceSha256": "8b8a6857c7ccec76d6439feac53eedb5f83352fba1c88bca3b75bc3a4b4b4633",
       "sha256": "8b8a6857c7ccec76d6439feac53eedb5f83352fba1c88bca3b75bc3a4b4b4633",
       "transformed": false
+    },
+    "app/src/lib/shell/mobile-experience.css": {
+      "sourcePath": "app/src/lib/shell/mobile-experience.css",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "7505f211ad8e3648b408ea2affff9f9f73e8a774de3d708814eb23432ec0f8df",
+      "sha256": "1b20dec9d8a7b3ef6b89ea214a68332e0e7a658ae25852542f839fa3db487064",
+      "transformed": true
+    },
+    "app/static/fonts/OfficeColorEmoji-0.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-0.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "cefc94c2f60f784c50b48bab499b4e9b1e7c3870f92091627555a35967b30552",
+      "sha256": "cefc94c2f60f784c50b48bab499b4e9b1e7c3870f92091627555a35967b30552"
+    },
+    "app/static/fonts/OfficeColorEmoji-1.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-1.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "493da8ddfce809a87ddff367d90ee3cc261d04ac661d42fc112a58b4564f6231",
+      "sha256": "493da8ddfce809a87ddff367d90ee3cc261d04ac661d42fc112a58b4564f6231"
+    },
+    "app/static/fonts/OfficeColorEmoji-10.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-10.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "b1455b846ff433ea9227bb8bdba1c7f52220a2625a4a38c9a3bbe03e861bbdc5",
+      "sha256": "b1455b846ff433ea9227bb8bdba1c7f52220a2625a4a38c9a3bbe03e861bbdc5"
+    },
+    "app/static/fonts/OfficeColorEmoji-2.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-2.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "93770e84e6445000a5f3d90cebe6a984bed388fe1a04ca36317591086a353030",
+      "sha256": "93770e84e6445000a5f3d90cebe6a984bed388fe1a04ca36317591086a353030"
+    },
+    "app/static/fonts/OfficeColorEmoji-3.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-3.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "a77e72ab68384883bbc9cf6c0ad6c8f5b74a9e4e771d6509f4759f22b2d43a52",
+      "sha256": "a77e72ab68384883bbc9cf6c0ad6c8f5b74a9e4e771d6509f4759f22b2d43a52"
+    },
+    "app/static/fonts/OfficeColorEmoji-4.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-4.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "dce8680d145b4648107691b584d79d3ee7ba9c5a1971071c1a27383dbdc5c211",
+      "sha256": "dce8680d145b4648107691b584d79d3ee7ba9c5a1971071c1a27383dbdc5c211"
+    },
+    "app/static/fonts/OfficeColorEmoji-5.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-5.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "423e5f7a09beb7f8f07f0c3562995ea4d599d08dc9d74927ccdc4aac54930a94",
+      "sha256": "423e5f7a09beb7f8f07f0c3562995ea4d599d08dc9d74927ccdc4aac54930a94"
+    },
+    "app/static/fonts/OfficeColorEmoji-6.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-6.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "bfd2a6fb3a14b3cc7078e6601b7ce8994edc439a3f2b71b01acd29def51e0140",
+      "sha256": "bfd2a6fb3a14b3cc7078e6601b7ce8994edc439a3f2b71b01acd29def51e0140"
+    },
+    "app/static/fonts/OfficeColorEmoji-7.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-7.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "b5cee5fd7d4827d1c2edbd3e1033266465dc3361207ce7e150a9c7c33501de5a",
+      "sha256": "b5cee5fd7d4827d1c2edbd3e1033266465dc3361207ce7e150a9c7c33501de5a"
+    },
+    "app/static/fonts/OfficeColorEmoji-8.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-8.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "26c5b4221e4a6d7836d7c37b5f966306170deaad4483ac256260e24560746764",
+      "sha256": "26c5b4221e4a6d7836d7c37b5f966306170deaad4483ac256260e24560746764"
+    },
+    "app/static/fonts/OfficeColorEmoji-9.woff2": {
+      "sourcePath": "app/static/fonts/OfficeColorEmoji-9.woff2",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "sourceSha256": "22f4056a092170716a6e49afce7b2ef97eab80033b37137c45c0ca1ca31b1c54",
+      "sha256": "22f4056a092170716a6e49afce7b2ef97eab80033b37137c45c0ca1ca31b1c54"
     }
   },
   "generatedFiles": [
@@ -1785,38 +1905,43 @@
       "kind": "reviewed-visual-qa-fixes",
       "sourceCommit": "6b4edbe9143d8bdb32b2b0ea06a2c38524fb1119",
       "description": "Correct shared sidebar breakpoint and retain source display order in non-editing grid reading mode; typed agent board-order control keeps original CAS/effect receipts. Actual browser acceptance is separate."
+    },
+    {
+      "kind": "reviewed-interface-parity-correction",
+      "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+      "description": "Restore omitted generic responsive styles, color-font assets and shell/settings presentation while retaining portable injected runtime/authority and newer notification/calendar owners. Actual primary UIAI and Engineer acceptance remain separate."
     }
   ],
   "generatedFileHashes": {
     ".gitattributes": "2366be3aa780168a392dee06f6b57c84f4add32b674fa7507edc3145a7446dbf",
     ".gitignore": "f765a9ec62772d9e39b776c429d9f501e9a88f91457b7f41c1ed6173d03bf305",
     "AGENTS.md": "94dd1e5d80c4540b5ff6e654e8374c8959cb2e85027ac0a3f091ba794b12c32e",
-    "CHANGELOG.md": "e4bb4f43ea4689e6e18b1331aeb8022b38f3dbf2faee64c906a9c99b381e7885",
+    "CHANGELOG.md": "a0cb832c5eb2980f98d33d9dd655736e24332728942732792886bd9505f3f3b2",
     "LICENSE": "869ab3457809e69f3649dd0b70d09f5f79d6e636c0389b8bdb1561fc83ed022e",
     "README.md": "630c12ba48b0597de171afb99044e06828cdd5cf19c571b7627224a557bf86fe",
-    "THIRD_PARTY_NOTICES.md": "816cc1c075e0abb695e454ad5e82011334f66987084bedb9a831e7fc8283961f",
+    "THIRD_PARTY_NOTICES.md": "9aec22ec4209875cdf42dcadcd93c92d228be099e2a61989d60bc7db4711f63e",
     "app/config/portal.public.json": "6fd6c99fca91ed4adecf26f531498637c2efed42cd602dce8e7718cb41ee7032",
     "app/src/routes/+page.svelte": "bd859734a4dbcc4b1681ff94a0ed294c5f59ea7f551b0b568256df50a4054fc4",
     "app/src/routes/actions/+page.svelte": "07ab72ae423e881e1cab63c2998b11c3ccaf3f58606fbc87baa8ccd29368ef2d",
     "app/src/routes/activity/+page.svelte": "78df9d6aec007611ba6965123c753170fd405f3f79b22deb00bf55fee362f69a",
-    "app/src/routes/briefings/+page.svelte": "076694f7cc6dcaf6db34d15b97e5a224fed3ba3832a110363853f6248f91d59f",
+    "app/src/routes/briefings/+page.svelte": "170dead5c107c6a5f81e3de35ea4ea35b3397862a5cd6de28e5cb016c980890b",
     "app/src/routes/conversations/+page.svelte": "20fa4a5d17eb2b0dd2150ef662e288d5eaa7cf700dbdf19ec62432fe810e32bb",
     "app/src/routes/guide/+page.svelte": "afa22c63949e56185afcbf1a08f02943c9c05fc25112c1cb21ccfad3be5305aa",
     "app/src/routes/knowledge/+page.svelte": "2376b8f9429149286a9931146f4eac7fe39ab7ab900acf295888e14530098ff7",
     "app/src/routes/money/+page.svelte": "da3688456f9face18acd7917c9dee3e7dcb20a809b4abeb56cc50a9708397041",
     "app/src/routes/search/+page.svelte": "f2c055c32b8c6d51fca15b4b19413a0b20eb30450e76317c41ac8edf52a2e9cc",
     "app/src/routes/strategy/+page.svelte": "94e91a48ba0ff8a5579316b14ac55101fdaba82958f6ad055acc3a26096274e7",
-    "app/src/routes/work/+page.svelte": "6642f424965a93ffb0be9eeeffe11d317c4a524fdfbfff9a86819cb83ba30cf8",
+    "app/src/routes/work/+page.svelte": "ff41dc561d12a05357f3f0d9e1b37d6b5370273f6a80ce91d6d9183ea0565d83",
     "app/static/user-guide.html": "a947f7718c478ea9d16a19b39eecdad178b00e3355cb890904291ce57d4b7cf6",
     "docs/adapter-contracts.md": "19854a7f52bca975cc790021a19a69295ecd8175323e8b7a0e08ee8d113b7965",
     "docs/public-api.md": "4608d173642176324c3e85658ed60d19575638c96d5e650a0dae20e76de3f983",
     "docs/setup/agent-setup-kit.md": "8f4d0a3d4be410c533e9265565ffa7a9ec6c44b5c1110fc888b9102acd0292c6",
     "docs/source-boundary.md": "0c644b65e5b77ddff2bc9c4a0bb751d1c5aeffc34da6595cdcd1348b2dedee9a",
     "docs/versioning.md": "52a54b777866876161e8b2c37e8cc3a64d11fe7fd865ab2dd9f95dcc8f047061",
-    "package.json": "7c2b5a8809983f69992e11c1bdc8f36a5e5b9d6a43f58f01d6488314101023ff",
+    "package.json": "d853ade7beb18b5ac189371d779d123be4dfbfb7195286b1927b5308cc92ce0e",
     "packages/agent-setup/frontend/routes/guide/+page.svelte": "afa22c63949e56185afcbf1a08f02943c9c05fc25112c1cb21ccfad3be5305aa",
     "tests/standalone-service.test.mjs": "dcbfae1851689816ebdb0c425f8f1aac7f8dcc2c693694c9862722084c3be224",
-    "tests/standalone-source.test.mjs": "f612a6c6906ca27a298ea84790a86dd8b850ccd6bf9d82831a799ad9428f4f2f",
+    "tests/standalone-source.test.mjs": "fb989babda3bedd8d93aebf0164e2cdc88ae3dfd3cdbfcbd055001812339e6a8",
     "version.json": "7de0c619bae4567e627fd76abbbe84b78975642c5a475289ea7e374fa06973f3",
     "app/src/lib/utilities/GuideBlocksEditor.svelte": "324a17c36e53f7630511f0f1f4c8eed49ac53b7f83cfc3c927eab3965fcc67a1",
     "app/src/lib/utilities/GuideInlineEditor.svelte": "d641b21ede086008c038f4f369c59c5e06d4577ff68f01d916f39bfd4da9d172",
@@ -1854,14 +1979,14 @@
     "docs/mobile-portal-qa-standard.md": "b72beba70897ae52b9865e5f00b83ecaedd326155e02600fa6523a75de36c1fb",
     "tests/portal-agent-tools-loader.test.mjs": "4448d0c130750ed329405099cfaade4b7e096168637f62c8644f7a8455fee728",
     "app/src/lib/shell/portal-title-bar.test.mjs": "68513a8b9cb5ccf850d74ffeead456a1e38d563079e171104c0914800d22d96e",
-    "docs/brand-first-shell.md": "40ec9ad5a6c4c6a53a1a663c5aee15ff33d410c5ccc55c67a52794c08fbca58d",
-    "packages/agent-setup/frontend-source-selection.mjs": "80f9c47403ed3e34cc82d0a113316c9ad82cad33edf2697d303c2547196db3a7",
-    "tests/frontend-source-selection.test.mjs": "9a9b0a6e8630a53b17fb725a9f90d990b33f51cc1cf8768a77553d221c6e7005",
+    "docs/brand-first-shell.md": "913ab1bae87969a81f34dd05f25bbd51e6f804c8121d29979ed193a39ccdbac5",
+    "packages/agent-setup/frontend-source-selection.mjs": "ac0b653bb8f260af289ffeadea5824613084f382c9e5f934d9ad05f2a35ca878",
+    "tests/frontend-source-selection.test.mjs": "8a4de91a9a382b34c382178d8d43281cf3f30f45c2c33c3db6a399d1a597b6ef",
     "docs/setup/frontend-transfer-source-parity.md": "ec6ff9bd8155ef779ca4e38123b6297cbe52d2d87d9904e304bd98dc3ef915d8",
-    "app/src/routes/briefings/+page.svelte": "076694f7cc6dcaf6db34d15b97e5a224fed3ba3832a110363853f6248f91d59f",
+    "app/src/routes/briefings/+page.svelte": "170dead5c107c6a5f81e3de35ea4ea35b3397862a5cd6de28e5cb016c980890b",
     "app/src/lib/reports/ReportLibrary.svelte": "dee63c1e94e930eeff318aad06171bed770d613ffe1e9ecdaa49e1451eee4411",
     "app/src/lib/reports/report-client.ts": "b9c1fe3626985d03a5c4e17c56f71f17cc25e4b0b4f0417f646ac75191545a8b",
-    "packages/agent-setup/frontend/routes/briefings/+page.svelte": "076694f7cc6dcaf6db34d15b97e5a224fed3ba3832a110363853f6248f91d59f",
+    "packages/agent-setup/frontend/routes/briefings/+page.svelte": "170dead5c107c6a5f81e3de35ea4ea35b3397862a5cd6de28e5cb016c980890b",
     "packages/agent-setup/frontend-build.mjs": "c740737dbe6b1948b03abca82c521381ab9956fa1d4e239b5042d1cf5879f33a",
     "tests/portable-report-client.test.mjs": "767417c867ceaafba3ef0dc4d2330da15aa69059b8bfb6008e5fd059bb642cf0",
     "docs/portable-quality-pass-20261127.md": "01e0b24b2087d22655f71b2ef9e5f3bf93aa20bdfeb9b482d6e07f8fa8547db6",
@@ -1869,12 +1994,12 @@
     "tests/portable-record-client.test.mjs": "ca39a41316f9faa58a0ee324d793219a79fa3cde7fcfc72ac4f389136867ba5b",
     "app/src/routes/actions/+page.svelte": "07ab72ae423e881e1cab63c2998b11c3ccaf3f58606fbc87baa8ccd29368ef2d",
     "app/src/routes/system/+page.svelte": "1f963276b494683c3427270011d8b412b65270c933e56a9c5685021af37552c3",
-    "packages/agent-setup/frontend/routes/work/+page.svelte": "6642f424965a93ffb0be9eeeffe11d317c4a524fdfbfff9a86819cb83ba30cf8",
+    "packages/agent-setup/frontend/routes/work/+page.svelte": "ff41dc561d12a05357f3f0d9e1b37d6b5370273f6a80ce91d6d9183ea0565d83",
     "app/src/lib/portal/agent-tools.ts": "17e23198010034478e72bd27e94b8eda46e8f32c72f9ca58c3207a1aaf48d06c",
-    "app/src/routes/work/+page.svelte": "6642f424965a93ffb0be9eeeffe11d317c4a524fdfbfff9a86819cb83ba30cf8",
+    "app/src/routes/work/+page.svelte": "ff41dc561d12a05357f3f0d9e1b37d6b5370273f6a80ce91d6d9183ea0565d83",
     "packages/agent-setup/frontend/routes/search/+page.svelte": "f2c055c32b8c6d51fca15b4b19413a0b20eb30450e76317c41ac8edf52a2e9cc",
     "app/src/routes/money/+page.svelte": "da3688456f9face18acd7917c9dee3e7dcb20a809b4abeb56cc50a9708397041",
-    "server/admin-network-collector.mjs": "dfe71b7a60cf276eedb8b94e0149d0ff69217aa383626c4e637b6cfda55f110c",
+    "server/admin-network-collector.mjs": "5d725ec850a148fcccd2db68b286fb8b3e3e33769b6c4269a2e81eb0c6ec4bee",
     "server/admin-network-view.mjs": "4ae84305325f59f43eb084c79a5c6bc07021ab05b970c0499d76d5488dd9409b",
     "packages/agent-setup/frontend/routes/team/computers/+page.svelte": "3b1afb591a6d574d3fa10c92594fda2849683d13d5f88745e1f1050b877f5c89",
     "docs/portable-network-system-map.md": "993e5e4b261166ad4cfcb2891f4222b29f851b7ed6e9ad90407baff351b6cafe",
@@ -1882,7 +2007,7 @@
     "app/src/routes/activity/+page.svelte": "78df9d6aec007611ba6965123c753170fd405f3f79b22deb00bf55fee362f69a",
     "packages/agent-setup/frontend/routes/actions/+page.svelte": "07ab72ae423e881e1cab63c2998b11c3ccaf3f58606fbc87baa8ccd29368ef2d",
     "packages/agent-setup/frontend/routes/knowledge/+page.svelte": "2376b8f9429149286a9931146f4eac7fe39ab7ab900acf295888e14530098ff7",
-    "app/src/routes/+layout.svelte": "1703e77ce149cadfb98e4243bfbc2df32f7914d24753943ea71f8e17a0dc82e7",
+    "app/src/routes/+layout.svelte": "a4fc0f455ef51529c9c01c02277ba0735dac82ae892515907617b84e169b5695",
     "app/src/lib/admin/NetworkWorkspace.svelte": "109c988f7db0322f192324effa894bf97644e615f5ac6e17aab12115f959e1c8",
     "app/src/routes/strategy/+page.svelte": "94e91a48ba0ff8a5579316b14ac55101fdaba82958f6ad055acc3a26096274e7",
     "shared/portal-agent-controls.mjs": "066166cafcda61c18f054f12a50fd20fdda76e3352a52a981e5ec10d2e77247f",
@@ -1897,8 +2022,8 @@
     "tests/portable-network-topology.test.mjs": "c11a8d7bb35012eac33f5a26f539777b9c96f0b7e89c79dc6c251b50707b6c87",
     "packages/agent-setup/frontend/routes/money/+page.svelte": "da3688456f9face18acd7917c9dee3e7dcb20a809b4abeb56cc50a9708397041",
     "app/src/lib/shell/navigation.ts": "75bcc2f8baf7aa6a239ed9bc3f772b9cac70a08a5c737db70400ded134c95153",
-    "packages/agent-setup/core-service.mjs": "d6b2d4d7839e529cb812c7e766d43814ca4c84adea1bb76348823d3fbbe33b64",
-    "packages/agent-setup/frontend/routes/+layout.svelte": "1703e77ce149cadfb98e4243bfbc2df32f7914d24753943ea71f8e17a0dc82e7",
+    "packages/agent-setup/core-service.mjs": "bfdfaf93379314c66331f5e60ef3f75c0683d429ea37c388ac4bfb1c3aad6782",
+    "packages/agent-setup/frontend/routes/+layout.svelte": "a4fc0f455ef51529c9c01c02277ba0735dac82ae892515907617b84e169b5695",
     "app/src/lib/admin/NetworkOverview.svelte": "e68fe802a97a0929953f7522c32465c5bbba4363c810d40f0440fb7d895b8292",
     "packages/agent-setup/frontend/routes/conversations/+page.svelte": "20fa4a5d17eb2b0dd2150ef662e288d5eaa7cf700dbdf19ec62432fe810e32bb",
     "app/src/routes/conversations/+page.svelte": "20fa4a5d17eb2b0dd2150ef662e288d5eaa7cf700dbdf19ec62432fe810e32bb",
@@ -1908,7 +2033,7 @@
     "docs/network-component-visual-review-20261127.md": "fc7e6a726fab17442d1c52e0f9eaa31eb2ec9f14f852f06b9adcf0f8fc8be4ca",
     "docs/portal-agent-control-coverage.md": "e135723e09bc90117ff039d158506d944e75bfa74751b9df09b5e4d694ad496f",
     "docs/public-api.md": "4608d173642176324c3e85658ed60d19575638c96d5e650a0dae20e76de3f983",
-    "tests/standalone-source.test.mjs": "f612a6c6906ca27a298ea84790a86dd8b850ccd6bf9d82831a799ad9428f4f2f",
+    "tests/standalone-source.test.mjs": "fb989babda3bedd8d93aebf0164e2cdc88ae3dfd3cdbfcbd055001812339e6a8",
     "app/src/lib/predictions/BusinessOutlookEvidence.svelte": "4ad52c614d7d599c8c18782fd60a6c05c6934051c8bafad07d045fe1b749c2d9",
     "docs/portable-business-outlook-evidence.md": "a2c52e2eb8a21a8e55f6e1a460dd852fd0ccaddf56cd9daaf613988087963859",
     "shared/business-outlook-evidence.d.mts": "5c2e795e0dea45eb78dea8e8088f21aa0ff665980b0b35ddcbbe87fe395c440b",
@@ -1945,15 +2070,15 @@
     "app/src/lib/records/WorkstreamEvidence.svelte": "86926e4da164aadbd5cacac6c9743beae24c0f457c8a1be5d40c3b8fe57c5277",
     "docs/native-uiai-evidence-integration-20261127.md": "7b60aa305038eac8a09dafe99210c319c86239b5dc583f8fe845d440945872df",
     "docs/archive-outlook-resilience.md": "fe93b11bff3fcdf046af8e92721daf6490a89abae0be9694b99a99b105d4422f",
-    "CHANGELOG.md": "e4bb4f43ea4689e6e18b1331aeb8022b38f3dbf2faee64c906a9c99b381e7885",
+    "CHANGELOG.md": "a0cb832c5eb2980f98d33d9dd655736e24332728942732792886bd9505f3f3b2",
     "app/src/lib/shell/ExecutiveIcon.svelte": "8dd06abac1aafbcf19d5c35d40ae3837b4f961fb14c827121d3975ce0827a710",
     "app/src/routes/+page.svelte": "bd859734a4dbcc4b1681ff94a0ed294c5f59ea7f551b0b568256df50a4054fc4",
-    "app/src/routes/today/+page.svelte": "07ce023aa70d8e08dcfbf879c4ee217425b79e92a6136a9c52206e8963b16268",
+    "app/src/routes/today/+page.svelte": "c707d98cedc0211c16154c1b0bb9928ff1c60cfcfd95f8dbb9ba370cd2506bd0",
     "docs/portal-faithful-implementation-tasks-20261126.md": "bab8169f3360916744ac77d06c9a547d3c9e7bee724bf4ed53141c8739833eee",
-    "packages/agent-setup/frontend/routes/today/+page.svelte": "07ce023aa70d8e08dcfbf879c4ee217425b79e92a6136a9c52206e8963b16268",
+    "packages/agent-setup/frontend/routes/today/+page.svelte": "c707d98cedc0211c16154c1b0bb9928ff1c60cfcfd95f8dbb9ba370cd2506bd0",
     "shared/portal-agent-controls.test.mjs": "d74191a353ab883830531ad8db0a9492f030e9abc6466e9719a8c59816af5e8d",
     "shared/portal-presentation.mjs": "31135f92bfc99955d37ae531efd9884ea6d4b446107c1123a34c6048466218bf",
-    "app/src/lib/calendar/ConnectedCalendar.svelte": "ccbc3cab778e07999b5b1074260bf24bc990aa6788264d776bbf399b349af571",
+    "app/src/lib/calendar/ConnectedCalendar.svelte": "56925404b0e41ca295de4eb3100b43334e2feb2b9acfba1361457ead125eacd2",
     "app/src/lib/calendar/presentation.ts": "de3968dddbb51144fc8af7f2d9fe05fd4de191019aa2d079bb5d457af57ca010",
     "app/src/routes/calendar/+page.svelte": "ee4699d6cf7612781b7a8cd67c491f2e72c06c303f36a016376911811df5dcb4",
     "docs/calendar-foundation.md": "756c129f23009e214c063538d2a97ffe27560d37a6f9b12922256529917f4b1c",
@@ -1981,7 +2106,7 @@
     "docs/licenses/provider-icons.json": "b7548b13b66d2e02a705a43e643e5dcb0d1454f4a004db481b94221275877bda",
     "tests/source-provider.test.mjs": "3f44eaa89c0855c89e4d0046e6faaf969f5a0fe7fbb320831013321da29e0f42",
     "app/src/lib/calendar/MeetingLinkActions.svelte": "f47b885c9d17dd70898cba5e9ca0145cacfa2dcd4705bc6b5eddcabcde4fcc91",
-    "app/src/lib/portal/CalendarSettings.svelte": "a0e0288fae63e348b245325a6b872333532dd63c016d27454a3bf7652a6523b9",
+    "app/src/lib/portal/CalendarSettings.svelte": "c958eae97dba16df2c1944b2e2eabef92d86df74aa69819366ea6cc3881fc646",
     "docs/calendar-configuration-architecture.md": "471d64ed0320aa71bc77b7e331affb063aba975a0a1e1cce4a8bf8f91dd259d5",
     "packages/agent-setup/portal-calendar-mcp.mjs": "e7a6858cee965b0a7943e95966de9d3a355d364fe53cb77e04a19b28f30b640f",
     "server/cal-meeting-binding-catalog.mjs": "484222cf2e127c8b34617f4cf59b8c3b657b6a7e6a7958b4f5c14b9aee55ab93",
@@ -2007,7 +2132,7 @@
     "docs/recorded-business-evidence.md": "0eec77283a543518daf773eab2638d9dda7aa2cd4893d17ed15c2e1666fa6cbe",
     "docs/worker-activity.md": "4499269ee16f09a4089db1119936fb94503d9b0b1ccb9c82dc18c563dbeed1be",
     "docs/workforce-execution-fast-path.md": "13c7c080d06e970d37f112a82c437b5ec6ad9a3a6305c2b2ad4781d3120fde78",
-    "server/business-records-view.mjs": "1f53b10f094f03b1ec32c60f98f14834a24ffc85ac8f625037398ce3c578b9da",
+    "server/business-records-view.mjs": "500a9f385350a864f30aee54aa70ea3c9cfd031eebe9b67d55e0092f19724217",
     "server/workforce-service.mjs": "9dec3dc82f83de08a9f177b6ac4a475cbc49549f3d872b617233ba968a089e41",
     "server/workforce-service.test.mjs": "c43ba679ff8595a1106f33a456cf763a4cbc85a104b9c40f87a31d482ceafd7c",
     "shared/business-evidence.mjs": "4c96a0cf2d5d0e6a3005c23c4c3f9c98b499ce8cde374ba195cdc3b07b86a840",
@@ -2024,8 +2149,8 @@
     "tests/workforce-assignment.test.mjs": "2fbfc8e2f7a7b4307c1d264210b82fc7ecd0dd52ef88ae11c3a51ec7f6b24dc4",
     "tests/workforce-resource-events.test.mjs": "c76e1841cf813cf6c905c1520babe04aca5e5c622fac0ca9c8926b91695e62bb",
     "tests/workforce-resources.test.mjs": "678f4846e7334c737cfcb5f35bbec6038de77a3da96a2c6578a136efea31121c",
-    "app/src/lib/business/BotWorkspace.svelte": "c034a97d163c64df41951e9b1350c5cfbc0cde8d3a524d9fc8f263494651f24f",
-    "app/src/lib/business/BotWorkspaceNav.svelte": "a6f656032bb43af7f066c10897a3ccdd10e36ec860908bd84923a46d1520c199",
+    "app/src/lib/business/BotWorkspace.svelte": "ff4c481f4cda986ff5cf1a573200688475db33f2d221f61b565fce1c83179213",
+    "app/src/lib/business/BotWorkspaceNav.svelte": "e778872c008c445b43a9a58b2bb96041a11599fe217e09b2c4e91dfd2ee04d82",
     "app/src/lib/business/bot-workspace-nav.ts": "df2495273a70ec7d9ad830294a8f764c0882bbbbdeb4ecf4621b4738991929af",
     "app/src/lib/business/bot-workspace-render.test.mjs": "8d1b965084de3c4c2db60924778a63acb200decbc68d6c5fd151e4602b6f660f",
     "docs/bot-workspace-navigation.md": "9243c19d4498db3d694603fca2e58503f5ee32896de2192cb7c1969b59e5637b",
@@ -2048,9 +2173,9 @@
     "docs/native-workforce-execution-limitations.md": "a25d830b8e89fc39013db6946cb6387e5e1978473497e5168aa0a17c585075f0",
     "app/src/lib/conversations/model.mjs": "c8c1efab695cf7f948765a71dd9a00cd65a311970537da47e16be5e7d526aad9",
     "app/src/lib/conversations/model.test.mjs": "3e9ee3e5f150a8a5dabc496b4e8b46a6a02afed1bc359ff81d5203b23c0a45d6",
-    "app/src/lib/executive/BusinessWorkspace.svelte": "d8edb27ded4d466e179cbab5a50f7a2c7442f91319ab39ea51a5dbe916d0f3e2",
+    "app/src/lib/executive/BusinessWorkspace.svelte": "0042f11a20f6fc0a8d5a05a74498ab06e364e05b3c0543bb9f725d12d8970b69",
     "app/src/lib/executive/ExecutiveBriefings.svelte": "281f978bd154aa6ce7558c0ec620e9ca06ff66de81c6b4c4b0b1729bf4965548",
-    "app/src/lib/executive/OfficeConnections.svelte": "333665a5179f1f2e489d589a08223cbfa150ac37ee0bb633534e6d8042f4b347",
+    "app/src/lib/executive/OfficeConnections.svelte": "3bffebc74e230c4040177bcc6d61a3bc89bd76d30f26093ad7feb58cf9453419",
     "app/src/lib/executive/OfficeRequestComposer.svelte": "efb58b193c947427ad3c5dad300192a119620dead69e03ecbfab8594e9be666e",
     "app/src/lib/executive/businessRequests.ts": "f0489e8bb5407d3436ef7fc5366d73244ede82fcdb3bc550929638f60464cc14",
     "app/src/lib/executive/officeSignal.ts": "662406fae3dfb5bfac8a7376b29e24b2190e67718be2339f313d5f91445326dc",
@@ -2072,7 +2197,7 @@
     "app/src/lib/strategy/knowledgeCatalog.ts": "69e8e2c71f868965bb7673612ab471db1017483138b304ac596d80432be58535",
     "app/src/lib/strategy/knowledgeTypes.ts": "9a658dd8de84a5e7009055364ed33f097079e38b8cbf15db6c471376deee3ae3",
     "app/src/lib/strategy/markdown.ts": "0564c73d9c0bd9c996dbdbb4db9dd7e95c90ec9cfa7102504e7dc557ec2cbb06",
-    "app/src/lib/voice/components/LiveChat.svelte": "f9ba15683cc594ce422fb193d2d25c36a67c787224d3299510aaf7388edb2975",
+    "app/src/lib/voice/components/LiveChat.svelte": "943088d93032ccc89d2f28da3fd9113d25375559abedf825f5ac1654e055574c",
     "app/src/routes/knowledge/[ref]/+page.svelte": "40db22f4eb18274b10548b961869f07b773de7a0104e8578be1dc7382042a22b",
     "app/src/routes/knowledge/[ref]/+page.ts": "3121c056e42c652ea29dc42c5922ac02f48486a0fa743b0c01114518687feded",
     "app/src/routes/money/[ref]/+page.svelte": "e0d35d66a88b6673a71471c00ae973f863834c1c8e281d15f66d969026a9964c",
@@ -2096,7 +2221,7 @@
     "docs/operator-recovery.md": "5522aaa45e143d7358995c6468268890c79aeafec15e9d2eb2a87c9d1c506920",
     "docs/portable-guide-sections.md": "95c3159b12f8de49b8cd6a11711e7304b8f90449e38a092867446552ef6e47f8",
     "docs/pwa-updates.md": "d62b1f2cc4f57ad1fa17978754ac74a4e90979441e344790f25d28affa8c7776",
-    "docs/wirebot-upstream-diff.md": "545f920e04095a996c41bd22d2b6c6afa4e3c504d418b02f085aaeedced2acca",
+    "docs/wirebot-upstream-diff.md": "160bc5b7881eff60744048cd37c3fa24a9ab44ac27d495d4f905463016330917",
     "docs/workforce-installation-adapters.md": "6457d415c9e0973e7dc1b607170f6466078a2f3cf01afa444cabdc43bbc44fa4",
     "docs/workforce-object-model.md": "74e59b1010b31fbdab2633539c10e835a7b3eb7801c216487379adeb356cd5fa",
     "packages/agent-setup/core-service.workforce-sources.test.mjs": "7ee706ae31cdd1263be8b7868162eb47a1c3a6b2c5001c3dfa5d03932f351da5",
@@ -2200,9 +2325,24 @@
     "index.mjs": "ed4e61390e696abcbf54db3fc69a0106a7e9e00d0dd18a54496271093707dbfc",
     "shared/office-current.mjs": "a8cda00fe83ade23c1537a80f58508c5577bed069a5b38d9bbb39f77f42db335",
     "tests/source-reconciliation-regressions.test.mjs": "018bf9526611ca40fd30f3056f9bf8dc54022f2165b98a96c233ffca30374752",
-    "docs/source-verification-20261212.md": "e9fb30624d4b81eb3d593e74637bef4798451bf19278ec69657e6859e31dd0d5",
+    "docs/source-verification-20261212.md": "2e6aae07bdde378933c2fb87f519d168449cb51ab1043d8c2c509bbc00387117",
     "docs/source-verification.json": "1c7122ce444573f586b6402754d8221c4ab5f8adaa0dd6280d49696f5f94d7fe",
-    "packages/agent-setup/portal-setup.mjs": "44045d4f2ed9625a6fbcc1f95a083ec31de57fd9f7bd0b24f16511c85c93c3f4"
+    "docs/interface-parity-20261212.md": "9a3911d6718dc3c97c62512c7082d4d37fd8ed03a3cc00d9c0499aa14b675d10",
+    "tests/interface-browser.mjs": "224f8a4f295075353c6d5bce145ee59459bbb17e4acb44993aa6f5fb518675c5",
+    "packages/agent-setup/portal-setup.mjs": "44045d4f2ed9625a6fbcc1f95a083ec31de57fd9f7bd0b24f16511c85c93c3f4",
+    "app/src/lib/portal/ConnectionsSettings.svelte": "5c29efedf432de7cec0f035f67b933db7124ea47ab1e4b20dd76bd58e5fe0a15",
+    "app/src/lib/portal/OfficeChat.svelte": "2a01ec1d12bc83f25924c73e06f0892a1ad661d06ae4d91f42de3f36a2484178",
+    "app/src/lib/portal/OfficeFeature.svelte": "42cb88a51ac7e2c8cf4ad3bec96a08a1add35c51bd7b7d7e0cfd5ca32be1995a",
+    "app/src/lib/portal/OfficeSources.svelte": "091e024e0df04f9375b27b79f8f9f94e6170c30abbc2ab2b439b123a4d9f5a20",
+    "app/src/lib/portal/features.svelte.ts": "77c2f1bb4e238a10f26da32f6a447d0c4d5729388f91d25ce5eab5e584fd5ac5",
+    "app/src/lib/shell/mobile-experience.css": "1b20dec9d8a7b3ef6b89ea214a68332e0e7a658ae25852542f839fa3db487064",
+    "app/src/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
+    "packages/agent-setup/frontend/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
+    "server/portal-core-runtime.mjs": "084e16da47ccfa6c6f92ada8f87c490c0047a3db9477c087d60f28b0c5c40668",
+    "app/src/lib/utilities/guide-view.test.mjs": "d418a8a6fe216ea1c4e89d083f3ff8843bd438d1b98cf8ed882faddd5c34ff07",
+    "app/src/routes/talk/+page.svelte": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+    "packages/agent-setup/frontend/routes/talk/+page.svelte": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
+    "server/business-widget-board.mjs": "4e257a9b1906d2cf3d3517bd59f4c244065fc5543b90d9050c571dfd404a3988"
   },
   "postExtractionPolicy": "Initial extraction/source hashes are retained. Current sha256 values and productAuthoredFileHashes cover reviewed product-source increments; they do not claim a customer deployment or business outcome.",
   "provenanceReconciliations": [
@@ -4031,5 +4171,89 @@
     "status": "source-accounted; verification receipts recorded separately",
     "privateInputsAdmitted": false,
     "liveDeploymentChanged": false
+  },
+  "interfaceCorrection": {
+    "date": "2026-12-12",
+    "baselineProductCommit": "eaa6e0fc14184e7edbd1b2aa6e99c88e4872806b",
+    "reviewedGenericPresentationCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
+    "scope": "Generic source fidelity; no installation data, permissions, runtime bindings or production deployment.",
+    "matrix": "docs/interface-parity-20261212.md",
+    "files": [
+      {
+        "path": "app/src/lib/portal/BusinessSettings.svelte",
+        "previousProductSha256": "a8f5de69f9ff1a784aff314367d7051114267b120ce42a321b7d90b51c8670e0",
+        "currentSha256": "e948f0398577d807ca762344e5d7997409b8286b11b5b83a3ebe6f09539c0ffe"
+      },
+      {
+        "path": "app/src/lib/portal/LiveUpdateNote.svelte",
+        "previousProductSha256": "21f83d5360c1c594b23b827c8e983d4f4d264e114aea0ec9da513a545b0ee509",
+        "currentSha256": "f680701cc3e38d6a2f4a43ad4984e4667c0ed7f2bb64c29c8937c68464d65014"
+      },
+      {
+        "path": "app/src/lib/shell/AppearanceControls.svelte",
+        "previousProductSha256": "ca492e94b70480172ab9dfd372bcb19fafd8129908b13640aae7d55e64a2d425",
+        "currentSha256": "ae9a7af5df1b6192e2572dcae6a348f9ca0bb7311dc0af2a7420d5295b58b0fc"
+      },
+      {
+        "path": "app/src/lib/shell/appearance.css",
+        "previousProductSha256": "090b2696e32236dc0c60543e18dbe821bce7c671f3f17b404abd690f88f20c8a",
+        "currentSha256": "0d55b5c034cf83d60a47ea7a5bf44a624f0515440456438df9df15536fb0fcfe"
+      },
+      {
+        "path": "app/src/lib/shell/emoji.css",
+        "previousProductSha256": "6b82a951f448deee06e056bef1834005addf451452df9c420938bb0abba6e390",
+        "currentSha256": "c127ea1f29dfd3fd8d4e1f29bd40561cb117a26009bf58cd3827f0d1f59f03dd"
+      },
+      {
+        "path": "app/src/lib/shell/mobile-experience.css",
+        "previousProductSha256": null,
+        "currentSha256": "7505f211ad8e3648b408ea2affff9f9f73e8a774de3d708814eb23432ec0f8df"
+      },
+      {
+        "path": "app/src/lib/utilities/GlobalUtilities.svelte",
+        "previousProductSha256": "4810b0653963f8561a7e329c51f3c0dfc11e41fd8a60f78e90dc3ce854734475",
+        "currentSha256": "3d3e4740075dec53c0fc06d52a5dbff6f0024dfa70ad2e09b048810f67afc9db"
+      },
+      {
+        "path": "app/src/lib/widgets/BusinessInsightCard.svelte",
+        "previousProductSha256": "c8cf0bb1ff602422ed73b5c69945c13b5ec77db9aac946aa9ce8b9d9272c8d6f",
+        "currentSha256": "6ff097728030eb3ecd255213b007884fd0e7001283c3e1ac51843f9770e3189f"
+      },
+      {
+        "path": "app/src/lib/widgets/ConnectedBoard.svelte",
+        "previousProductSha256": "d78b6d09a9464fae8c416489d0d715663e68b54e13976692e4f642746e608b6a",
+        "currentSha256": "6a871ed6b2c96fd386f573ae98b87a0881d8f616ec87655b4c24e0efeb6ad04f"
+      },
+      {
+        "path": "app/src/routes/+layout.svelte",
+        "previousProductSha256": "1703e77ce149cadfb98e4243bfbc2df32f7914d24753943ea71f8e17a0dc82e7",
+        "currentSha256": "2a5a6871c6cb4f7b23052cc35807d15c8602c350e52902ca4942493d3d9cd1f4"
+      },
+      {
+        "path": "app/src/routes/settings/+page.svelte",
+        "previousProductSha256": "04ea47f8b8accbf0f58d85663e919f774f4e3ebf93c7306531db46429cac986c",
+        "currentSha256": "eab04259a2b76ee15bd56b6ebc311b8a4458495318b6b0a2ba4f8d37d0b3c8be"
+      },
+      {
+        "path": "app/src/routes/today/+page.svelte",
+        "previousProductSha256": "d78f962d9b601db5bc8e64e3c9a5b613fd433699612e8a48d65f6334f36dedd2",
+        "currentSha256": "7d420174634925e00cbe6d4994fb855635026fbbf76421b25ce2b0bc77b5ecc1"
+      },
+      {
+        "path": "packages/agent-setup/frontend/routes/+layout.svelte",
+        "previousProductSha256": "1703e77ce149cadfb98e4243bfbc2df32f7914d24753943ea71f8e17a0dc82e7",
+        "currentSha256": "2a5a6871c6cb4f7b23052cc35807d15c8602c350e52902ca4942493d3d9cd1f4"
+      },
+      {
+        "path": "packages/agent-setup/frontend/routes/settings/+page.svelte",
+        "previousProductSha256": "04ea47f8b8accbf0f58d85663e919f774f4e3ebf93c7306531db46429cac986c",
+        "currentSha256": "eab04259a2b76ee15bd56b6ebc311b8a4458495318b6b0a2ba4f8d37d0b3c8be"
+      },
+      {
+        "path": "packages/agent-setup/frontend/routes/today/+page.svelte",
+        "previousProductSha256": "d78f962d9b601db5bc8e64e3c9a5b613fd433699612e8a48d65f6334f36dedd2",
+        "currentSha256": "7d420174634925e00cbe6d4994fb855635026fbbf76421b25ce2b0bc77b5ecc1"
+      }
+    ]
   }
 }

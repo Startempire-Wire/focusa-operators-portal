@@ -30,7 +30,7 @@
     {#each visibleRows as row,index(row.id)}
      {@const display=insightAudience(row,{audience,installationId,binding:responsibilityBindings[row.id],recovery:recoveryRead})}
      <li class="insight-row">
-      {#if row.business}<p class="business-context">{row.business}</p>{/if}
+      {#if row.business&&!phonePreview}<p class="business-context">{row.business}</p>{/if}
       <div class="row-heading"><h3>{row.title}</h3><span class="row-state" data-tone={insightTone(row)}>{display.stateLabel}</span></div>
       {#if row.money?.display}<div class="recorded-amount"><strong>{row.money.display}</strong><span>{row.money.meaning}</span></div>{/if}
       {#if !row.money&&row.recordedAmount}<p class="recorded-amount-note">Amount in the record: {row.recordedAmount}</p>{/if}
@@ -42,8 +42,7 @@
        {#if row.priority?.dueAt&&row.priority.dueBasis}<p class="row-date"><CalendarDays size={15} aria-hidden="true"/><span>{row.priority.dueBasis==='verified'?'Due':'Date noted'}: <time datetime={row.priority.dueAt}>{row.priority.dueBasis==='recorded'?insightRecordedDate(row.priority.dueAt,locale):date(row.priority.dueAt)}</time>{row.priority.dueBasis==='recorded'?' · not independently confirmed; time not confirmed':''}</span></p>{/if}
       </div>
       {#if display.nextHeading}<div class="next-step"><ArrowRight size={16} aria-hidden="true"/><div><p class="next-label">{display.nextHeading}{display.nextActor?' · '+display.nextActor:''}</p>{#if display.nextStep}<p>{display.nextStep}</p>{/if}{#if display.operatorFollowUp}<p class="follow-up-state">{display.operatorFollowUp.label}{display.operatorFollowUp.receiptAt?' · '+date(display.operatorFollowUp.receiptAt):''}</p>{/if}</div></div>{/if}
-      {#if row.links?.length}<div class="insight-links">{#each row.links as link}{@const href=insightHref(link.href,approvedLinkOrigins)}{#if href}<SourceLink {href} label={phonePreview?link.label.replace(/^Open /,''):link.label} mediaType={link.mediaType} fileName={link.fileName} service={link.service}/>{:else}<span class="unlinked-source">{link.label}</span>{/if}{/each}</div>{/if}
-      <details class="row-source"><summary>{phonePreview?'Details & source':'Why this is here & source'}<ChevronDown size={14} aria-hidden="true"/></summary><div class="source-content">{#if phonePreview&&index===0}<p>About this view: {group.purpose}</p>{/if}{#if phonePreview&&row.detail}<p class="row-detail">{row.detail}</p>{/if}
+      <details class="row-source"><summary>{phonePreview?'Details & source':'Why this is here & source'}<ChevronDown size={14} aria-hidden="true"/></summary><div class="source-content">{#if row.business}<p>Record context: {row.business}</p>{/if}{#if row.links?.length}<div class="insight-links">{#each row.links as link}{@const href=insightHref(link.href,approvedLinkOrigins)}{#if href}<SourceLink {href} label={phonePreview?link.label.replace(/^Open /,''):link.label} mediaType={link.mediaType} fileName={link.fileName} service={link.service}/>{:else}<span class="unlinked-source">{link.label}</span>{/if}{/each}</div>{/if}{#if phonePreview&&index===0}<p>About this view: {group.purpose}</p>{/if}{#if phonePreview&&row.detail}<p class="row-detail">{row.detail}</p>{/if}
        {#if row.priority?.reasons?.length}<ul>{#each row.priority.reasons as reason}<li>{reason}</li>{/each}</ul>{:else}<p>No priority reason is recorded.</p>{/if}
        <p>Original status: {display.original.stateLabel}</p>
        {#if display.original.nextActor}<p>Recorded responsibility: {display.original.nextActor}</p>{/if}
@@ -84,8 +83,7 @@
   :global(.phone-preview)>.all-records{grid-column:2;display:flex;align-items:center;padding:0;min-width:0}
   :global(.phone-preview)>.all-records :global(a){min-height:44px;line-height:1.35}
   :global(.phone-preview) .insight-row{display:flex;flex-wrap:wrap;column-gap:.6rem;padding:.65rem 0}
-  :global(.phone-preview) .insight-row>:not(.insight-links):not(.row-source){flex-basis:100%;width:100%;min-width:0}
-  :global(.phone-preview) .insight-links{flex:1;min-width:0}
+  :global(.phone-preview) .insight-row>:not(.row-source){flex-basis:100%;width:100%;min-width:0}
   :global(.phone-preview) .row-source{flex:0 1 auto;min-width:0}
   :global(.phone-preview) .row-source[open]{flex-basis:100%}
   :global(.phone-preview) .next-step .next-label{display:inline}

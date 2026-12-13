@@ -12,7 +12,7 @@ git switch main
 git pull --ff-only
 ```
 
-Use the verified `v0.2.0-dev.1` tag for a stable source comparison. Do not copy production state, generated customer knowledge catalogs, credentials or account configuration into either source checkout.
+Use current `main` for the corrected interface source and pin its resolved commit for comparison. The immutable `v0.2.0-dev.1` tag is the original source-accounting baseline, not the later interface correction; see `docs/interface-parity-20261212.md`. Do not copy production state, generated customer knowledge catalogs, credentials or account configuration into either source checkout.
 
 ## Compare the actual upstream checkout
 

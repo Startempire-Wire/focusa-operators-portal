@@ -11,7 +11,8 @@
     "check": "npm --prefix app run check",
     "build": "npm --prefix app run build",
     "test:ui": "node --test app/src/lib/utilities/guide-view.test.mjs app/src/lib/shell/portal-title-bar.test.mjs app/src/lib/business/bot-workspace-render.test.mjs",
-    "test:parity": "node --test tests/deployed-source-coverage.test.mjs tests/portable-full-runtime.test.mjs"
+    "test:parity": "node --test tests/deployed-source-coverage.test.mjs tests/portable-full-runtime.test.mjs",
+    "test:browser": "node tests/interface-browser.mjs"
   },
   "exports": {
     ".": "./index.mjs",

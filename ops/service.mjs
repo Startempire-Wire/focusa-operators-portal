@@ -34,9 +34,28 @@ if(cluster.isPrimary){
    if(response.status!==204)return;
    if(!ready){
     const data=await core.read('/api/chat/business');
+    const identity=await core.read('/api/chat/office-status');
+    if(identity.installationId!==manifest.installationId||identity.actorScope!==h.actorScope||typeof data.revision!=='string')throw Error('Office view identity');
+    console.log('Office view identity and business revision verified');
+    if(cfg.network){
+     const admin=await core.read('/api/chat/office-status',cfg.network.actor);
+     if(!admin.capabilities.network.canRead)throw Error('Computer access not assigned');
+     const overview=await core.read('/api/chat/technical/network',cfg.network.actor);
+     const assigned=new Set(cfg.network.devices.map(row=>row.deviceId));
+     if(overview.installationId!==manifest.installationId||overview.devices.length!==assigned.size||
+        overview.devices.some(row=>!assigned.delete(row.deviceId)))throw Error('Computer assignment mismatch');
+     const count=state=>overview.devices.filter(d=>d.state===state).length;
+     console.log('Office computers',overview.devices.length,'assigned',count('online'),'online',count('offline'),'offline',count('unknown'),'unknown');
+    }
+    if(identity.capabilities.office.connections){
+     const conn=await core.read('/api/chat/portal-settings?section=connections');
+     const board=await core.read('/api/chat/widget-board');
+     const card=board.widgets.find(w=>w.typeId==='routines');
+     console.log('Office connections',conn.catalog.length,'workflow card',card?.sourceStatus??'not selected',card?.metric?.value??'not counted');
+    }
     const bots=await core.read('/api/chat/workforce?operation=catalog');
     const page=await core.read('/today');
-    if(!page.includes('Bots &amp; workflows')&&!page.includes('Bots & workflows'))throw Error('Missing office navigation');
+    if(!['Office views','Overview','Business','Foresight','/today?view=desk','/today?view=outlook'].every(label=>page.includes(label)))throw Error('Missing office navigation');
     if(cfg.calendar){
      const setup=await core.read('/api/chat/calendar/settings');
      console.log('Calendar catalog',setup.catalog.state,'read only',!setup.canEdit&&!setup.canSend);
