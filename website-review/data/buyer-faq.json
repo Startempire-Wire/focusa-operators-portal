@@ -1,0 +1,1557 @@
+{
+  "status": "editorial_and_source_review_candidate_not_approved_for_publication",
+  "original_count": 55,
+  "added_count": 39,
+  "questions": [
+    {
+      "id": "focusa-faq-001",
+      "order": 1,
+      "section": "What Focusa can do for your business",
+      "question": "What work should we delegate first?",
+      "answer": "Start with a recurring task that has a clear result, such as checking for missing documents, preparing client follow-ups, or creating a daily priority list. We help you choose a useful starting point and agree how to measure its success.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-002",
+      "order": 2,
+      "section": "What Focusa can do for your business",
+      "question": "Does Operator Deployment include reviewing how our business works?",
+      "answer": "Yes. We begin with the agreed areas of your business: your goals, responsibilities, existing tools, and decisions that need human judgment. Together, we select the initial workflows and define what successful delivery looks like.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-003",
+      "order": 3,
+      "section": "What Focusa can do for your business",
+      "question": "Can Focusa help us track customers, cases, projects, or matters?",
+      "answer": "An agreed workflow can be designed to show what is complete, what is missing, what you are waiting for, deadlines, recent contact, and the next action. This depends on connecting and testing your actual record system; it is not automatic for every application.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-004",
+      "order": 4,
+      "section": "What Focusa can do for your business",
+      "question": "Can our AI workforce update the right record when an email or document arrives?",
+      "answer": "We can assess this as a workflow using your inbox, document system, and customer records. We agree how records are matched and what changes are allowed. An uncertain match should be referred to your team rather than guessed.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-005",
+      "order": 5,
+      "section": "What Focusa can do for your business",
+      "question": "Can I receive a daily briefing on what needs my attention?",
+      "answer": "A daily briefing is a useful workflow to consider. It can be designed around your approved sources to highlight deadlines, urgent work, outstanding requests, blocked items, and evidenced results. Its coverage depends on the systems we connect and test.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-006",
+      "order": 6,
+      "section": "What Focusa can do for your business",
+      "question": "Can I ask my AI Chief of Staff, “Where are we with this customer?”",
+      "answer": "That is a useful experience to design into your deployment. With the relevant systems connected, the operator can be configured to gather current information and identify next steps. It should tell you where the information came from and when something is missing or outdated.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-007",
+      "order": 7,
+      "section": "Systems, websites, and documents",
+      "question": "Which business systems can our AI workforce use?",
+      "answer": "We assess the tools you already use, including email, calendars, documents, customer records, and other business software. Where suitable, we use approved direct connections or controlled browser access. Your proposal names the exact systems and actions we agree to support.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "product_design_or_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-008",
+      "order": 8,
+      "section": "Systems, websites, and documents",
+      "question": "Can the workforce use a website without a direct integration?",
+      "answer": "Sometimes. The separately licensed UIAI Engine can provide controlled browser access to suitable websites. We assess the site's rules, sign-in requirements, and the actions you need before including it. Security checks and changes to websites can interrupt automated work.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "product_design_or_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-009",
+      "order": 9,
+      "section": "Systems, websites, and documents",
+      "question": "What can interrupt website-based work?",
+      "answer": "Expired sign-ins, security prompts, CAPTCHAs, website changes, restricted actions, and outages can interrupt a workflow. We design the agreed process to check its result, report interruptions, and provide a clear recovery or human handoff when needed.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-010",
+      "order": 10,
+      "section": "Systems, websites, and documents",
+      "question": "How do you protect documents from loss, duplication, or accidental overwriting?",
+      "answer": "We agree which document system is authoritative, who may make changes, and how versions, duplicate checks, backups, and recovery are handled. Your existing document system remains in place unless you specifically commission a replacement. We test the safeguards relevant to your deployment.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-011",
+      "order": 11,
+      "section": "Systems, websites, and documents",
+      "question": "Can you connect court websites or monitor case dockets?",
+      "answer": "We can assess docket monitoring and preparation of follow-up tasks as separately qualified workflows. Access depends on the site's rules, permissions, and reliability. Legal judgment, filings, and payments require appropriate human authorization. Focusa does not provide legal advice.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-012",
+      "order": 12,
+      "section": "Human control and proof",
+      "question": "Can we set different approval rules for different actions?",
+      "answer": "Yes. We design the deployment around your authority. Routine work may be allowed while sensitive communications, payments, filings, or deadline changes require approval from a named person. We document and test the agreed rules before enabling those actions.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "runtime_enforcement_requires_customer_test",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-013",
+      "order": 13,
+      "section": "Human control and proof",
+      "question": "Can the AI prepare something for approval without sending or submitting it?",
+      "answer": "Yes, where the agreed workflow supports it. The AI can be configured to prepare a draft, explain the reason, and show supporting information for review. We test the approval boundary so that preparing an action does not authorize sending or submitting it.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "runtime_enforcement_requires_customer_test",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-014",
+      "order": 14,
+      "section": "Human control and proof",
+      "question": "What happens when the AI encounters a request outside its approved responsibilities?",
+      "answer": "The intended response is to hold the action, explain the issue, and refer it to the right person when needed. We define and test these rules during deployment. You retain authority over whether the work should proceed.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "runtime_enforcement_requires_customer_test",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-015",
+      "order": 15,
+      "section": "Human control and proof",
+      "question": "How can I tell whether work was actually completed?",
+      "answer": "Focusa is designed to connect work and progress with evidence. For important actions, the agreed workflow should also check the receiving system—for example, confirm that an approved update appears in the correct customer record. An activity log or AI response alone is not proof of a business result.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "product_design_or_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-016",
+      "order": 16,
+      "section": "Human control and proof",
+      "question": "What safeguards help prevent unintended actions?",
+      "answer": "We design safeguards around your business, including limited access, approval rules, reliable information sources, result checks, and escalation. Where relevant, monitoring, backups, and recovery add protection. We test the agreed safeguards in your environment; no AI system is error-free.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "runtime_enforcement_requires_customer_test",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-017",
+      "order": 17,
+      "section": "Price, setup, and support",
+      "question": "What does the Standard Operator Deployment include?",
+      "answer": "The proposed Standard package establishes one private business environment, one branded Operators Portal, and one AI Chief of Staff, with up to two eligible specialist roles, three standard integrations, and three agreed workflows. It also covers the applicable infrastructure, security, recovery, training, and defined support. Your written agreement specifies the exact deliverables and separate costs.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-018",
+      "order": 18,
+      "section": "Price, setup, and support",
+      "question": "Are Focusa and UIAI Engine software licenses included in the implementation fee?",
+      "answer": "Software licensing and professional implementation are separate unless your written proposal specifically includes them together. We itemize the required licenses, hosting, model usage, and other provider costs so you can understand the investment before committing.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-019",
+      "order": 19,
+      "section": "Price, setup, and support",
+      "question": "Can we pay for deployment in installments?",
+      "answer": "Installments are available under the currently published offer. Your proposal sets out the deposit, payment milestones, cancellation and refund terms, and any late-payment conditions. We agree those terms before implementation begins.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "published_commercial_offer_with_customer_quote",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-020",
+      "order": 20,
+      "section": "Price, setup, and support",
+      "question": "What kinds of work may cost extra?",
+      "answer": "Additional businesses, workflows, integrations, devices, major data migrations, custom applications, and phone services may require separate quotes. Support beyond the agreed allowance or period may also cost extra. We explain the scope and price of additional work before you authorize it.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-021",
+      "order": 21,
+      "section": "Price, setup, and support",
+      "question": "What support is included after deployment?",
+      "answer": "Operator Success is intended to help you adopt the system, stabilize agreed workflows, troubleshoot, and make supported refinements. Existing customers retain the twelve-month support commitment under their agreements. The proposed new offering also includes twelve months, with a defined allowance and response expectations. New development is separately scoped; fixing incomplete contracted deliverables is not discretionary support.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-022",
+      "order": 22,
+      "section": "Price, setup, and support",
+      "question": "What ongoing costs should we budget for?",
+      "answer": "The currently advertised lifetime software licenses are one-time purchases under their applicable terms. Hosting, AI model usage, storage, business applications, and optional services may have recurring or usage-based charges. Your proposal itemizes the relevant providers and estimated costs; actual costs depend on usage.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "published_commercial_offer_with_customer_quote",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-023",
+      "order": 23,
+      "section": "Price, setup, and support",
+      "question": "Who owns and pays for hosting and other service accounts?",
+      "answer": "Our private deployment model favors accounts and infrastructure you control and fund. Your proposal identifies the providers, account ownership, billing responsibilities, and any agreed service fees. We explain any different arrangement before you commit.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-024",
+      "order": 24,
+      "section": "Price, setup, and support",
+      "question": "What could increase our ongoing operating costs?",
+      "answer": "More AI usage, concurrent work, users, storage, browser activity, or phone minutes can increase provider charges. We review expected usage, available spending controls, and relevant limits with you. Actual bills depend on the providers' terms and your usage.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "published_commercial_offer_with_customer_quote",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-025",
+      "order": 25,
+      "section": "Price, setup, and support",
+      "question": "What computer or cloud infrastructure do we need?",
+      "answer": "Focusa is designed to operate on a computer or server you control. We assess an appropriate private server or existing environment, its capacity, storage, networking, and recovery needs. The proposal explains the required resources and expected costs.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-026",
+      "order": 26,
+      "section": "Price, setup, and support",
+      "question": "How long does Operator Deployment take?",
+      "answer": "Timing depends on the agreed work, system access, security requirements, supported software, and testing. We give you a realistic schedule after reviewing those factors and identify any information or access we need from you. There is no universal delivery-time guarantee.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-027",
+      "order": 27,
+      "section": "Price, setup, and support",
+      "question": "How will we know our deployment is complete?",
+      "answer": "We agree on measurable acceptance criteria before implementation. At handoff, you receive the tested deliverables, evidence, inventory, recovery instructions, and training specified in your agreement. Incomplete contracted deliverables remain open obligations rather than new paid work.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-028",
+      "order": 28,
+      "section": "Product stage and real-world proof",
+      "question": "How mature is Focusa today?",
+      "answer": "Focusa is actively developed, with core work-continuity and evidence capabilities implemented in its source. The current public offer describes an Operator Preview for early adopters. Before you rely on a feature, we identify the supported version, its licensing, and what has been verified for your intended use.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "product_design_or_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-029",
+      "order": 29,
+      "section": "Product stage and real-world proof",
+      "question": "Is Focusa ready for my business to use?",
+      "answer": "We offer guided planning and workflow verification. Readiness depends on the supported software, licensing, connected systems, and work you need done. Some installation and activation steps may require assistance. We confirm the version and test your agreed workflows before representing them as ready for live business use.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "product_design_or_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-030",
+      "order": 30,
+      "section": "Product stage and real-world proof",
+      "question": "Can I see references from businesses like mine?",
+      "answer": "We do not currently publish a verified count of businesses using Focusa in daily operations. We can share suitable examples when they are accurate and authorized. A product demonstration or internal software test is not a customer reference.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "source_implementation_and_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-031",
+      "order": 31,
+      "section": "Product stage and real-world proof",
+      "question": "What limitations should I understand before buying?",
+      "answer": "Some installation and licensing steps may require guided help, and planned memory and desktop capabilities are still developing. We have not verified the previously stated target of limiting data loss to 15 minutes for the offered deployment. Your proposal will identify the recovery arrangements and limitations relevant to your version. We do not currently publish a verified customer incident history.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "source_implementation_and_release_boundary",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "https://github.com/Startempire-Wire/focusa/blob/f8dc34ff925265a098bca1699385d9015ad91de8/docs/public/buyer-faq/authority.v1.json"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-032",
+      "order": 32,
+      "section": "Product stage and real-world proof",
+      "question": "Can we test a real workflow rather than just watch a demonstration?",
+      "answer": "That is our preferred way to assess fit. Once the appropriate software, licenses, information, and system permissions are available, we can agree a practical test that includes both a normal result and a blocked or failed case. A test is not a promise that every requested workflow will be feasible.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-033",
+      "order": 33,
+      "section": "Product stage and real-world proof",
+      "question": "What improvements should we look for over the first six months?",
+      "answer": "We aim to reduce time spent rebuilding status, finding missing information, preparing routine follow-ups, and coordinating recurring work. We agree which tasks to measure and establish a starting point. Six months is a useful review period, not a guarantee of savings or business results.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "customer_workflow_conditional",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-034",
+      "order": 34,
+      "section": "Security, data, and access",
+      "question": "Where is our information stored, and how is it protected?",
+      "answer": "Focusa is designed to keep its main working data on a computer or server you control, unless you approve another arrangement. Your deployment plan identifies storage locations, outside providers, access protections, backups, retention, and recovery. External model or application services may process information under their own terms.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-035",
+      "order": 35,
+      "section": "Security, data, and access",
+      "question": "Which outside companies may receive our business information?",
+      "answer": "That depends on the model, hosting, storage, communication, and business applications you choose. Before live use, your plan identifies relevant providers, what information they receive, why it is needed, account ownership, and applicable retention terms.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-036",
+      "order": 36,
+      "section": "Security, data, and access",
+      "question": "Will our information be used to train Focusa or outside AI models?",
+      "answer": "Our published policy is not to use your business information to improve Focusa without your separate written permission. Outside model and service providers have their own terms and settings. We review the applicable training, retention, and deletion options before connecting confidential information; private hosting alone does not control every outside provider.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-037",
+      "order": 37,
+      "section": "Security, data, and access",
+      "question": "Can each person and AI worker see only the information they need?",
+      "answer": "We design access around each person's or worker's responsibilities, including which systems, information, and actions are allowed. You approve those boundaries. The actual permissions and denied-access behavior must be tested before confidential data is used.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-038",
+      "order": 38,
+      "section": "Security, data, and access",
+      "question": "Will you review our files, email, and business records to understand how we work?",
+      "answer": "Only approved information needed for the agreed review should be accessed. We identify which records are relevant, why they are needed, who may access them, and how they are handled. We ask your team to confirm important business rules rather than assume the information speaks for itself.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-039",
+      "order": 39,
+      "section": "Ownership, export, and continuity",
+      "question": "Who created and develops Focusa and UIAI Engine?",
+      "answer": "Verious Smith III is Focusa's creator and principal architect and directs its development. Focusa and UIAI Engine are distinct products developed under his software business, Startempire Wire LLC. They have separate licensing terms. Your agreement identifies the legal product owner, licensor, and seller.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "owner_attested_identity",
+      "requires_customer_proof_before_guarantee": false,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/f8dc34ff925265a098bca1699385d9015ad91de8/docs/public/buyer-faq/authority.v1.json",
+        "https://focusa.dev/faqs/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Founder-attested facts; confirm precise legal entity and ownership statements before publication."
+    },
+    {
+      "id": "focusa-faq-040",
+      "order": 40,
+      "section": "Ownership, export, and continuity",
+      "question": "What is Philoveracity’s role?",
+      "answer": "Philoveracity is Verious Smith III's longstanding brand-development agency and DBA, operating since 2010. It belongs to the same founder rather than being an unrelated reseller. If it provides services, your agreement identifies its role and the precise legal entity responsible for the engagement.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "owner_attested_identity",
+      "requires_customer_proof_before_guarantee": false,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/f8dc34ff925265a098bca1699385d9015ad91de8/docs/public/buyer-faq/authority.v1.json",
+        "https://focusa.dev/faqs/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Founder-attested facts; confirm precise legal entity and ownership statements before publication."
+    },
+    {
+      "id": "focusa-faq-041",
+      "order": 41,
+      "section": "Ownership, export, and continuity",
+      "question": "Who is responsible for engineering and delivering our deployment?",
+      "answer": "Verious Smith III leads the architecture, product development, and engineering direction of Focusa and UIAI Engine, with AI coding assistance where appropriate. Your proposal identifies the implementation and support providers, their responsibilities, and your point of contact. The agreement establishes who is accountable for delivery.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "owner_attested_identity",
+      "requires_customer_proof_before_guarantee": false,
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/f8dc34ff925265a098bca1699385d9015ad91de8/docs/public/buyer-faq/authority.v1.json",
+        "https://focusa.dev/faqs/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Founder-attested facts; confirm precise legal entity and ownership statements before publication."
+    },
+    {
+      "id": "focusa-faq-042",
+      "order": 42,
+      "section": "Ownership, export, and continuity",
+      "question": "Can we buy Focusa directly without commissioning a deployment?",
+      "answer": "Yes. The software licensing path is separate from the forward-deployed engineering service. If you commission a deployment, your proposal separates implementation, software licenses, hosting, AI model usage, and other services.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "commercial_and_contract_specific",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-043",
+      "order": 43,
+      "section": "Ownership, export, and continuity",
+      "question": "Who owns our data and the work created for us?",
+      "answer": "You retain ownership of your business data. The intended arrangement is that you retain the outputs created for your business, subject to your agreement and applicable third-party rights. Your agreement defines the rights to custom code, integrations, workflows, and settings. Focusa and other licensed software remain governed by their own licensing terms.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-044",
+      "order": 44,
+      "section": "Ownership, export, and continuity",
+      "question": "Can we export or delete our data, workflows, and settings?",
+      "answer": "We identify the backup, export, repair, removal, and deletion options supported by your version. Your exit plan documents available formats, transfer or deletion procedures, retention, and any provider-held copies. We verify the relevant options before promising them.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-045",
+      "order": 45,
+      "section": "Ownership, export, and continuity",
+      "question": "What happens if Focusa or another provider stops operating?",
+      "answer": "Keeping your deployment and data under your control can reduce dependence on a single provider, but it does not guarantee future updates, support, or access to external services. Your agreement and handoff should document your access, licenses, recovery and export options, and any assistance available for a transition.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "policy_and_customer_configuration",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-046",
+      "order": 46,
+      "section": "Phone and user access",
+      "question": "Do we need Discord, and what devices can we use?",
+      "answer": "Discord is not required. The proposed Standard deployment includes a private, branded Operators Portal as its main owner-facing interface, subject to a tested release. We identify the supported browsers, devices, and any additional communication channels in your proposal.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "proposed_scope_or_contract",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-047",
+      "order": 47,
+      "section": "Phone and user access",
+      "question": "Is phone integration available?",
+      "answer": "Phone integration is not a proven standard feature across all deployments, and we do not publish a universal availability date. We can assess a specific phone provider, call process, privacy requirements, and testing needs as a separate capability.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "future_or_separately_scoped_telephony",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-048",
+      "order": 48,
+      "section": "Phone and user access",
+      "question": "Can an AI phone system answer calls and distinguish prospects from existing customers?",
+      "answer": "That may be possible as a custom phone workflow. It requires agreed call-handling rules, reliable caller information, privacy safeguards, human transfer options, and testing. It is not included as a standard proven feature.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "future_or_separately_scoped_telephony",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-049",
+      "order": 49,
+      "section": "Phone and user access",
+      "question": "Can a phone system verify a caller before sharing private information?",
+      "answer": "This requires a separate identity-verification process. We would agree how callers are verified, what information may be shared, and when a person must take over. Private information should not be disclosed when verification fails.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "future_or_separately_scoped_telephony",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-050",
+      "order": 50,
+      "section": "Phone and user access",
+      "question": "Can AI handle sensitive calls with care?",
+      "answer": "AI cannot guarantee empathy or appropriate handling in every situation. A proposed phone workflow should use approved language, clear human-transfer rules, and tests for sensitive situations such as distress, loss, or conflict. People remain responsible for sensitive decisions.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "future_or_separately_scoped_telephony",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-051",
+      "order": 51,
+      "section": "Phone and user access",
+      "question": "Can calls be transferred, summarized, and added to our follow-up list?",
+      "answer": "These may be possible with a suitable phone integration. Each requires the appropriate provider, permissions, privacy and consent arrangements, reliable records, and a tested handoff. They are separately scoped, not automatic features.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "future_or_separately_scoped_telephony",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-052",
+      "order": 52,
+      "section": "Phone and user access",
+      "question": "Is phone service included in Operator Deployment?",
+      "answer": "Not by default. Phone providers, model usage, custom work, recording or transcription, consent requirements, ongoing costs, and support must be agreed separately where needed.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "future_or_separately_scoped_telephony",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-053",
+      "order": 53,
+      "section": "Licenses and limits",
+      "question": "What license do we need for commercial use?",
+      "answer": "Commercial use requires the appropriate license or other commercial-use permission under the applicable terms. Those terms identify permitted products, users, devices, and use. Access to source code or a successful evaluation alone does not establish commercial-use rights.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "license_and_customer_rights",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/license/",
+        "https://focusa.dev/activate/evaluate/",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Reconcile current licensing authority and evaluation-page conflict before publication."
+    },
+    {
+      "id": "focusa-faq-054",
+      "order": 54,
+      "section": "Licenses and limits",
+      "question": "What happens when an evaluation or license ends?",
+      "answer": "Your license terms and supported software determine which functions remain available. We identify and verify the relevant data access, backup, export, repair, removal, and deletion options. We do not promise continued use of restricted features after a license ends.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "license_and_customer_rights",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/license/",
+        "https://focusa.dev/activate/evaluate/",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Reconcile current licensing authority and evaluation-page conflict before publication."
+    },
+    {
+      "id": "focusa-faq-055",
+      "order": 55,
+      "section": "Licenses and limits",
+      "question": "Does Focusa guarantee results, uptime, or error-free work?",
+      "answer": "No. Focusa does not provide legal advice or guarantee business results, uninterrupted service, or error-free operation. Your written agreement defines the agreed deliverables, service commitments, responsibilities, and any remedies.",
+      "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
+      "claim_class": "license_and_customer_rights",
+      "requires_customer_proof_before_guarantee": true,
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-056",
+      "order": 56,
+      "section": "Start here",
+      "question": "What is Focusa, and how is it different from Operator Deployment?",
+      "answer": "Focusa is software designed to help compatible AI agents retain work, context, direction, and evidence across sessions. Operator Deployment is our separate professional engineering service: we design and implement a private AI operating environment around your business.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "product_design_or_release_boundary",
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-057",
+      "order": 57,
+      "section": "Start here",
+      "question": "What does it mean to make intelligence a business asset?",
+      "answer": "It means establishing a capability that can retain useful business knowledge, repeat agreed work, and improve over time within infrastructure you control. It is not simply another subscription to a chatbot. Your data and deployment control are distinct from ownership of licensed software or external AI models.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "product_design_or_release_boundary",
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-058",
+      "order": 58,
+      "section": "Start here",
+      "question": "What is forward-deployed AI engineering?",
+      "answer": "It is hands-on engineering carried out around the real needs of a business. We learn how you operate, design the system, connect the agreed tools, configure the workforce, and verify the work. You receive a defined implementation rather than open-ended advice.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "customer_workflow_conditional",
+      "evidence_refs": [
+        "https://focusa.dev/faqs/",
+        "../docs/operator-deployment-product-contract-v2.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-059",
+      "order": 59,
+      "section": "Start here",
+      "question": "What is an AI Chief of Staff?",
+      "answer": "It is the primary AI operator designed to help coordinate agreed priorities, work, and specialized agents while maintaining business context. It can bring important decisions back to you when configured to do so. It supports your leadership; it does not replace your judgment or assume unrestricted authority.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "product_design_or_release_boundary",
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-060",
+      "order": 60,
+      "section": "Start here",
+      "question": "What is the Focusa Operators Portal?",
+      "answer": "It is your private, branded operations center for the environment we deploy. It is designed to bring work, workforce activity, approvals, records, connected systems, and results together. Your proposal identifies which views and controls are available in the supported version.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "product_design_or_release_boundary",
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-061",
+      "order": 61,
+      "section": "Start here",
+      "question": "Can we self-host the environment and still use Claude or another AI provider?",
+      "answer": "Yes, where the chosen model, agent runtime, and account terms permit it. Your operating environment can run on infrastructure you control while an external provider supplies AI model access. We explain the provider's data handling, account requirements, and usage costs.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "product_design_or_release_boundary",
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-062",
+      "order": 62,
+      "section": "Start here",
+      "question": "How do you count integrations and workflows?",
+      "answer": "An integration is an agreed connection to a particular system or account. A workflow is a defined business responsibility with a clear result and rules for when it can run. Several scheduled steps that support the same outcome are not automatically counted as separate workflows. Complex or additional connections are scoped before purchase.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "proposed_scope_or_contract",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-063",
+      "order": 63,
+      "section": "Start here",
+      "question": "What happens to earlier customers as the Operators Portal improves?",
+      "answer": "Earlier customers retain their agreed licenses, deliverables, and support. Our proposed continuity policy provides eligible customers a path to compatible core improvements without requiring a new deployment purchase. Upgrades are assessed individually to protect existing data, branding, and functionality.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "proposed_scope_or_contract",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-064",
+      "order": 64,
+      "section": "Start here",
+      "question": "How do I know which capabilities are ready?",
+      "answer": "Your proposal identifies the software version, connected systems, and work that can be verified. A diagram, prototype, or demonstration is not the same as a working installation in your business. We distinguish what is available, what needs configuration, and what requires additional engineering.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "product_design_or_release_boundary",
+      "evidence_refs": [
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-product-contract-v2.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Verify current supported release, policy or customer-specific configuration as relevant; no expanded guarantee."
+    },
+    {
+      "id": "focusa-faq-065",
+      "order": 65,
+      "section": "Start here",
+      "question": "Is everything in the deployment catalog included in Standard?",
+      "answer": "No. The catalog shows core components, selectable capabilities, optional additions, and separately scoped engineering. The package and your proposal identify the quantities and capabilities included. Features that have not been qualified for your environment are not promised as ready.",
+      "origin": "Operator Deployment v2 review draft",
+      "claim_class": "proposed_scope_or_contract",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "rewritten_for_customer_clarity_2026-12-12",
+      "publication_condition": "Publish proposed package terms only when the applicable commercial offer is approved. Preserve existing terms."
+    },
+    {
+      "id": "focusa-faq-066",
+      "order": 66,
+      "section": "Your private AI office",
+      "question": "What do you actually install during Operator Deployment?",
+      "answer": "We establish the agreed private server, networking, secure access, Focusa foundation, agent runtime, branded portal, and initial business connections and workflows. We also scope monitoring, recovery, training, and handoff. The deployment catalog explains the components; your proposal is the exact list you are purchasing.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-067",
+      "order": 67,
+      "section": "Your private AI office",
+      "question": "How many AI workers do I receive?",
+      "answer": "The proposed Standard package includes one primary AI Chief of Staff and up to two specialist roles, subject to the selected software rights and verified capabilities. Each specialist has a defined responsibility, tools, and authority. This is not an unlimited number of agents or unlimited AI usage.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-068",
+      "order": 68,
+      "section": "Your private AI office",
+      "question": "What kinds of specialist AI workers can you configure?",
+      "answer": "We can assess roles for operations, research, administrative preparation, document review, reporting, or other recurring digital work. The roles are chosen for your actual responsibilities and available tools. We agree and test what each role can do rather than promising a universal employee.",
+      "claim_class": "workflow_conditional",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-069",
+      "order": 69,
+      "section": "Your private AI office",
+      "question": "Will the Operators Portal carry my company's branding?",
+      "answer": "The proposed standard scope includes a private portal with supported branding options, such as your business and portal names, assistant name, logo, theme, and guide. We confirm those options on the selected release. Bespoke interface design or new application features are separately scoped.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-070",
+      "order": 70,
+      "section": "Your private AI office",
+      "question": "Can I use my private operations center on my phone?",
+      "answer": "The portal is being developed as a responsive, installable web experience. We confirm the supported devices, browser access, and installation behavior for your version. A separate native app, unrestricted offline operation, or a complete phone system is not implied.",
+      "claim_class": "release_condition",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-071",
+      "order": 71,
+      "section": "Your private AI office",
+      "question": "Do I have to be a programmer to operate the system?",
+      "answer": "Operator Deployment is intended for business owners who want engineering done for them. The private portal and handoff are designed to reduce the need to work directly with technical tools. Some administration and provider changes may still require technical help, which we explain in the support plan.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-072",
+      "order": 72,
+      "section": "Your private AI office",
+      "question": "Can I see what the workforce is working on and intervene?",
+      "answer": "The portal is designed to show approved work, workforce activity, decisions, and supporting results. Some views may be read-only or need further integration before controls are available. We verify the specific visibility, approval, and intervention capabilities included in your deployment.",
+      "claim_class": "release_condition",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-073",
+      "order": 73,
+      "section": "Your private AI office",
+      "question": "Are all the screens and integrations shown in a portal demonstration available today?",
+      "answer": "Not necessarily. A demonstration can show the intended experience or a particular connected test environment. Some screens may need additional source connections or support only read-only access. Your proposal identifies the features and controls that will be tested for your installation.",
+      "claim_class": "release_condition",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-074",
+      "order": 74,
+      "section": "Working with your existing business",
+      "question": "Do I need to replace my current email, calendar, CRM, or document system?",
+      "answer": "Usually, the goal is to work with your existing tools. We assess their supported connections and your needs before recommending replacements. Any migration or new application is a separate decision, not an automatic part of deploying Focusa.",
+      "claim_class": "workflow_conditional",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-075",
+      "order": 75,
+      "section": "Working with your existing business",
+      "question": "Can I use my existing AI subscriptions or accounts?",
+      "answer": "We assess whether your current model provider, subscription terms, and chosen agent runtime support the intended use. Some accounts may require a different plan or usage-based access. We identify those requirements and costs before including them.",
+      "claim_class": "workflow_conditional",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-076",
+      "order": 76,
+      "section": "Working with your existing business",
+      "question": "Can the workforce perform recurring work while I am away?",
+      "answer": "That is a central goal of the deployment. Approved workflows may be scheduled to run or continue without constant supervision, within tested permissions and available services. Exceptions should be reported for your attention. Continuous operation and unattended success are not guaranteed for every task.",
+      "claim_class": "workflow_conditional",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-077",
+      "order": 77,
+      "section": "Working with your existing business",
+      "question": "Will the AI replace employees or make executive decisions for me?",
+      "answer": "Our approach is to expand operational capacity by supporting people and taking on agreed digital responsibilities. You determine who remains accountable for decisions and sensitive actions. We do not promise to replace a person, department, or professional judgment.",
+      "claim_class": "product_boundary",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-078",
+      "order": 78,
+      "section": "Working with your existing business",
+      "question": "Can the system build up knowledge about my business over time?",
+      "answer": "Focusa is designed to preserve work context, direction, and evidence. A private deployment can also be configured to use approved business guides, documents, and records. Knowledge quality depends on the available information, update process, access permissions, and supported capabilities.",
+      "claim_class": "workflow_conditional",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-079",
+      "order": 79,
+      "section": "Working with your existing business",
+      "question": "What happens if we change models or agents later?",
+      "answer": "Focusa is designed to keep durable work separate from a single AI conversation. Compatible agent or model changes can therefore be considered without rebuilding all context from scratch. We check compatibility, permissions, and any migration or configuration work before making a change.",
+      "claim_class": "release_condition",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-080",
+      "order": 80,
+      "section": "Working with your existing business",
+      "question": "What happens if an integration stops working?",
+      "answer": "We agree how important workflows report failures and when they require human intervention. Provider changes, outages, or revoked permissions can interrupt work. Recovery may require reconnecting the service or adjusting the workflow; the support plan defines the assistance included.",
+      "claim_class": "workflow_conditional",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-081",
+      "order": 81,
+      "section": "Planning your investment",
+      "question": "How much does Operator Deployment cost?",
+      "answer": "The proposed new implementation packages start at $15,000, $22,500, and $30,000 or more, depending on scope. They are not yet the published offer. Each engagement receives a fixed-fee proposal for named deliverables; licenses, hosting, AI usage, and other provider charges are itemized separately.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-082",
+      "order": 82,
+      "section": "Planning your investment",
+      "question": "How do Standard, Advanced, and Multi-business deployments differ?",
+      "answer": "The proposed Standard package focuses on one business, up to three integrations, and up to three workflows. Advanced allows a broader one-business scope with up to six integrations and workflows; Multi-business adds separately defined business boundaries and a larger agreed scope. The final proposal defines the roles, quantities, and exclusions.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-083",
+      "order": 83,
+      "section": "Planning your investment",
+      "question": "Can I start with a smaller implementation and expand later?",
+      "answer": "Yes, the intent is to begin with a valuable, manageable scope and expand when the results justify it. A narrower agent-only engagement may be considered separately. Additional systems, roles, or workflows require their own agreed scope and investment.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-084",
+      "order": 84,
+      "section": "Planning your investment",
+      "question": "What if I need a custom app, website, or a major data migration?",
+      "answer": "Those are not included automatically in Standard. We can assess whether the work is suitable for a separate engineering engagement and provide an estimate. The deployment catalog distinguishes these additions from the core private operating environment.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-085",
+      "order": 85,
+      "section": "Planning your investment",
+      "question": "What happens if I want to change the scope during implementation?",
+      "answer": "We review the requested change with you, explain its effect on cost, schedule, and deliverables, and agree it before proceeding. A correction needed to satisfy the original agreement is different from additional requested work.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-086",
+      "order": 86,
+      "section": "Planning your investment",
+      "question": "What do you need from me during deployment?",
+      "answer": "We need a business contact who can explain priorities and processes, approve the agreed access, confirm business rules, and review important results. We identify required information and decisions in the implementation plan. You should not need to become the integration engineer.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-087",
+      "order": 87,
+      "section": "Planning your investment",
+      "question": "Can I see an example or discuss my business before committing?",
+      "answer": "You can explore the existing product demonstrations or request a deployment discussion through our meeting or application path. We can use that conversation to assess fit and identify a potential first workflow. An example is not proof that the same workflow will work in your systems.",
+      "claim_class": "published_path",
+      "evidence_refs": [
+        "https://focusa.dev/operator-deployment/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Verify current supported release or customer-specific configuration as relevant."
+    },
+    {
+      "id": "focusa-faq-088",
+      "order": 88,
+      "section": "Ownership and continuity",
+      "question": "Will I receive documentation and control of the environment?",
+      "answer": "The proposed deployment includes a customer-readable inventory, agreed account custody, operating and recovery instructions, and training. We document what was agreed, what was installed, and what was verified. Software licenses and separately owned provider services remain governed by their terms.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-089",
+      "order": 89,
+      "section": "Ownership and continuity",
+      "question": "What happens if a software update changes the way our business works?",
+      "answer": "Our continuity approach calls for versioned releases, backups, compatibility checks, and a recovery path before an authorized update. We aim to retain existing branding, data, and contracted functionality. An upgrade is not automatically installed or considered safe simply because a new release exists.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-090",
+      "order": 90,
+      "section": "Ownership and continuity",
+      "question": "What if an agreed deliverable does not pass its acceptance test?",
+      "answer": "It remains an open obligation under the original agreement. We identify the problem, agree how it will be corrected or resolved, and record the result. Your agreement defines the applicable acceptance procedure and remedies; an incomplete contracted workflow is not automatically an extra charge.",
+      "claim_class": "scope_proposed",
+      "evidence_refs": [
+        "../docs/operator-deployment-product-contract-v2.md",
+        "https://github.com/Startempire-Wire/focusa/blob/main/README.md",
+        "https://github.com/Startempire-Wire/focusa-operators-portal/blob/main/docs/operators-portal-product-audit.md",
+        "../docs/operator-deployment-positioning-v1.md"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-091",
+      "order": 91,
+      "section": "Lifetime licensing and availability",
+      "question": "Why is the lifetime offer limited to 50 licenses?",
+      "answer": "Focusa's founding lifetime offer is intended to be a limited allocation of 50 licenses. Once the verified allocation is exhausted, new customers will move to the next approved pricing offering. Existing customers retain the rights they purchased.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    },
+    {
+      "id": "focusa-faq-092",
+      "order": 92,
+      "section": "Lifetime licensing and availability",
+      "question": "How is the remaining lifetime availability calculated?",
+      "answer": "The availability counter is intended to use reconciled records from our licensing and payment authority. Test licenses, evaluations, and duplicate device activations do not represent customer purchases. Availability can also reflect legitimate commitments or pending checkout reservations, which are not presented as completed sales.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    },
+    {
+      "id": "focusa-faq-093",
+      "order": 93,
+      "section": "Lifetime licensing and availability",
+      "question": "What happens if the counter is unavailable or the lifetime offer sells out while I am checking out?",
+      "answer": "When verified availability is unavailable, we will not display a guessed number. The checkout must confirm availability before accepting a purchase. If the allocation is exhausted, the lifetime offer closes and we direct new buyers to the next approved option when it is available.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    },
+    {
+      "id": "focusa-faq-094",
+      "order": 94,
+      "section": "Lifetime licensing and availability",
+      "question": "Will later pricing changes affect my existing lifetime license?",
+      "answer": "No new pricing plan is intended to replace the lifetime rights you already purchased. Your original license and agreement govern those rights. Separate hosting, AI usage, optional services, and additional engineering remain subject to their applicable terms.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    }
+  ],
+  "previous_candidate_count": 65,
+  "editorial_revision": "2026-12-12",
+  "publication_rule": "All original IDs retained. Render public question/answer fields only; keep internal provenance and review metadata private. Reconcile live WordPress export, actual licensing authority, legal terms, current release proof and approved offer before publishing. Proposed terms are not live commercial authority."
+}

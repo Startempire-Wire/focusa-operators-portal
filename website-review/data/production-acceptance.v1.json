@@ -1,0 +1,316 @@
+{
+  "schema": "focusa.website.production-acceptance.v1",
+  "status": "requirements_only_not_test_results",
+  "authority": "website-review/BUILD-AGENT-HANDOFF.md",
+  "required_viewport_widths_css_px": [
+    365,
+    767,
+    1024,
+    1440
+  ],
+  "additional_test_widths_css_px": [
+    320,
+    390,
+    766,
+    768,
+    1023,
+    1025,
+    1280,
+    1439,
+    1441,
+    1920
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "test_status_values": [
+    "not_run",
+    "pass",
+    "fail",
+    "blocked",
+    "not_applicable_with_rationale"
+  ],
+  "required_receipt_fields": [
+    "id",
+    "status",
+    "source_revision",
+    "environment",
+    "test_method",
+    "evidence_ref",
+    "observed_at",
+    "notes",
+    "owner_next_action_if_open"
+  ],
+  "tests": [
+    {
+      "id": "PRESERVE-01",
+      "group": "Recover and protect",
+      "requirement": "Authoritative WordPress source, page IDs, plugins, merchant and meeting owners identified",
+      "evidence_required": "server source/route inventory",
+      "status": "not_run"
+    },
+    {
+      "id": "PRESERVE-02",
+      "group": "Recover and protect",
+      "requirement": "Pre-change content, source, raw/rendered HTML, media, database and revisions archived; restore proven in staging",
+      "evidence_required": "restricted archive manifest + recovery receipt",
+      "status": "not_run"
+    },
+    {
+      "id": "PRESERVE-03",
+      "group": "Recover and protect",
+      "requirement": "All original sections, FAQ identities and actions mapped to retain/rewrite/move/merge or approved retirement",
+      "evidence_required": "content-migration.json + coverage report",
+      "status": "not_run"
+    },
+    {
+      "id": "PRESERVE-04",
+      "group": "Recover and protect",
+      "requirement": "All actual route/action targets, anchors, aliases and referral parameters mapped",
+      "evidence_required": "route-action-parity.json + test results",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-01",
+      "group": "Brand and design",
+      "requirement": "Reference screenshots and design pattern board from Stripe, Linear, Vercel, Ramp, Mercury, Attio; inspect Palantir in browser if accessible",
+      "evidence_required": "reference board with application decisions",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-02",
+      "group": "Brand and design",
+      "requirement": "Original Focusa blue brand tokens/logo recovered and preserved; cohesive blue/neutral design system in both themes; no green, teal, mint, emerald or green-tinted site-controlled design colors, including diagrams and interactive/status states.",
+      "evidence_required": "original token/asset inventory, implementation token source, computed style/color audit and before/after captures in both themes",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-03",
+      "group": "Brand and design",
+      "requirement": "365, 767, 1024, 1440 CSS-pixel layouts verified; fluid interpolation, 320 reflow, breakpoint-adjacent and intermediate tests",
+      "evidence_required": "browser screenshot matrix + overflow/assertion receipts",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-04",
+      "group": "Brand and design",
+      "requirement": "WCAG 2.2 AA target; keyboard/focus/contrast/menu/zoom/reduced motion/manual checks",
+      "evidence_required": "axe and manual interaction results",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-05",
+      "group": "Brand and design",
+      "requirement": "Homepage, product, deployment, FAQ and key supporting routes exhibit polished hierarchy, product visuals and readable content",
+      "evidence_required": "visual comparison/contact sheet with defects resolved",
+      "status": "not_run"
+    },
+    {
+      "id": "CONTENT-01",
+      "group": "Offer and substantive content",
+      "requirement": "Asset-led homepage and two independent adoption paths, core Focusa explanation and real proof, founder content",
+      "evidence_required": "content-migration map + staged pages",
+      "status": "not_run"
+    },
+    {
+      "id": "CONTENT-02",
+      "group": "Offer and substantive content",
+      "requirement": "Portal mandatory OD-013, 38 unique module IDs, scope units/conditions/acceptance, package comparison",
+      "evidence_required": "BOM/visible parity test",
+      "status": "not_run"
+    },
+    {
+      "id": "CONTENT-03",
+      "group": "Offer and substantive content",
+      "requirement": "All 55 historical FAQ IDs plus 39 additions (94 candidate questions), all further live questions, and anchors preserved; customer-first plain-language Q&A; each claim checked against its actual authority; search/no-results/reset and HTML/data parity.",
+      "evidence_required": "FAQ editorial review, live export reconciliation, per-claim review, exact Q&A parity and browser tests",
+      "status": "not_run"
+    },
+    {
+      "id": "CONTENT-04",
+      "group": "Offer and substantive content",
+      "requirement": "Proposed new deployment prices/support never published until approved; old terms, rights and orders preserved",
+      "evidence_required": "offer authority/version record",
+      "status": "not_run"
+    },
+    {
+      "id": "CONTENT-05",
+      "group": "Offer and substantive content",
+      "requirement": "Existing software offers and exact IDs/prices/entitlements retained; accurate licensing/evaluation/release claims",
+      "evidence_required": "merchant/license/release source comparison",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-01",
+      "group": "Working customer journeys",
+      "requirement": "All three software direct checkout paths and QR parity, sandbox success/failure/cancel/duplicate and fulfillment",
+      "evidence_required": "sandbox receipt and original request ID",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-02",
+      "group": "Working customer journeys",
+      "requirement": "Existing consultation/booking/calendar path retained, timezone, confirmation, cancellation/rescheduling and CRM routing proven without production booking",
+      "evidence_required": "sandbox receipt + actual source link map",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-03",
+      "group": "Working customer journeys",
+      "requirement": "Deployment application/quote route validates, acknowledges, routes once and supports existing meeting path",
+      "evidence_required": "authorized fixture and lead receipt",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-04",
+      "group": "Working customer journeys",
+      "requirement": "Evaluation, activation, manage-license and recovery paths maintain authority and handle invalid/expired/uncertain results",
+      "evidence_required": "test account or isolated fixture + server evidence",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-05",
+      "group": "Working customer journeys",
+      "requirement": "Installer/docs/help/status/checksums/downloads work and reflect supported artifacts with honest stale state",
+      "evidence_required": "readback, artifact reference, link checks",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-06",
+      "group": "Working customer journeys",
+      "requirement": "Responsive keyboard/touch nav, CTA, forms, errors, consent, accessibility, no-JS catalog and FAQ fallback",
+      "evidence_required": "browser interaction receipts",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-07",
+      "group": "Working customer journeys",
+      "requirement": "Analytics preserves consent and measures qualified actions and server-confirmed outcomes without sensitive data",
+      "evidence_required": "test event inspection",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-08",
+      "group": "Working customer journeys",
+      "requirement": "Security, signed provider boundaries, secrets, staging access, idempotency and privacy verified",
+      "evidence_required": "security/negative tests",
+      "status": "not_run"
+    },
+    {
+      "id": "RELEASE-01",
+      "group": "Readiness and cutover",
+      "requirement": "Repeatable lab performance measured; field CWV separately identified when available",
+      "evidence_required": "Lighthouse runs + field data status",
+      "status": "not_run"
+    },
+    {
+      "id": "RELEASE-02",
+      "group": "Readiness and cutover",
+      "requirement": "Old video functional; new film and proof media tracked independently with actual recording and captions when ready",
+      "evidence_required": "media evidence or explicit outstanding status; no fake placeholder",
+      "status": "not_run"
+    },
+    {
+      "id": "RELEASE-03",
+      "group": "Readiness and cutover",
+      "requirement": "Production source changes reviewed, staging parity passed, rollback/recovery ready, commercial approval checked separately",
+      "evidence_required": "linked implementation PRs + exact commit + rollback plan",
+      "status": "not_run"
+    },
+    {
+      "id": "RELEASE-04",
+      "group": "Readiness and cutover",
+      "requirement": "Authorized cutover verified live at all required widths and key journeys; no loss of existing functions",
+      "evidence_required": "production readback/screenshot receipts",
+      "status": "not_run"
+    },
+    {
+      "id": "RELEASE-05",
+      "group": "Readiness and cutover",
+      "requirement": "Product Hunt launch package ready only after verified evaluation, fulfillment, support and media claims; no scheduling without authorization",
+      "evidence_required": "launch readiness record",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-09",
+      "group": "Working customer journeys",
+      "requirement": "WPUIAI real qualifying LTD sales and legitimate allocation commitments reconciled against 50; owner-approved policy and exact reviewed cleanup only; real customer licenses preserved; canonical merchant atomic allocation admission across standalone/bundle/QR.",
+      "evidence_required": "linked WPUIAI PR #16, private owner approval and masked reconciliation receipt, sandbox last-slot and customer entitlement regression tests",
+      "status": "not_run"
+    },
+    {
+      "id": "FUNCTION-10",
+      "group": "Working customer journeys",
+      "requirement": "Premium original-blue lifetime counter shows verified sold and available; held/reserved distinct, unknown/stale and sold-out honest; responsive four-width and accessible, no false urgency; approved later price only after verified exhaustion.",
+      "evidence_required": "aggregate authority binding and freshness tests, state screenshots at 365/767/1024/1440, actual offer and checkout parity",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-01",
+      "group": "Single authority for public facts",
+      "requirement": "Homepage/product/pricing/FAQ/deployment/install/status/receipt data agree with actual applicable merchant offer, release and scope version. Verify original 3 direct purchase paths and facade grants; no widening authority to fix navigation. Reject unapproved or stale facts.",
+      "evidence_required": "Versioned source-to-consumer matrix, automated parity checks, actual direct UIAI-only path and negative facade tests",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-02",
+      "group": "Cross-domain handoff and resume",
+      "requirement": "Evaluate, direct purchase of each offer, service inquiry/booking, existing license, existing deployment, interrupted checkout/activation and sold-out/unavailable journeys reach owner-confirmed states. Preserve exact original request and authorized return destination. Test replay, lost response, expiry and wrong account; no duplicate effect or private data leakage.",
+      "evidence_required": "Actual staged URL/action transitions, sandbox receipts, negative and recovery cases; qualified first-work receipt where applicable",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-03",
+      "group": "Customer decision and fixed-scope fit",
+      "requirement": "Package matrix and printable/public-safe scope summary generated from applicable approved source; full module boundaries and separate costs clear. Existing application/meeting path accepts minimum fit/contact information, acknowledges only after real receipt, never issues a binding quote or demands unnecessary meeting for software.",
+      "evidence_required": "Content parity, scope/offer version, print/mobile view, sandbox lead receipt and no duplicate",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-04",
+      "group": "Visual quality across customer touchpoints",
+      "requirement": "Review actual before/after captures for brand, editorial hierarchy, diagrams, real proof, commercial UI and transactional/error states at required widths and themes; match original blue tokens and maintain customer portal white-label independence.",
+      "evidence_required": "Reference board, component/token inventory, matched captures and resolved visual defect checklist",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-05",
+      "group": "Machine-readable and human-readable parity",
+      "requirement": "Discover existing canonical agent/product/install metadata, and fill only missing public discovery through the owning source. Approved offers, versioned availability, supported routes, published FAQ/BOM and human content agree; essential links/content survive no JS; no private review data or new unauthenticated write path.",
+      "evidence_required": "Public-safe discovery schema/links, structured data parity, clean agent discovery test and privacy negatives",
+      "status": "not_run"
+    },
+    {
+      "id": "INTEGRATION-06",
+      "group": "Operational launch resilience and actual outcomes",
+      "requirement": "Consent-safe cross-domain funnel distinguishes clicks, paid receipts, license, install, first work and qualified service leads; bounded launch-capacity and failure tests; named support/monitor owner; rollback preserves genuine post-cutover orders, licenses and meetings. Keep launch/film/commercial approvals separate from safe site improvements.",
+      "evidence_required": "Sandbox event/receipt reconciliation, monitoring/support runbook, capacity/recovery/rollback evidence and approved launch asset checklist",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-06",
+      "group": "Professional typography and headline composition",
+      "requirement": "Shared licensed type system and semantic fluid type roles across controlled routes; one visible H1, no duplicate or competing stacked display headings, no awkward single-word towers/widows at ordinary sizes, no clipped/truncated or unreadable text. Normal mobile wrapping remains valid. Test long copy, fallback font, 200% text enlargement and 320 reflow.",
+      "evidence_required": "Actual font/token inventory, rendered specimen, matched screenshot crops at 365/767/1024/1440 in both themes, heading/computed-style/overflow and font-loading checks; resolved defects.",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-07",
+      "group": "Consistent professional iconography",
+      "requirement": "One documented licensed SVG icon family and reusable component for site-controlled UI; consistent sizes/strokes/alignment and meaning, no mixed emoji or improvised glyphs, accessible names for interactive icons, blue/neutral status with text, keyboard/touch states. Genuine third-party marks and product evidence preserved.",
+      "evidence_required": "Icon source/license, component specimen and rendered screenshots, accessible-name/target/state checks, defect corrections.",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-08",
+      "group": "Editorial rhythm and cross-site finish",
+      "requirement": "Semantic shared spacing/grid scale and deliberate editorial cadence; distinguish marketing from dense utility/forms. No repeated generic card walls, excessive empty space, headline collisions or inconsistent alignment. Apply to all Focusa-controlled marketing/install/licensing/activation/account/checkout/booking/support and error states, preserving white-label identity and actual hosted-provider limits.",
+      "evidence_required": "Shared token/component source, full-page matched screenshots and state crops in both themes at 365/767/1024/1440, route-level visual defect corrections, external constraints recorded.",
+      "status": "not_run"
+    }
+  ],
+  "settlement": "No production-complete claim until mandatory live functionality, authorized offer, preservation, visual and recovery receipts pass. Keep unrelated media and unapproved price work separate; do not invent external-user-testing prerequisite. Existing customer agreements unchanged.",
+  "integration_authority": "website-review/INTEGRATED-EXPERIENCE-CONTRACT.md",
+  "visual_system_authority": "website-review/TYPOGRAPHY-ICONOGRAPHY-RHYTHM.md"
+}

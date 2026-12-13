@@ -1,0 +1,272 @@
+{
+  "status": "review_candidate",
+  "source": "December 7 engagement BOM; OD-013 Core in v2 contract",
+  "modules": [
+    {
+      "id": "OD-001",
+      "name": "Business discovery & operating map",
+      "type": "Core",
+      "unit": "1 business",
+      "proof": "Approved objectives, processes, roles and authority"
+    },
+    {
+      "id": "OD-002",
+      "name": "Customer-controlled server",
+      "type": "Core",
+      "unit": "1 host",
+      "proof": "Owner billing and admin custody; health and access"
+    },
+    {
+      "id": "OD-003",
+      "name": "Private network",
+      "type": "Core",
+      "unit": "1 boundary",
+      "proof": "Scoped Tailscale or equivalent; access tests"
+    },
+    {
+      "id": "OD-004",
+      "name": "Office workstation connection",
+      "type": "Optional",
+      "unit": "Per device",
+      "proof": "Enrollment, reconnect and authorized action"
+    },
+    {
+      "id": "OD-005",
+      "name": "Private domain, TLS & ingress",
+      "type": "Core",
+      "unit": "1 environment",
+      "proof": "Authenticated access and protected routing"
+    },
+    {
+      "id": "OD-006",
+      "name": "Credentials & OAuth custody",
+      "type": "Core",
+      "unit": "1 boundary",
+      "proof": "Owner-controlled secrets and revocation"
+    },
+    {
+      "id": "OD-007",
+      "name": "Runtime & service management",
+      "type": "Core",
+      "unit": "1 environment",
+      "proof": "Pinned release, restart and health tests"
+    },
+    {
+      "id": "OD-008",
+      "name": "Backup & restore",
+      "type": "Core",
+      "unit": "1 environment",
+      "proof": "Independent recovery of agreed data"
+    },
+    {
+      "id": "OD-009",
+      "name": "Monitoring & incident detection",
+      "type": "Core",
+      "unit": "1 host",
+      "proof": "Owner-visible health and alert test"
+    },
+    {
+      "id": "OD-010",
+      "name": "Branded entry surface",
+      "type": "Optional",
+      "unit": "Per surface",
+      "proof": "Approved entry; not a full website"
+    },
+    {
+      "id": "OD-011",
+      "name": "Focusa operating foundation",
+      "type": "Core",
+      "unit": "1 boundary",
+      "proof": "Entitled release, durable work and evidence readback"
+    },
+    {
+      "id": "OD-012",
+      "name": "UIAI Engine browser capability",
+      "type": "Optional",
+      "unit": "Per boundary",
+      "proof": "Licensed approved sites and actual result"
+    },
+    {
+      "id": "OD-013",
+      "name": "White-label Operators Portal",
+      "type": "Core",
+      "unit": "1 office",
+      "proof": "Brand, access, real work, evidence, update and rollback; qualification required"
+    },
+    {
+      "id": "OD-014",
+      "name": "Primary AI operator / Chief of Staff",
+      "type": "Core",
+      "unit": "1 role",
+      "proof": "Identity, context, approved tools and tested result"
+    },
+    {
+      "id": "OD-015",
+      "name": "Specialist AI roles",
+      "type": "Selectable",
+      "unit": "Up to 2",
+      "proof": "Named role, assignment, result and escalation"
+    },
+    {
+      "id": "OD-016",
+      "name": "Autonomy Guard",
+      "type": "Conditional",
+      "unit": "Per runtime",
+      "proof": "Qualified release and adapter; separate entitlement if required"
+    },
+    {
+      "id": "OD-017",
+      "name": "Document workspace",
+      "type": "Selectable",
+      "unit": "1 integration",
+      "proof": "Scoped access and document/recovery test"
+    },
+    {
+      "id": "OD-018",
+      "name": "Email integration",
+      "type": "Selectable",
+      "unit": "1 mailbox",
+      "proof": "Authorized read/draft/send rules and proof"
+    },
+    {
+      "id": "OD-019",
+      "name": "Calendar integration",
+      "type": "Selectable",
+      "unit": "1 calendar",
+      "proof": "Time zone, conflict and scoped access test"
+    },
+    {
+      "id": "OD-020",
+      "name": "Appointment booking system",
+      "type": "Selectable",
+      "unit": "1 booking surface",
+      "proof": "Booking, cancellation and recovery"
+    },
+    {
+      "id": "OD-021",
+      "name": "Email & office workflow",
+      "type": "Selectable",
+      "unit": "1 workflow",
+      "proof": "Classification and authorized result"
+    },
+    {
+      "id": "OD-022",
+      "name": "Daily briefing / reporting",
+      "type": "Selectable",
+      "unit": "1 workflow",
+      "proof": "Fresh sources, delivery and evidence"
+    },
+    {
+      "id": "OD-023",
+      "name": "Client or administrative preparation",
+      "type": "Selectable",
+      "unit": "1 workflow",
+      "proof": "Source-backed queue and exceptions"
+    },
+    {
+      "id": "OD-024",
+      "name": "Bills and expense tracking",
+      "type": "Selectable",
+      "unit": "1 workflow",
+      "proof": "Read-only/draft default; reconciliation"
+    },
+    {
+      "id": "OD-025",
+      "name": "Routines, alarms & escalation",
+      "type": "Core where needed",
+      "unit": "For accepted workflows",
+      "proof": "Trigger, receipt, failure and escalation tests"
+    },
+    {
+      "id": "OD-026",
+      "name": "Voice interface",
+      "type": "Conditional",
+      "unit": "Per channel",
+      "proof": "Qualified provider, privacy and two-way test"
+    },
+    {
+      "id": "OD-027",
+      "name": "CRM / business-system adapter",
+      "type": "Selectable",
+      "unit": "1 system",
+      "proof": "Exact permissions, original request and readback"
+    },
+    {
+      "id": "OD-028",
+      "name": "Workflow, skill & policy engineering",
+      "type": "Core",
+      "unit": "Up to 3 workflows",
+      "proof": "Defined input, outcome, authority, exceptions and proof"
+    },
+    {
+      "id": "OD-029",
+      "name": "Customer-facing portal / PWA",
+      "type": "Separate",
+      "unit": "Per application",
+      "proof": "Separate application scope and acceptance"
+    },
+    {
+      "id": "OD-030",
+      "name": "Member / accounting application",
+      "type": "Separate",
+      "unit": "Per application",
+      "proof": "Named business logic and verification"
+    },
+    {
+      "id": "OD-031",
+      "name": "Shared admin, API & CLI",
+      "type": "Separate",
+      "unit": "Per service",
+      "proof": "Unified role and audit contract"
+    },
+    {
+      "id": "OD-032",
+      "name": "Bilingual website",
+      "type": "Separate",
+      "unit": "Per site",
+      "proof": "Approved content, design and publication"
+    },
+    {
+      "id": "OD-033",
+      "name": "Forms & durable submission backend",
+      "type": "Separate",
+      "unit": "Per workflow",
+      "proof": "Submission, storage, delivery and recovery"
+    },
+    {
+      "id": "OD-034",
+      "name": "Native mobile app foundation",
+      "type": "Separate",
+      "unit": "Per platform",
+      "proof": "Signed build/device test; store release separate"
+    },
+    {
+      "id": "OD-035",
+      "name": "Versioned release & rollback",
+      "type": "Core",
+      "unit": "1 release",
+      "proof": "Health-gated cutover and recovery"
+    },
+    {
+      "id": "OD-036",
+      "name": "Training & handoff",
+      "type": "Core",
+      "unit": "1 engagement",
+      "proof": "Inventory, runbooks and accepted handoff"
+    },
+    {
+      "id": "OD-037",
+      "name": "Operator Success",
+      "type": "Core",
+      "unit": "Defined allowance",
+      "proof": "Written support scope and channels"
+    },
+    {
+      "id": "OD-038",
+      "name": "Multi-business isolation",
+      "type": "Separate",
+      "unit": "Per additional boundary",
+      "proof": "Independent identity, data and permissions"
+    }
+  ]
+}
