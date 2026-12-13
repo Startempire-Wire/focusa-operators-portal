@@ -20,3 +20,7 @@ coverage/
 .focusa-project.json.backup-*
 .focusa-bootstrap.lock
 .beads/
+
+# Optional standard-library report producer development
+__pycache__/
+*.py[cod]
