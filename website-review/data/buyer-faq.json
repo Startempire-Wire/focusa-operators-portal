@@ -1,7 +1,7 @@
 {
   "status": "editorial_and_source_review_candidate_not_approved_for_publication",
   "original_count": 55,
-  "added_count": 35,
+  "added_count": 39,
   "questions": [
     {
       "id": "focusa-faq-001",
@@ -498,7 +498,7 @@
       "order": 31,
       "section": "Product stage and real-world proof",
       "question": "What limitations should I understand before buying?",
-      "answer": "Some installation and licensing steps may require guided help, and planned memory and desktop capabilities are still developing. The previously published 15-minute data-loss recovery target has not been demonstrated in the evidence reviewed here. We do not publish a verified customer incident history. We explain the limitations of your selected version before you rely on it.",
+      "answer": "Some installation and licensing steps may require guided help, and planned memory and desktop capabilities are still developing. We have not verified the previously stated target of limiting data loss to 15 minutes for the offered deployment. Your proposal will identify the recovery arrangements and limitations relevant to your version. We do not currently publish a verified customer incident history.",
       "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
       "claim_class": "source_implementation_and_release_boundary",
       "requires_customer_proof_before_guarantee": true,
@@ -643,7 +643,7 @@
       "order": 40,
       "section": "Ownership, export, and continuity",
       "question": "What is Philoveracity’s role?",
-      "answer": "Philoveracity is Verious Smith III's longstanding brand-development business, operating since 2010. It belongs to the same founder rather than being an unrelated reseller. If it provides services, your agreement identifies its role and the legal entity responsible for the engagement.",
+      "answer": "Philoveracity is Verious Smith III's longstanding brand-development agency and DBA, operating since 2010. It belongs to the same founder rather than being an unrelated reseller. If it provides services, your agreement identifies its role and the precise legal entity responsible for the engagement.",
       "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
       "claim_class": "owner_attested_identity",
       "requires_customer_proof_before_guarantee": false,
@@ -691,7 +691,7 @@
       "order": 43,
       "section": "Ownership, export, and continuity",
       "question": "Who owns our data and the work created for us?",
-      "answer": "You retain ownership of your business data. The rights to deliverables, outputs, custom code, integrations, workflows, and settings are defined in your agreement, subject to any applicable third-party rights. Focusa and other licensed software remain governed by their own intellectual-property and licensing terms.",
+      "answer": "You retain ownership of your business data. The intended arrangement is that you retain the outputs created for your business, subject to your agreement and applicable third-party rights. Your agreement defines the rights to custom code, integrations, workflows, and settings. Focusa and other licensed software remain governed by their own licensing terms.",
       "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
       "claim_class": "policy_and_customer_configuration",
       "requires_customer_proof_before_guarantee": true,
@@ -851,7 +851,7 @@
       "order": 53,
       "section": "Licenses and limits",
       "question": "What license do we need for commercial use?",
-      "answer": "Commercial use requires the appropriate paid license and its applicable rights. The license identifies the permitted products, users, devices, and use. Access to source code or a successful evaluation alone does not establish commercial-use rights.",
+      "answer": "Commercial use requires the appropriate license or other commercial-use permission under the applicable terms. Those terms identify permitted products, users, devices, and use. Access to source code or a successful evaluation alone does not establish commercial-use rights.",
       "origin": "Focusa PR #726 proposed FAQ; reconcile with live export before cutover",
       "claim_class": "license_and_customer_rights",
       "requires_customer_proof_before_guarantee": true,
@@ -1489,6 +1489,66 @@
       "requires_customer_proof_before_guarantee": true,
       "editorial_review": "new_customer_question_2026-12-12",
       "publication_condition": "Proposed package terms; approve applicable commercial offer before publication."
+    },
+    {
+      "id": "focusa-faq-091",
+      "order": 91,
+      "section": "Lifetime licensing and availability",
+      "question": "Why is the lifetime offer limited to 50 licenses?",
+      "answer": "Focusa's founding lifetime offer is intended to be a limited allocation of 50 licenses. Once the verified allocation is exhausted, new customers will move to the next approved pricing offering. Existing customers retain the rights they purchased.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    },
+    {
+      "id": "focusa-faq-092",
+      "order": 92,
+      "section": "Lifetime licensing and availability",
+      "question": "How is the remaining lifetime availability calculated?",
+      "answer": "The availability counter is intended to use reconciled records from our licensing and payment authority. Test licenses, evaluations, and duplicate device activations do not represent customer purchases. Availability can also reflect legitimate commitments or pending checkout reservations, which are not presented as completed sales.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    },
+    {
+      "id": "focusa-faq-093",
+      "order": 93,
+      "section": "Lifetime licensing and availability",
+      "question": "What happens if the counter is unavailable or the lifetime offer sells out while I am checking out?",
+      "answer": "When verified availability is unavailable, we will not display a guessed number. The checkout must confirm availability before accepting a purchase. If the allocation is exhausted, the lifetime offer closes and we direct new buyers to the next approved option when it is available.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
+    },
+    {
+      "id": "focusa-faq-094",
+      "order": 94,
+      "section": "Lifetime licensing and availability",
+      "question": "Will later pricing changes affect my existing lifetime license?",
+      "answer": "No new pricing plan is intended to replace the lifetime rights you already purchased. Your original license and agreement govern those rights. Separate hosting, AI usage, optional services, and additional engineering remain subject to their applicable terms.",
+      "claim_class": "owner_directed_policy_pending_authority_implementation",
+      "evidence_refs": [
+        "https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16",
+        "https://focusa.dev/license/"
+      ],
+      "requires_customer_proof_before_guarantee": true,
+      "editorial_review": "new_customer_question_2026-12-12",
+      "publication_condition": "Confirm allocation policy and existing license terms with owner and canonical WPUIAI authority. Do not publish unverified inventory or next pricing."
     }
   ],
   "previous_candidate_count": 65,
