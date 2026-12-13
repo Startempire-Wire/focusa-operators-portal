@@ -27,7 +27,6 @@
 @media(max-width:360px){.picker-list a{gap:.35rem}.picker-state{font-size:.61rem}.picker-list a>:global(svg:last-child){display:none}}
 .add-bot :global(svg:last-child){position:absolute;right:7px;bottom:7px;background:var(--surface);border-radius:50%;color:var(--accent)}
 @media(min-width:1024px){
- .bot-workspaces{margin-left:0;padding-left:0;border:0}
  .bot-links{max-height:clamp(8rem,23dvh,19rem);overflow-y:auto;scrollbar-width:thin}
 }
 </style>

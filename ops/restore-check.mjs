@@ -17,11 +17,13 @@ assert(!existsSync(original));
 renameSync(join(dir,'bundle'),original);
 const receipt=initialize(cfg.manifest,join(dir,'bundle'));
 assert.equal(receipt.manifestFingerprint,JSON.parse(readFileSync(join(original,'init.receipt.json'))).manifestFingerprint);
-mkdirSync(join(dir,'feed'),{mode:0o700});delete cfg.calendar;
+mkdirSync(join(dir,'feed'),{mode:0o700});for(const k of ['calendar','network','recordSource','reportSource'])delete cfg[k];
 const api=await start(dir,cfg,join(release,'frontend'),readFileSync(join(release,'verified.sha256'),'utf8').trim());
 try{
  assert.equal((await api.read('/api/core/health')).installationId,cfg.manifest.installationId);
- assert.ok((await api.read('/today')).includes('workflows'));
+ const home=await api.read('/today');
+ assert.ok(['Office views','Overview','Business','Foresight','/today?view=desk'].every(label=>home.includes(label)));
+ assert.ok(Array.isArray((await api.read('/api/chat/workforce?operation=catalog')).workspaces));
  assert.ok((await api.read('/api/chat/portal-settings')).saveScope);
  assert.ok(Array.isArray((await api.read('/api/chat/widget-board')).widgets));
  console.log('Restored application, installation, board and preferences passed; no live integrations.');

@@ -8,12 +8,13 @@ const fault = (status, message) => { throw Object.assign(Error(message), { statu
 const json = v => JSON.stringify(v), canonical = v => JSON.stringify(v, (_k, value) => value && typeof value === 'object' && !Array.isArray(value) ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value), fingerprint = v => createHash('sha256').update(canonical(v)).digest('hex');
 const text = (v, max) => typeof v === 'string' && v.trim() && v.length <= max && !/[\x00-\x1f<>]/.test(v);
 export class BusinessWidgetBoard {
-    constructor({ db, installationId, owners, readers = [], agentBindings = {}, readSnapshot = null, snapshotTimeoutMs = 5000, initialWidgets = defaultWidgetLayout(), now = Date.now }) {
+    constructor({ db, installationId, owners, readers = [], agentBindings = {}, routinesFromWorkforce = false, readSnapshot = null, snapshotTimeoutMs = 5000, initialWidgets = defaultWidgetLayout(), now = Date.now }) {
         this.db = db;
         this.installationId = installationId;
         this.owners = owners;
         this.readers = readers;
         this.agentBindings = agentBindings;
+        this.routinesFromWorkforce = routinesFromWorkforce === true;
         this.readSnapshot = readSnapshot;
         this.snapshotTimeoutMs = snapshotTimeoutMs;
         this.initialWidgets = initialWidgets;
@@ -113,7 +114,16 @@ export class BusinessWidgetBoard {
     } this.rememberConnection(typeId, view); const insight = raw?.businessInsights, priority = normalizeBoardPriority(insight?.priority, { sourceStatus: insight?.sourceStatus, checkedAt: insight?.checkedAt, sourceDate: insight?.sourceDate, now: this.now(), maxAgeMs: insight?.maxAgeMs ?? 900000 }); if (priority) {
         const { checkedAt, sourceDate, qualifier, ...category } = priority;
         view.businessInsights = { priority: category, sourceStatus: 'current', checkedAt, sourceDate, maxAgeMs: insight?.maxAgeMs ?? 900000 };
-    } return view; }
+    }
+        // Link only verified schedules to the same activity view that supplied them.
+        if (this.routinesFromWorkforce && typeId === 'routines' && view.sourceVerified === true && view.routineDetails?.complete === true) {
+            view.actions = view.actions.map(action =>
+                action.id === 'open-records' && action.available === true && action.effect === 'read-only'
+                    ? { ...action, label: 'View workflows', href: '/today?view=desk&section=workforce' }
+                    : action);
+        }
+        return view;
+    }
     availability(actor, bundle) { return BUSINESS_WIDGETS.filter(d => this.canReadType(actor, d.id)).map(d => { const view = this.sourceView(d.id, bundle); return { typeId: d.id, available: view.sourceVerified === true, canAdd: view.sourceVerified === true && (this.owners.includes(actor) || this.configTypes(actor).has(d.id)), sourceStatus: view.sourceStatus, message: view.sourceMessage, checkedAt: view.verifiedAt, connectionHref: '/settings' }; }); }
     originalReceipt(actor, expectedRevision, kind, payload, requestId) { this.authorize(actor); if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0)
         fault(400, 'Reload the board before saving.'); if (requestId === null)
@@ -318,6 +328,6 @@ export class BusinessWidgetBoard {
     currentCursor(actor) { this.authorize(actor); const scope = this.eventScope(actor); return this.db.prepare('SELECT COALESCE(MAX(sequence),0) n FROM business_widget_board_events WHERE installation_id=?' + scope.sql).get(this.installationId, ...scope.params).n; }
     readIdentityInternal(actor) { this.authorize(actor); return { schema: 'business-widget-identity.v1', installationId: this.installationId, actorScope: portalActorScope({ installationId: this.installationId, actor }) }; }
 }
-export function createBusinessWidgetBoard({ db, installationId, owners, readers = [], agentBindings = {}, readSnapshot = null, snapshotTimeoutMs = 5000, initialWidgets = defaultWidgetLayout(), now = Date.now }) {
+export function createBusinessWidgetBoard({ db, installationId, owners, readers = [], agentBindings = {}, routinesFromWorkforce = false, readSnapshot = null, snapshotTimeoutMs = 5000, initialWidgets = defaultWidgetLayout(), now = Date.now }) {
     return new BusinessWidgetBoard(arguments[0]);
 }

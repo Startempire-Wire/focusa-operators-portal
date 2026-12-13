@@ -4,7 +4,7 @@
   ['calendar','Calendar','/calendar'],['workforce','Bots & workflows','/today?view=desk&section=workforce'],
   ['records','Work, bills & records','/work'],['reports','Reports','/briefings'],
   ['predictions','Foresight','/today?view=outlook'],['evidence','Project evidence','/work'],
-  ['chat','Assistant chat','/talk']
+  ['chat','Assistant chat','/talk'],['network','Network & system','/system']
  ];
 </script>
 {#if features.checked&&Object.keys(features.office).length}
@@ -13,8 +13,8 @@
   <p>These are the sources assigned to this office. Open a page to check its latest data.</p>
   <dl>
    {#each sections as [key,title,url]}
-    <div><dt>{#if features.office[key]||key==='chat'&&features.assistantLink}<a href={url}>{title} →</a>{:else}{title}{/if}</dt>
-    <dd>{features.office[key]?'Configured':key==='chat'&&features.assistantLink?'Private link':features.office[key]===false?'Not connected':'Not checked'}</dd></div>
+    {#if key!=='network'||features.office.network}<div><dt>{#if features.office[key]||key==='chat'&&features.assistantLink}<a href={url}>{title} →</a>{:else}{title}{/if}</dt>
+    <dd>{features.office[key]?'Configured':key==='chat'&&features.assistantLink?'Private link':features.office[key]===false?'Not connected':'Not checked'}</dd></div>{/if}
    {/each}
   </dl>
  </section>

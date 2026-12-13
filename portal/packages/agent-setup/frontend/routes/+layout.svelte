@@ -1,7 +1,7 @@
 <script lang="ts">
  import{browser,version as buildVersion}from'$app/environment';
  import{startPwaUpdates}from'../../../shared/pwa-updates/bootstrap.mjs';import{pwaBinding}from'$lib/portal/pwa-binding';import{onMount,setContext,type Snippet}from'svelte';import{Monitor,Menu,X,ChevronRight,ShieldCheck}from'@lucide/svelte';import{Dialog}from'bits-ui';import{page}from'$app/stores';
- import {publishFeatures,features} from '$lib/portal/features.svelte';
+ import {publishFeatures} from '$lib/portal/features.svelte';
  import BotWorkspaceNav from'$lib/business/BotWorkspaceNav.svelte';import{BOT_WORKSPACE_NAV,type BotWorkspaceNavPort,type WorkerNavBot}from'$lib/business/bot-workspace-nav';
  import ExecutiveIcon from'$lib/shell/ExecutiveIcon.svelte';import PortalTitleBar from'$lib/shell/PortalTitleBar.svelte';import{configuredNavigation,navigationSection}from'$lib/shell/navigation';
  import{portalProfile,refreshBusinessSettings}from'$lib/portal/installation';import{startOfficeLive}from'$lib/portal/live.svelte';import{startPortalAgentTools,portalTechnicalScope}from'$lib/portal/agent-tools';
@@ -19,17 +19,7 @@
   return {component:shell.default,props:{Chat:chat.default}};
  };
  let chatRequest=$state(0);setContext<GlobalUtilityActions>(GLOBAL_UTILITIES,{openChat:()=>{chatRequest+=1;}});
- let{children}:{children:Snippet}=$props();let technicalAllowed=$state(false),networkAllowed=$state(false),menuOpen=$state(false),menuButton=$state<HTMLButtonElement|null>(null);const menu=$derived(configuredNavigation(portalProfile.menu).map(item=>{
-  const details:Record<string,string|undefined>={
-   '/briefings':features.office.reports===false?'Report library not connected':undefined,
-   '/talk':features.office.chat===false?(features.assistantLink?'Open your private chat':'Chat not connected'):undefined,
-   '/work':features.office.records===false?'Work and requests · source not connected':undefined,
-   '/money':features.office.records===false?'Bills and payments · source not connected':undefined,
-   '/knowledge':features.office.records===false?'Source documents not connected':undefined,
-   '/search':features.office.records===false?'Search needs a records source':undefined
-  };
-  return {...item,description:details[item.href]??item.description};
- }));const portalName=$derived(portalProfile.portalName||portalProfile.assistantName);
+ let{children}:{children:Snippet}=$props();let technicalAllowed=$state(false),networkAllowed=$state(false),menuOpen=$state(false),menuButton=$state<HTMLButtonElement|null>(null);const menu=$derived(configuredNavigation(portalProfile.menu));const portalName=$derived(portalProfile.portalName||portalProfile.assistantName);
  const technicalWorkspace=$derived($page.url.pathname==='/team'||$page.url.pathname.startsWith('/team/'));
  const activeSection=$derived(navigationSection($page.url.pathname));
  const primaryMenu=$derived(menu.filter(item=>item.section==='primary').slice(0,4));
@@ -70,15 +60,14 @@
  <div class="portable-shell app-shell style-nova">
   <aside class="sidebar" aria-label={portalName+' navigation'}>
    <nav id="office-navigation" aria-label="Your office">
-    <div class="nav-group">{#each menu.filter(item=>item.section==='primary') as item(item.href)}<a href={item.href} class:active={activeSection===item.href} aria-current={activeSection===item.href?'page':undefined} title={item.description}><ExecutiveIcon name={item.icon} size={20}/><span>{item.label}</span></a>{/each}</div>
+    <div class="nav-group">{#each menu.filter(item=>item.section==='primary') as item(item.href)}<a href={item.href} class:active={activeSection===item.href} aria-current={activeSection===item.href?'page':undefined} title={item.description}><ExecutiveIcon name={item.icon} size={20}/><span>{item.label}</span></a>{#if item.href==='/today'}<BotWorkspaceNav bots={workerNav} selectedId={selectedBotId} canAdd={workerNavCanAdd}/>{/if}{/each}</div>
     <div class="nav-group secondary">{#each menu.filter(item=>item.section==='secondary') as item(item.href)}<a href={item.href} class:active={activeSection===item.href} aria-current={activeSection===item.href?'page':undefined} title={item.description}><ExecutiveIcon name={item.icon} size={20}/><span>{item.label}</span></a>{/each}{#if networkAllowed}<a href="/system" class:active={$page.url.pathname==='/system'} aria-current={$page.url.pathname==='/system'?'page':undefined}><Monitor size={20}/><span>Network &amp; system</span></a>{/if}</div>
-    {#if menu.some(item=>item.href==='/today')}<BotWorkspaceNav bots={workerNav} selectedId={selectedBotId} canAdd={workerNavCanAdd}/>{/if}
    </nav>
    <details class="appearance"><summary>Appearance</summary><AppearanceControls/></details><p class="guardrail">Private · protected access</p>
   </aside>
   <Dialog.Root bind:open={menuOpen}>
    <Dialog.Portal><nav class="mobile-dock" aria-label="Primary mobile navigation">{#each primaryMenu as item(item.href)}<a href={item.href} class:active={activeSection===item.href} aria-current={activeSection===item.href?'page':undefined}><ExecutiveIcon name={item.icon} size={20}/><span>{item.mobileLabel??item.label}</span></a>{/each}<Dialog.Trigger bind:ref={menuButton} class={'dock-more'+(!primaryMenu.some(item=>item.href===activeSection)?' active':'')} aria-label="More sections"><Menu size={20} aria-hidden="true"/><span>More</span></Dialog.Trigger></nav></Dialog.Portal>
-   <Dialog.Portal><Dialog.Overlay class="section-sheet-overlay"/><Dialog.Content class="section-sheet"><div class="sheet-heading"><div><Dialog.Title class="sheet-title">Your office</Dialog.Title><Dialog.Description class="sheet-description">Everything you need, in one place.</Dialog.Description></div><Dialog.Close class="sheet-close" aria-label="Close sections"><X size={22}/></Dialog.Close></div><nav class="sheet-links" aria-label="All office sections">{#each menu as item(item.href)}<a href={item.href} aria-current={activeSection===item.href?'page':undefined} onclick={()=>menuOpen=false}><span class="sheet-icon"><ExecutiveIcon name={item.icon} size={21}/></span><span><strong>{item.label}</strong><small>{item.description}</small></span><ChevronRight size={18} aria-hidden="true"/></a>{/each}{#if networkAllowed}<a href="/system" onclick={()=>menuOpen=false}><span class="sheet-icon"><Monitor size={21}/></span><span><strong>Network &amp; system</strong><small>Assigned computers, assistants and approved service links</small></span><ChevronRight size={18} aria-hidden="true"/></a>{/if}</nav><p class="sheet-privacy"><ShieldCheck size={16} aria-hidden="true"/>Private · protected access</p></Dialog.Content></Dialog.Portal>
+   <Dialog.Portal><Dialog.Overlay class="section-sheet-overlay"/><Dialog.Content class="section-sheet" onOpenAutoFocus={(event)=>{event.preventDefault();const el=document.querySelector<HTMLElement>('.section-sheet');if(el){el.scrollTop=0;el.querySelector<HTMLElement>('.sheet-close')?.focus({preventScroll:true});}}}><div class="sheet-heading"><div><Dialog.Title class="sheet-title">Your office</Dialog.Title><Dialog.Description class="sheet-description">Everything you need, in one place.</Dialog.Description></div><Dialog.Close class="sheet-close" aria-label="Close sections"><X size={22}/></Dialog.Close></div><nav class="sheet-links" aria-label="All office sections">{#each menu as item(item.href)}<a href={item.href} aria-current={activeSection===item.href?'page':undefined} onclick={()=>menuOpen=false}><span class="sheet-icon"><ExecutiveIcon name={item.icon} size={21}/></span><span><strong>{item.label}</strong><small>{item.description}</small></span><ChevronRight size={18} aria-hidden="true"/></a>{/each}{#if networkAllowed}<a href="/system" onclick={()=>menuOpen=false}><span class="sheet-icon"><Monitor size={21}/></span><span><strong>Network &amp; system</strong><small>Assigned computers, assistants and approved service links</small></span><ChevronRight size={18} aria-hidden="true"/></a>{/if}</nav><p class="sheet-privacy"><ShieldCheck size={16} aria-hidden="true"/>Private · protected access</p></Dialog.Content></Dialog.Portal>
   </Dialog.Root>
   <main id="main" tabindex="-1"><BotWorkspaceNav mode="mobile" bots={workerNav} selectedId={selectedBotId} canAdd={workerNavCanAdd}/><LiveUpdateNote/>{@render children()}<SoftwareAbout/></main>
  </div>

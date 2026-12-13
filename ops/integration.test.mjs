@@ -8,7 +8,7 @@ import {join} from 'node:path';
 import http from 'node:http';
 import {AccessIdentity,gateway} from './access.mjs';
 import {prepare} from './prepare.mjs';
-import {start,workflowOptions} from './runtime.mjs';
+import {start,workflowOptions,networkOptions} from './runtime.mjs';
 import {RuntimeObserver,activityReader} from './activity.mjs';
 import {createBrowserPortalControls} from '../portal/shared/portal-agent-controls.mjs';
 import {FRONTEND_ROUTES} from '../portal/packages/agent-setup/frontend-build.mjs';
@@ -62,7 +62,22 @@ test('two brands, real core, frontend, signed gateway and canonical read control
   config.observer={agent:'desk'};
   if(id==='first')config.assistantLink={installationId:id,actor:'business-owner',url:'https://assistant.example.test/chat'};
   config.calendar={actor:'business-owner',account:'owner@example.test',calendarId:'primary',cache:join(dir,'missing-calendar')};
-  const api=await start(dir,config,frontend,digest);
+  const assigned={provider:'tailscale',installationId:id,actor:'business-owner',localDeviceId:'host',
+   devices:[{deviceId:'host',label:'Office server',kind:'cloud'},{deviceId:'desk',label:'Front desk',kind:'windows'}]};
+  if(id==='first')config.network=assigned;
+  for(const bad of [{installationId:'foreign'},{actor:'viewer'},{localDeviceId:'absent'},{devices:[assigned.devices[0],assigned.devices[0]]}]){
+   assert.throws(()=>networkOptions(m,{...assigned,...bad}),/Invalid private computer assignments/);
+  }
+  for(const [BackendState,ID] of [['Stopped','host'],['Running','elsewhere']]){
+   const {networkSnapshotReader}=networkOptions(m,assigned,async()=>({BackendState,Self:{ID,Online:true},Peer:{desk:{ID:'desk',Online:true}}}));
+   const v=await networkSnapshotReader({installationId:id,allowedDeviceIds:['host','desk']});
+   assert.ok(v.devices.every(d=>d.connectivity==='unknown'));
+   await assert.rejects(networkSnapshotReader({installationId:id,allowedDeviceIds:['outside']}));
+  }
+  let deskOnline=true;
+  const readStatus=async()=>({BackendState:'Running',Self:{ID:'host',Online:true},Peer:{
+   desk:{ID:'desk',Online:deskOnline},outside:{ID:'not-assigned',Online:true,HostName:'private-device'}}});
+  const api=await start(dir,config,frontend,digest,{readStatus});
   const server=gateway(config,api,new AccessIdentity(config.auth,load));
   server.listen(0,'127.0.0.1');await once(server,'listening');
   const port=server.address().port,jwt=signed({aud:[config.auth.aud]});
@@ -82,19 +97,43 @@ test('two brands, real core, frontend, signed gateway and canonical read control
    assert.equal((await get(health,{'x-portal-expected-actor-scope':status.actorScope})).status,200);
    assert.equal((await get(health,{'x-portal-expected-actor-scope':'0'.repeat(64)})).status,409);
    assert.equal((await (await get('/api/chat/context')).json()).actionCoverage,'unavailable');
+   const networkPath='/api/chat/technical/network';
+   assert.equal(status.capabilities.network.canRead,id==='first');
+   assert.equal((await call(port,networkPath,m.hostname,null)).status,403);
+   assert.equal((await call(port,networkPath,m.hostname,jwt,'POST')).status,403);
+   if(id==='first'){
+    const network=await (await get(networkPath)).json();
+    assert.equal(network.installationId,id);
+    assert.deepEqual(network.devices.map(d=>[d.label,d.state]),[['Office server','online'],['Front desk','online']]);
+    assert.doesNotMatch(JSON.stringify(network),/not-assigned|private-device/);
+    deskOnline=false;
+    const second=await (await get(networkPath)).json();
+    assert.equal(second.devices[1].state,'offline');
+   }else assert.equal((await get(networkPath)).status,503);
    const conn=await (await get('/api/chat/portal-settings?section=connections')).json();
    assert.equal(conn.installationId,id);assert.equal(conn.catalog[0].id,'enabled-workflows');
    const widget=async()=> (await (await get('/api/chat/widget-board')).json()).widgets.find(w=>w.typeId==='routines');
    const routines=await widget();
-   if(id==='first'){assert.equal(routines.sourceStatus,'current');assert.equal(routines.metric.value,1);}
-   else assert.notEqual(routines.sourceStatus,'current');
+   const open=routines.actions.find(action=>action.id==='open-records');
+   if(id==='first'){
+    assert.equal(routines.sourceStatus,'current');assert.equal(routines.metric.value,1);
+    assert.equal(open.available,true);assert.equal(open.effect,'read-only');
+    assert.equal(open.label,'View workflows');assert.equal(open.href,'/today?view=desk&section=workforce');
+   }else{
+    assert.notEqual(routines.sourceStatus,'current');assert.equal(open.available,false);
+    assert.equal(open.href,'/work');
+   }
    assert.equal((await call(port,'/api/core/shutdown',m.hostname,jwt,'POST')).status,404);
    assert.equal((await call(port,'/api/chat/portal-settings',m.hostname,jwt,'POST')).status,403);
    if(id==='second')assert.equal((await call(port,'/api/chat/business',m.hostname,signed())).status,403);
    for(const path of FRONTEND_ROUTES){
     const res=await call(port,path.replace('[ref]','sample'),m.hostname,jwt);
     assert.equal(res.status,200,path);assert.match(res.headers.get('content-type'),/html/);
-    if(path==='/today')assert.match(await res.text(),/Bots &amp; workflows/);
+    if(path==='/today'){
+     const nav=(await res.text()).match(/<nav [^>]*aria-label="Office views"[^>]*>(.*?)<\/nav>/s)?.[1];
+     assert.ok(nav);assert.deepEqual([...nav.matchAll(/<span[^>]*>([^<]+)<\/span>/g)].map(m=>m[1]),['Overview','Business','Foresight']);
+     assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['/today','/today?view=desk','/today?view=outlook']);
+    }
     if(path==='/settings'){
      const settingsPage=await res.text();
      for(const label of ['Settings sections','Business','Your screen','Connections'])assert.ok(settingsPage.includes(label),label);
@@ -129,6 +168,12 @@ test('two brands, real core, frontend, signed gateway and canonical read control
     const u=new URL(path,origin);assert.equal(u.origin,origin);
     return call(port,u.pathname+u.search,m.hostname,jwt,init?.method||'GET',Object.fromEntries(new Headers(init?.headers)));
    }});
+   if(id==='first'){
+    const technical=createBrowserPortalControls({storage:null,origin,installationId:id,technicalScope:true,
+     fetchImpl:async(path,init)=>call(port,new URL(path,origin).pathname,m.hostname,jwt,init?.method||'GET',Object.fromEntries(new Headers(init?.headers)))});
+    const result=(await technical.execute('network.read',{})).result;
+    assert.equal(result.devices.length,2);assert.equal(result.devices[1].state,'offline');
+   }
    const read=async name=>(await client.execute(name,{})).result;
    const settings=await read('settings.read');assert.equal(settings.settings.portalName,m.branding.portalName);
    assert.equal(settings.settings.assistantName,m.business.assistantName);
@@ -182,4 +227,49 @@ test('only the sole owner gets a complete, current, assigned workflow inventory'
   snapshot={...snapshot,state};assert.equal(await list(),null);
  }
  snapshot={...activity(),installationId:'second'};assert.equal(await list(),null);
+});
+
+test('an installation can bind existing records and published reports without embedding an account or copying a customer',async t=>{
+ const {DatabaseSync}=await import('node:sqlite');
+ const {REQUEST_MARKER}=await import('../portal/server/business-source-normalizers.mjs');
+ const dir=mkdtempSync(join(tmpdir(),'office-source-test-'));
+ t.after(()=>rmSync(dir,{recursive:true,force:true}));
+ mkdirSync(join(dir,'feed'),{mode:0o700});
+ const m=JSON.parse(readFileSync(new URL('../portal/packages/agent-setup/examples/general-services.json',import.meta.url)));
+ m.installationId='source-test';m.hostname='records.example.test';
+ const frontend=join(dir,'frontend'),digest=prepare(dir,frontend,m,'b'.repeat(40));
+ const root=join(dir,'approved');mkdirSync(root,{mode:0o700});
+ const actor=m.access.ownerActors[0],scope={schema:1,installationId:m.installationId,account:'office@example.test',requestActor:actor};
+ const binding={...scope,root,readActors:[actor],paths:{requests:'requests.sqlite'},enabled:['requests'],
+  assistantName:m.business.assistantName,documentBusinessName:m.business.name,trackers:[]};
+ const marker=join(root,'.portal-business-source.json');
+ writeFileSync(marker,JSON.stringify(scope),{mode:0o600});
+ const db=new DatabaseSync(join(root,binding.paths.requests));
+ const now=new Date(Date.now()-60000).toISOString();
+ try{
+  db.exec('CREATE TABLE conversations(id TEXT,owner TEXT,office_context TEXT);CREATE TABLE turns(id TEXT,request_id TEXT,conversation_id TEXT,input TEXT,status TEXT,created_at TEXT,office_context TEXT)');
+  for(const owner of [actor,'other-owner']){
+   db.prepare('INSERT INTO conversations VALUES(?,?,?)').run(owner,owner,'business');
+   const record=REQUEST_MARKER+JSON.stringify({version:1,key:owner,mode:'check',title:owner+' source review'});
+   db.prepare('INSERT INTO turns VALUES(?,?,?,?,?,?,?)').run(owner,owner,owner,record,'complete',now,null);
+  }
+ }finally{db.close();}
+ const reportId='1'.repeat(32);
+ writeFileSync(join(root,reportId+'.json'),JSON.stringify({schema:'portable.business-report.v1',
+  id:reportId,recipient:scope.account,kind:'morning',sourceState:'sent_verified',sentAt:now,reportDate:now.slice(0,10),
+  title:'Test summary',text:'Isolated report'}),{mode:0o600});
+ const config={manifest:m,recordSource:binding,reportSource:{...binding,enabled:[],paths:{}}};
+ await assert.rejects(start(dir,{...config,reportSource:{...binding,installationId:'other'}},frontend,digest),/report_installation_scope_mismatch/);
+ const core=await start(dir,config,frontend,digest);
+ try{
+  const status=await core.read('/api/chat/office-status');
+  assert.equal(status.capabilities.office.records,true);assert.equal(status.capabilities.office.reports,true);
+  const data=await core.read('/api/chat/business');
+  assert.equal(data.office.items.length,1);assert.doesNotMatch(JSON.stringify(data),/other-owner/);
+  const reports=await core.read('/api/chat/reports');
+  assert.equal(reports.reports[0].id,reportId);
+  assert.equal((await core.read('/api/chat/reports/'+reportId)).text,'Isolated report');
+  writeFileSync(marker,JSON.stringify({...scope,installationId:'other'}));
+  await assert.rejects(core.read('/api/chat/reports'),/Core 503/);
+ }finally{await core.close();}
 });

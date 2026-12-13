@@ -1,9 +1,9 @@
 // Presentation only. Each resource still verifies its own account and permissions.
-export type Feature = 'reports'|'predictions'|'evidence'|'chat'|'calendar'|'records'|'workforce'|'connections';
+export type Feature = 'reports'|'predictions'|'evidence'|'chat'|'calendar'|'records'|'workforce'|'connections'|'network';
 export const features=$state<{checked:boolean;office:Partial<Record<Feature,boolean>>;assistantLink:string|null}>({checked:false,office:{},assistantLink:null});
 export function publishFeatures(health:any){
  const info=health?.status==='core-ready'?health.capabilities:null;
- features.office=info?.office??{};
+ features.office=info?.office?{...info.office,...info.network?.canRead===true?{network:true}:{}}:{};
  features.assistantLink=null;
  if(info?.office?.chat===false&&typeof info.assistantLink==='string'){
   try{

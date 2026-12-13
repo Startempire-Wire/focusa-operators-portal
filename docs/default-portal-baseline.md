@@ -2,6 +2,14 @@
 
 **Start new installations from [the integrated product](../portal/) with [our deployment tools](../ops/).** Do not use the old root app, a client checkout or a running installation as a template. Business names, sign-in permissions, calendar and workforce sources, records and saved preferences belong to each installation.
 
+## Current menus and portable setup
+
+The snapshot below is historical. Our first integration added a fourth Office tab, moved the toolbar and replaced underlined tabs with button grids. The link tests passed but missed those visual changes. Comparing the archived reference and the deployed interface at matching widths exposed the difference. The parent now keeps **Overview / Business / Foresight**, the original toolbar arrangement, underlined section tabs and the **More** sheet. Complete labels move together on narrow screens. Workflow access stays available through **Business → Workforce**, the verified routines card and **Settings → Connections**.
+
+The [installation guide](../ops/README.md#portable-installation-connections) covers the shared Tailscale reader and independent records and report bindings. A private device list is not product source. An assigned computer may be visible even if a business data source is not enrolled. The scoped API, command-line tool and browser controls do not authorize other accounts.
+
+The authenticated preview used isolated data, not a production session. Six screen widths covered the menus and routing to workflow and computer views. The test browser offered the portal's typed bridge, not native WebMCP registration. Neither a rendered preview nor a service health check establishes exact visual parity with another deployment or a signed-in production review.
+
 ## What was recovered
 
 Wirebot reread the dedicated Operators Portal repository through the approved read-only connection. The earlier [536-file snapshot](https://github.com/Startempire-Wire/focusa-operators-portal/tree/c0760eb615d4c1f71bb9ca36c989bd194e67bd0d/portal) matched the original eaa6e0f release. It did not include the subsequent interface correction. The server's local main branch and its default checkout were both older than its remote-tracking main. The clean worktree at the corrected revision matched that remote-tracking ref, including all 550 tracked files. No unstaged, staged or extra untracked source was present there. The ignored paths were dependency, build, framework and generated software credit outputs.
