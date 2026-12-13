@@ -81,8 +81,8 @@
     {
       "id": "DESIGN-02",
       "group": "Brand and design",
-      "requirement": "Actual existing brand tokens/logo, typography and light/dark identity reconciled; cohesive design system implemented",
-      "evidence_required": "token/component source + before/after captures",
+      "requirement": "Original Focusa blue brand tokens/logo recovered and preserved; cohesive blue/neutral design system in both themes; no green, teal, mint, emerald or green-tinted site-controlled design colors, including diagrams and interactive/status states.",
+      "evidence_required": "original token/asset inventory, implementation token source, computed style/color audit and before/after captures in both themes",
       "status": "not_run"
     },
     {
