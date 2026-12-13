@@ -72,3 +72,6 @@ Apply T06/T06-A, legal/commerce §9 and differentiation §7.7 to full Operator D
 
 ## 9. Maturity-aware commercial projections
 Consume differentiation §7.8, T06 and legal/commerce §10: practical modern agentic AI accelerated in 2024, our software is actively developing, no perfection claim. Project actual release and per-module qualification, evidence, limitations, update/recovery and support responsibility separately from proposed capabilities. Never promote source code or a roadmap to delivered capability. Preserve immediate usefulness objective, at least six months of owner-led adoption under a six-to-twelve-month plan, professional correction obligations and all existing legal gates. No new product, billing or data authority.
+
+## 10. Early-adopter capability disclosure integration
+Carry differentiation §7.9, T06 and legal/commerce §11 into reuse-first implementation. Project qualified voice modes, scoped knowledge coverage, named workflows, evidence, oversight and fallback distinctly; no marketing of roadmap capabilities as delivered. Support real initial usefulness and continuing owner-led adoption using existing systems. Potential advantage is conditional on meaningful use and tested improvements. Preserve legal, contractual and legacy boundaries; no new provider, billing or adoption authority.
