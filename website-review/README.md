@@ -47,6 +47,9 @@ Launch assets: canonical landing page; verified demo; actual screenshots; maker 
 ## Lifetime offer and verified inventory
 The homepage and product review pages include a blue founding-edition counter, intentionally disconnected until actual authority reconciliation. The linked [WPUIAI PR #16](https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16) specifies the real 50-license allocation, owner-reviewed test-license cleanup, customer protection, truthful aggregate count, checkout enforcement and later approved pricing. Do not publish guessed availability or activate unapproved pricing. All 94 FAQ records have undergone a plain-language editorial and source review; see [FAQ review](FAQ-EDITORIAL-REVIEW.md).
 
+## Integrated experience
+Use [the integrated experience contract](INTEGRATED-EXPERIENCE-CONTRACT.md) for authority parity, exact customer journeys, premium visual acceptance, scope summary, agent-readable discovery and launch operations. The acceptance ledger now contains 35 requirements, not completed tests.
+
 ## Proof gates
 1. Source/backup: actual WordPress and offer authority located; archive and rollback tested. Preserve all existing agreements.
 2. Scope: approve package fees, quantities, support and milestone schedule; reconcile public price surfaces and checkout server authority atomically. No old $5k checkout accidentally paired with new terms.
