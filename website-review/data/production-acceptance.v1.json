@@ -287,8 +287,30 @@
       "requirement": "Consent-safe cross-domain funnel distinguishes clicks, paid receipts, license, install, first work and qualified service leads; bounded launch-capacity and failure tests; named support/monitor owner; rollback preserves genuine post-cutover orders, licenses and meetings. Keep launch/film/commercial approvals separate from safe site improvements.",
       "evidence_required": "Sandbox event/receipt reconciliation, monitoring/support runbook, capacity/recovery/rollback evidence and approved launch asset checklist",
       "status": "not_run"
+    },
+    {
+      "id": "DESIGN-06",
+      "group": "Professional typography and headline composition",
+      "requirement": "Shared licensed type system and semantic fluid type roles across controlled routes; one visible H1, no duplicate or competing stacked display headings, no awkward single-word towers/widows at ordinary sizes, no clipped/truncated or unreadable text. Normal mobile wrapping remains valid. Test long copy, fallback font, 200% text enlargement and 320 reflow.",
+      "evidence_required": "Actual font/token inventory, rendered specimen, matched screenshot crops at 365/767/1024/1440 in both themes, heading/computed-style/overflow and font-loading checks; resolved defects.",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-07",
+      "group": "Consistent professional iconography",
+      "requirement": "One documented licensed SVG icon family and reusable component for site-controlled UI; consistent sizes/strokes/alignment and meaning, no mixed emoji or improvised glyphs, accessible names for interactive icons, blue/neutral status with text, keyboard/touch states. Genuine third-party marks and product evidence preserved.",
+      "evidence_required": "Icon source/license, component specimen and rendered screenshots, accessible-name/target/state checks, defect corrections.",
+      "status": "not_run"
+    },
+    {
+      "id": "DESIGN-08",
+      "group": "Editorial rhythm and cross-site finish",
+      "requirement": "Semantic shared spacing/grid scale and deliberate editorial cadence; distinguish marketing from dense utility/forms. No repeated generic card walls, excessive empty space, headline collisions or inconsistent alignment. Apply to all Focusa-controlled marketing/install/licensing/activation/account/checkout/booking/support and error states, preserving white-label identity and actual hosted-provider limits.",
+      "evidence_required": "Shared token/component source, full-page matched screenshots and state crops in both themes at 365/767/1024/1440, route-level visual defect corrections, external constraints recorded.",
+      "status": "not_run"
     }
   ],
   "settlement": "No production-complete claim until mandatory live functionality, authorized offer, preservation, visual and recovery receipts pass. Keep unrelated media and unapproved price work separate; do not invent external-user-testing prerequisite. Existing customer agreements unchanged.",
-  "integration_authority": "website-review/INTEGRATED-EXPERIENCE-CONTRACT.md"
+  "integration_authority": "website-review/INTEGRATED-EXPERIENCE-CONTRACT.md",
+  "visual_system_authority": "website-review/TYPOGRAPHY-ICONOGRAPHY-RHYTHM.md"
 }
