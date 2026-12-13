@@ -9,7 +9,8 @@
 5. [Website review README](README.md) — prototype, broader audit, video and launch assets.
 6. Four review pages ([home](index.html), [software](product.html), [deployment](operator-deployment.html), [FAQ](faqs.html)), [BOM](data/deployment-bom.json), [FAQ data](data/buyer-faq.json), [CSS](assets/site.css), [JS](assets/site.js).
 7. [WPUIAI lifetime license allocation PR #16](https://github.com/WPUIAI/wpuiai-ai-cloud-admin/pull/16) — true sales vs test records, owner-approved reconciliation, and the authoritative 50-unit counter.
-8. [FAQ editorial and claim review](FAQ-EDITORIAL-REVIEW.md), then [copyable server prompt](SERVER-PROMPT.md).
+8. [Focusa install-site reconciliation PR #762](https://github.com/Startempire-Wire/focusa/pull/762) — installer aliases, current release, activation, purchase/lease recovery, blue design, first verified work and lifecycle continuity. Coordinate actual source work with the website and WPUIAI merchant.
+9. [FAQ editorial and claim review](FAQ-EDITORIAL-REVIEW.md), then [copyable server prompt](SERVER-PROMPT.md).
 
 Authority order: existing signed customer agreements and real merchant/license/provider contracts remain authoritative for live rights and effects; owner's latest explicit directions govern the design and planned scope; the handoff governs implementation; the prototype is illustrative source material, not an exhaustive migration or approved production theme. Proposed new prices, quantities, timeline, support and milestone terms require commercial approval before publication. No new approval is needed to perform ordinary authorized discovery, archiving, implementation and isolated staging/testing. The original blue identity (sky blue, darker blue, navy, grayscale) supersedes all earlier green mockups.
 
