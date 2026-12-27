@@ -3,7 +3,7 @@
  * Uses the same approved cloud Chromium module as tests/interface-browser.mjs
  * (PORTAL_PLAYWRIGHT_MODULE, optional PORTAL_CHROMIUM_EXECUTABLE).
  * Usage: node ops/theme-cascade-audit.mjs <preview-origin> <out-dir> */
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {pathToFileURL,fileURLToPath} from 'node:url';
 
