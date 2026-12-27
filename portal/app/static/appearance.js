@@ -5,5 +5,5 @@
   try { theme = localStorage.getItem('sl-theme'); density = localStorage.getItem('sl-density'); } catch {}
   root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   root.dataset.density = density === 'compact' ? 'compact' : 'spaced';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#090f18' : '#f4f7fa');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#0c1119' : '#f5f7fa');
 })();
