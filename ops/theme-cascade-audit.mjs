@@ -11,7 +11,11 @@ const origin=process.argv[2]||'http://127.0.0.1:8377';
 const outDir=process.argv[3]||'/tmp/theme-audit';
 const modulePath=process.env.PORTAL_PLAYWRIGHT_MODULE;
 if(!modulePath)throw Error('Set PORTAL_PLAYWRIGHT_MODULE to the approved cloud Playwright module.');
-const {chromium}=await import(pathToFileURL(resolve(modulePath)).href);
+let playwrightEntry=resolve(modulePath);
+try{await stat(playwrightEntry).catch(()=>{});}catch{}
+const {statSync:statEntry}=await import('node:fs');
+if(statEntry(playwrightEntry).isDirectory())playwrightEntry=resolve(playwrightEntry,'index.js');
+const {chromium}=await import(pathToFileURL(playwrightEntry).href);
 const routes=[['/today','today'],['/today?view=desk&section=workforce','workforce'],['/settings','settings'],['/team/history','team'],['/calendar','calendar']];
 const widths=[320,390,768,1024,1440];
 mkdirSync(outDir,{recursive:true});
