@@ -1011,7 +1011,7 @@
     "app/src/app.html": {
       "sourcePath": "app/src/app.html",
       "sourceSha256": "5e5cc1678f0cad9cdbc6f0bfc372f64da63219cba5b68929810d3adcdbba5dfc",
-      "sha256": "5e5cc1678f0cad9cdbc6f0bfc372f64da63219cba5b68929810d3adcdbba5dfc"
+      "sha256": "590b80a3bcce376edc38e0ad8dd45ea5f381ae1ad881ee21b62bdbceb80dbde0"
     },
     "app/src/app.d.ts": {
       "sourcePath": "app/src/app.d.ts",
@@ -1054,7 +1054,7 @@
     "app/src/lib/shell/AppearanceControls.svelte": {
       "sourcePath": "app/src/lib/shell/AppearanceControls.svelte",
       "sourceSha256": "396214bfbdcdad6da5c89f28fecca0b82415cf69a0f2f23cac32022b504802f2",
-      "sha256": "ae9a7af5df1b6192e2572dcae6a348f9ca0bb7311dc0af2a7420d5295b58b0fc",
+      "sha256": "993fc3084dc2100725186de3cf0b9b1fa8f2c0f910132f0a288c49f6727a7ad8",
       "transformed": true
     },
     "app/src/lib/shell/InstallControls.svelte": {
@@ -1090,7 +1090,7 @@
       "sourcePath": "app/src/lib/shell/appearance.css",
       "sourceCommit": "6b4edbe9143d8bdb32b2b0ea06a2c38524fb1119",
       "sourceSha256": "2b4fa296730d51bc63d8e1846c4682cce92eb873c8cd1f9fd4263d5f2a6c3c37",
-      "sha256": "0d55b5c034cf83d60a47ea7a5bf44a624f0515440456438df9df15536fb0fcfe",
+      "sha256": "bb103e4cb6fe08714d3a60fac1fcddc09375b1f1f6af8c7bf9b9955aefda571e",
       "transformed": true,
       "productChanges": [
         {
@@ -1316,7 +1316,7 @@
     "app/static/appearance.js": {
       "sourcePath": "app/static/appearance.js",
       "sourceSha256": "e1e19ac0dea8568df8d2798ed3980ccfc5b303ae507bb0eb3ed16fa5c3a863ed",
-      "sha256": "e1e19ac0dea8568df8d2798ed3980ccfc5b303ae507bb0eb3ed16fa5c3a863ed"
+      "sha256": "30a3381467f29e4127afb0bce3ac91700e3049d6d9348824654457138cded649"
     },
     "app/static/install.js": {
       "sourcePath": "app/static/install.js",
@@ -1333,7 +1333,7 @@
     "app/static/launch.css": {
       "sourcePath": "app/static/launch.css",
       "sourceSha256": "925edbbc91df9b473ca0a062b9495a0df7eb3312d3019b3928b4794b85453bfd",
-      "sha256": "925edbbc91df9b473ca0a062b9495a0df7eb3312d3019b3928b4794b85453bfd"
+      "sha256": "430343ee70ad8a2c0367017fa4d4948600c9b8642728ec927cbd39dec9352656"
     },
     "app/static/service-worker.js": {
       "sourcePath": "app/static/service-worker.js",
@@ -1766,7 +1766,7 @@
       "sourcePath": "app/src/lib/shell/mobile-experience.css",
       "sourceCommit": "1e29968f86968de6676c7c207cec9490a331ca8f",
       "sourceSha256": "7505f211ad8e3648b408ea2affff9f9f73e8a774de3d708814eb23432ec0f8df",
-      "sha256": "1b20dec9d8a7b3ef6b89ea214a68332e0e7a658ae25852542f839fa3db487064",
+      "sha256": "a13fa77159ba39ec79abecfb48622dcc0141c9d034f6be276928ff9df3f9beb9",
       "transformed": true
     },
     "app/static/fonts/OfficeColorEmoji-0.woff2": {
@@ -1965,7 +1965,8 @@
     "6b4edbe9143d8bdb32b2b0ea06a2c38524fb1119",
     "eb94d97332c33b2562a51cc7522f9fb9f0ddc0f5",
     "cf49c9ec67c3b9e6a5fc4ab4d476d91df4add1ac",
-    "60892ca04f45ca5d1bcfef45d58ef44f3444e746"
+    "60892ca04f45ca5d1bcfef45d58ef44f3444e746",
+    "d9eb434f2bae3700c594b04a6a0a31f1a191aee7"
   ],
   "initialGeneratedFileHashes": {
     "tests/standalone-service.test.mjs": "3f483fe630056169759ef2933a16723894c0fdb25098daa83222ad1c96e6e970",
@@ -2335,7 +2336,7 @@
     "app/src/lib/portal/OfficeFeature.svelte": "42cb88a51ac7e2c8cf4ad3bec96a08a1add35c51bd7b7d7e0cfd5ca32be1995a",
     "app/src/lib/portal/OfficeSources.svelte": "091e024e0df04f9375b27b79f8f9f94e6170c30abbc2ab2b439b123a4d9f5a20",
     "app/src/lib/portal/features.svelte.ts": "77c2f1bb4e238a10f26da32f6a447d0c4d5729388f91d25ce5eab5e584fd5ac5",
-    "app/src/lib/shell/mobile-experience.css": "1b20dec9d8a7b3ef6b89ea214a68332e0e7a658ae25852542f839fa3db487064",
+    "app/src/lib/shell/mobile-experience.css": "a13fa77159ba39ec79abecfb48622dcc0141c9d034f6be276928ff9df3f9beb9",
     "app/src/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
     "packages/agent-setup/frontend/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
     "server/portal-core-runtime.mjs": "084e16da47ccfa6c6f92ada8f87c490c0047a3db9477c087d60f28b0c5c40668",
