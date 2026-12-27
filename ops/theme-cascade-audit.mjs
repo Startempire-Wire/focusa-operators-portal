@@ -14,7 +14,7 @@ if(!modulePath)throw Error('Set PORTAL_PLAYWRIGHT_MODULE to the approved cloud P
 let playwrightEntry=resolve(modulePath);
 try{await stat(playwrightEntry).catch(()=>{});}catch{}
 const {statSync:statEntry}=await import('node:fs');
-if(statEntry(playwrightEntry).isDirectory())playwrightEntry=resolve(playwrightEntry,'index.js');
+if(statEntry(playwrightEntry).isDirectory())playwrightEntry=resolve(playwrightEntry,existsSync(resolve(playwrightEntry,'index.mjs'))?'index.mjs':'index.js');
 const {chromium}=await import(pathToFileURL(playwrightEntry).href);
 const routes=[['/today','today'],['/today?view=desk&section=workforce','workforce'],['/settings','settings'],['/team/history','team'],['/calendar','calendar']];
 const widths=[320,390,768,1024,1440];
