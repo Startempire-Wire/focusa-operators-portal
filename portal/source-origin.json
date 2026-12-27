@@ -523,7 +523,7 @@
       "sourcePath": "app/src/lib/widgets/WidgetBoard.svelte",
       "sourceCommit": "d87c0993a1fb10a5d690a1c04dc014a3b329e847",
       "sourceSha256": "28d3c861e1e56714344d1c80660523864f678cf4d35db49189770e80e0197920",
-      "sha256": "554f5032ca180bd02656d3b8b402ae3ab138e0934d603f0afbc3a1f072aa8eeb",
+      "sha256": "c84b7ea4d2721be5a2ee284123167980608ea89f5c29e6a03e6d9ab07443d869",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
@@ -1090,7 +1090,7 @@
       "sourcePath": "app/src/lib/shell/appearance.css",
       "sourceCommit": "6b4edbe9143d8bdb32b2b0ea06a2c38524fb1119",
       "sourceSha256": "2b4fa296730d51bc63d8e1846c4682cce92eb873c8cd1f9fd4263d5f2a6c3c37",
-      "sha256": "bb103e4cb6fe08714d3a60fac1fcddc09375b1f1f6af8c7bf9b9955aefda571e",
+      "sha256": "4c8e6f45ceef09b91f8e3296360c38632cc63f481d3ee3625abc2c4827737cf2",
       "transformed": true,
       "productChanges": [
         {
