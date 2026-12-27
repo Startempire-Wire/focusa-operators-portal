@@ -1,0 +1,10 @@
+{
+  "aliases": [],
+  "canonical_name": "Focusa Operators Portal",
+  "continuity_id": "focusa-cont-focusa-operators-portal-86433432-9733-4b93-aebf-1401e5037631",
+  "created_at": "2026-12-27T07:13:26.147142784+00:00",
+  "project_id": "focusa-operators-portal",
+  "project_root": "/home/wirebot/focusa-operators-portal",
+  "schema": "focusa.project.v1",
+  "workspace_kind": "software_project"
+}

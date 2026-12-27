@@ -10,7 +10,7 @@ import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {PortalChatServer} from '../portal/server/chat-server.mjs';
 
-const root=fileURLToPath(new URL('../portal/app/build/',import.meta.url)).replace(/\/$/,'');
+const root=process.env.PORTAL_BUILD_ROOT||fileURLToPath(new URL('../portal/app/build/',import.meta.url)).replace(/\/$/,'');
 if(!existsSync(join(root,'today.html'))){console.error('Build the portable source first (npm --prefix portal/app run build).');process.exit(1);}
 const port=Number(process.argv[2]||8090);
 /* Synthetic fixture token, never a credential for an installation. */
@@ -23,11 +23,21 @@ const server=http.createServer((req,res)=>{
  const path=new URL(req.url,'http://127.0.0.1').pathname;
  if(path.startsWith('/api/')){req.headers['x-portal-bridge-secret']=fixtureSecret;req.headers['x-portal-actor']='preview-owner';req.headers['x-portal-surface']=path.startsWith('/api/chat/technical/')||path.startsWith('/api/chat/team/')?'technical':'office';return app.server.emit('request',req,res);}
  let clean;try{clean=decodeURIComponent(path);}catch{res.writeHead(400);return res.end();}
+ const query=new URL(req.url,'http://127.0.0.1').searchParams;
  const file=resolve(root,'.'+clean);
  if(!file.startsWith(root+sep)&&file!==root){res.writeHead(403);return res.end();}
  const target=existsSync(file)&&statSync(file).isFile()?file:existsSync(file+'.html')?file+'.html':join(root,'index.html');
  res.writeHead(200,{'content-type':types[extname(target)]??'application/octet-stream'});
- res.end(req.method==='HEAD'?undefined:readFileSync(target));
+ if(req.method==='HEAD')return res.end();
+ let body=readFileSync(target);
+ if(query.get('theme')==='dark'||query.get('theme')==='light'||query.get('density')){
+  if(!extname(target)||extname(target)==='.html'||target.endsWith('.html')){
+   const theme=query.get('theme'),density=query.get('density');
+   const boot=`<script>(()=>{try{${theme?`localStorage.setItem('sl-theme','${theme}');`:''}${density?`localStorage.setItem('sl-density','${density}');`:''}}catch{}})();</script>`;
+   body=Buffer.from(String(body).replace(/<head([^>]*)>/i,`<head$1>${boot}`));
+  }
+ }
+ res.end(body);
 });
 await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
 console.log('QA preview ready on http://127.0.0.1:'+port+' (synthetic Example Office fixture, read-only)');
