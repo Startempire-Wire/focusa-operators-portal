@@ -13,7 +13,7 @@
     const theme = mode === 'system' ? (systemDark ? 'dark' : 'light') : mode;
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.density = density;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#090f18' : '#f4f7fa');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0c1119' : '#f5f7fa');
   }
   function choose(kind: 'theme' | 'density', value: Mode | Density) {
     if (kind === 'theme' && isMode(value)) mode = value;

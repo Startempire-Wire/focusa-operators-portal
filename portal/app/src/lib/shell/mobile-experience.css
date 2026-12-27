@@ -63,8 +63,7 @@
 .settings-group>summary{display:grid;gap:.2rem}.settings-group>summary strong{font-size:.95rem;font-weight:650}.settings-group>summary span{font-size:.8rem;color:var(--muted);font-weight:400}
 .report-context{color:var(--muted);font-size:.8125rem}.report-context summary{display:flex;gap:.45rem;align-items:center;min-height:44px;cursor:pointer}.report-context p{padding:.5rem .75rem;border-left:2px solid var(--accent);line-height:1.6}.report-context summary::after{content:'⌄';margin-left:auto}
 @media(max-width:1023px){
- :root{--bg:#f5f8f6;--surface-alt:#eaf0ed;--border:#d6e1db;--text:#21362e;--muted:#53695d;--control-border:#9aaa9f}
- :root[data-theme=dark]{--bg:#0d1714;--surface:#16241e;--surface-alt:#20342a;--border:#354d40;--text:#edf4ef;--muted:#b4c7ba;--input:#101e17;--control-border:#718e7c}
+ /* One palette for every width. Color tokens never change with the breakpoint. */
  :root main{padding-top:1.25rem}
  :root main .office-workspace>header{margin:0 0 .7rem;gap:.5rem;align-items:center}
  :root main .office-workspace>header h1{font-size:1.625rem!important;max-width:65%}

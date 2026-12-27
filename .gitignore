@@ -94,3 +94,7 @@ config/*-local.json
 *.dmp
 *.stackdump
 *.etl
+
+# Local Focusa governance markers (installation data stays outside Git)
+.focusa/
+.focusa-project.json
