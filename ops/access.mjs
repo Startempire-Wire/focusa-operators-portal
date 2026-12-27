@@ -68,6 +68,9 @@ export function gateway({manifest,port,auth},core,identity=new AccessIdentity(au
    if(!/^[0-9]+$/.test(req.headers['content-length']||'')||Number(req.headers['content-length'])>1024*1024)return stop(413);
   }else if(!['GET','HEAD'].includes(req.method)||req.headers['transfer-encoding']||Number(req.headers['content-length']||0)>0)return stop(405);
   const headers={'x-portal-actor':actor,'x-portal-bridge-secret':core.key};
+  // Fixed server-owned surface labels grant no network role; the core still
+  // checks the installation's existing assigned administrator.
+  if(['/api/chat/technical/network','/api/chat/technical/network-capabilities'].includes(url.pathname))headers['x-portal-surface']='technical';
   for(const k of ['content-type','content-length','origin','x-portal-expected-actor-scope','accept','last-event-id']){
    if(req.headers[k]!==undefined)headers[k]=req.headers[k];
   }

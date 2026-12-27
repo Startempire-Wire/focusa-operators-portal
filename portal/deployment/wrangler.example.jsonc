@@ -1,0 +1,19 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "portal-edge-unconfigured",
+  "main": "access-edge.mjs",
+  "compatibility_date": "2026-12-13",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "upload_source_maps": true,
+  "observability": {"enabled": true, "head_sampling_rate": 0.1},
+  "vars": {
+    "PUBLIC_ORIGIN": "",
+    "ORIGIN": "",
+    "ORIGIN_PREFIX": "",
+    "ACCESS_ISSUER": "",
+    "ACCESS_AUDIENCE": "",
+    "PRINCIPAL_BINDINGS": "[]",
+    "TECHNICAL_ASSET_PATHS": "[]"
+  }
+}

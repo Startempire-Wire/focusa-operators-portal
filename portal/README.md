@@ -16,12 +16,18 @@ Private, business-neutral, **object-oriented product source**. Version **0.2.0-d
 - [Object model](docs/object-model.md)
 - [Deployed feature matrix](docs/deployed-feature-matrix.md) and [110-module source coverage](docs/deployed-source-coverage.json)
 - [Wirebot pull / upstream diff guide](docs/wirebot-upstream-diff.md)
+- [Development and return deployment](docs/development-to-existing-server.md), [expanded source audit](docs/live-source-audit-20261213.md)
 - [Workforce installation adapters](docs/workforce-installation-adapters.md)
 - [API](docs/public-api.md), [adapter contracts](docs/adapter-contracts.md), [source boundary](docs/source-boundary.md), [changelog](CHANGELOG.md)
 
 ## Source verification
 
 Node 24 or later is required. No global native runtime or customer account is required for offline tests/builds.
+
+The optional [historical report publisher](docs/sent-report-publication.md) uses
+Python 3.10+ and its standard library; `python3` is also required for its offline
+regressions in the full test suite. No provider login or Python package install
+is part of those tests.
 
 ```sh
 npm ci --prefix app --ignore-scripts

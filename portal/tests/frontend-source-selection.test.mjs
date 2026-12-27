@@ -9,11 +9,12 @@ const root=fileURLToPath(new URL('..',import.meta.url));
 const git=(...args)=>execFileSync('/usr/bin/git',['-C',root,...args],{encoding:'utf8',maxBuffer:8*1024*1024});
 // Verify the immutable reviewed index, including new staged components, not an older HEAD.
 assert.equal(git('diff','--name-only','--','app/src/lib','app/src/routes','shared','packages/agent-setup/frontend','source-origin.json').trim(),'','Stage reviewed frontend/provenance changes before closure proof.');
+const prefix=git('rev-parse','--show-prefix').trim();
 const reviewTree=git('write-tree').trim();assert.match(reviewTree,/^[a-f0-9]{40}$/);
 const rows=parseFrontendSourceTree(git('ls-tree','-rz','-r',reviewTree));
 const selected=selectFrontendSources(rows);
 function fixture(){
- const files=new Map(selected.map(row=>[row.path,/\.(?:svelte|ts|mjs|js|css|html|json)$/.test(row.path)?git('show',reviewTree+':'+row.path):'']));
+ const files=new Map(selected.map(row=>[row.path,/\.(?:svelte|ts|mjs|js|css|html|json)$/.test(row.path)?git('show',reviewTree+':'+prefix+row.path):'']));
  const base=join(root,'packages/agent-setup/frontend/routes');
  function visit(dir,prefix=''){for(const e of readdirSync(dir,{withFileTypes:true})){const path=prefix+e.name;if(e.isDirectory())visit(join(dir,e.name),path+'/');else files.set('app/src/routes/'+path,readFileSync(join(dir,e.name),'utf8'));}}
  visit(base);

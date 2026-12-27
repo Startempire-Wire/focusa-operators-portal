@@ -28,6 +28,11 @@ Follow the `implementation` paths and operation names in `docs/deployed-feature-
 
 ## Review in this order
 
+Also read the [expanded source audit](live-source-audit-20261213.md) for frontend,
+hosting and dirty-source coverage, and the [return-deployment guide](development-to-existing-server.md)
+for private composition/header/state boundaries. Clean source is not certified
+as a drop-in replacement for an existing installation.
+
 1. `index.mjs`, `server/portal-application.mjs`, `docs/object-model.md`: class/lifecycle and dependency boundaries.
 2. `server/workforce-*`, `server/native-*`, `shared/workforce-*`: assignments, source preparation, native workers, admission, observability, exact controls and completion distinctions.
 3. `server/chat-server.mjs`, `conversation-records.mjs`, `chat-recovery.mjs`, `pi-portal-consumer.mjs`: durable conversations, no-replay recovery, technical Team and cross-channel records.

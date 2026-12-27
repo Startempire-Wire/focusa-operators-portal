@@ -1,5 +1,30 @@
 # Change history
 
+## Unreleased — historical report producer completion
+
+- Generate Svelte configuration before component verification so a clean checkout
+  does not depend on a prior build/check.
+- Extract the reusable already-sent report-to-library publication mechanism from
+  its private wrapper. Require explicit source proof, audience, account, title
+  policy, timezone and protected store; copy no customer configuration.
+- Retain original body/date/hash, atomic no-overwrite custody, scope checks and
+  conflict reconciliation. No email send, provider read, producer activation,
+  schedule, archive migration or deployment follows from this source addition.
+
+## Unreleased — expanded portable-source reconciliation
+
+- Inventory the live backend import graph, all retained frontend/static sources,
+  additional helpers and 74 dirty source paths; retain explicit exclusions and
+  deployed-byte/reproducibility limits.
+- Include generic authenticated hosting without installation identities, grants,
+  trust/origin values or credentials.
+- Restore narrow actor-scoped Network controls/capability routing and explicit
+  full-runtime network/prediction/routine reader injection.
+- Retain generic office transition logic with injected business relevance, not
+  a customer-specific classifier.
+- Add committed-source verification and an existing-server integration guide;
+  correct stale adapter docs. Source only, not a live release.
+
 ## Corrective source review — 2026-12-12 (no live deployment)
 
 - Restore omitted shared mobile presentation, compact chrome and More navigation, separate Settings tabs, quiet overview and technical workspace shell.

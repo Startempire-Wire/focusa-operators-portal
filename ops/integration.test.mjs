@@ -97,6 +97,13 @@ test('two brands, real core, frontend, signed gateway and canonical read control
    assert.equal((await get(health,{'x-portal-expected-actor-scope':status.actorScope})).status,200);
    assert.equal((await get(health,{'x-portal-expected-actor-scope':'0'.repeat(64)})).status,409);
    assert.equal((await (await get('/api/chat/context')).json()).actionCoverage,'unavailable');
+   const capabilityPath='/api/chat/technical/network-capabilities';
+   assert.equal((await call(port,capabilityPath,m.hostname,null)).status,403);
+   const networkCapability=await (await get(capabilityPath,{'x-portal-surface':'spoofed'})).json();
+   assert.equal(networkCapability.schema,'portal-system-capabilities.v1');
+   assert.equal(networkCapability.network.canRead,id==='first');
+   assert.equal(networkCapability.actorScope,id==='first'?status.actorScope:undefined);
+   if(id==='first')assert.equal((await get(capabilityPath,{'x-portal-expected-actor-scope':'0'.repeat(64)})).status,409);
    const networkPath='/api/chat/technical/network';
    assert.equal(status.capabilities.network.canRead,id==='first');
    assert.equal((await call(port,networkPath,m.hostname,null)).status,403);

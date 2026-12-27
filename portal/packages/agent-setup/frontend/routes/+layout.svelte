@@ -32,11 +32,13 @@
   const geometry=new ResizeObserver(measureChrome);if(chrome)geometry.observe(chrome);if(dock)geometry.observe(dock);measureChrome();
   const updates=startPwaUpdates({appId:pwaBinding.appId,buildVersion});
   const permission=new AbortController();let readingPermission=false;
-  const refreshPermission=async()=>{if(readingPermission||permission.signal.aborted)return;readingPermission=true;try{const response=await fetch('/api/core/health',{credentials:'same-origin',cache:'no-store',signal:AbortSignal.any([permission.signal,AbortSignal.timeout(9000)])});const value=response.ok&&response.headers.get('content-type')?.includes('json')?await response.json():null;if(!permission.signal.aborted){
-   publishFeatures(value);
-   networkAllowed=value?.capabilities?.network?.canRead===true;
-   technicalAllowed=networkAllowed||value?.capabilities?.team?.canRead===true;
-  }}catch{if(!permission.signal.aborted){publishFeatures(null);networkAllowed=false;technicalAllowed=false;}}finally{readingPermission=false;}};
+  const refreshPermission=async()=>{
+   if(readingPermission||permission.signal.aborted)return;readingPermission=true;
+   const read=async(path:string)=>{const response=await fetch(path,{credentials:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.any([permission.signal,AbortSignal.timeout(10000)])});return response.ok&&response.headers.get('content-type')?.includes('json')?await response.json():null;};
+   try{const [network,health]=await Promise.allSettled([read('/api/chat/technical/network-capabilities'),read('/api/core/health')]);if(permission.signal.aborted)return;const capability=network.status==='fulfilled'?network.value:null,value=health.status==='fulfilled'?health.value:null;publishFeatures(value);networkAllowed=capability?.schema==='portal-system-capabilities.v1'&&capability.network?.canRead===true;technicalAllowed=networkAllowed||value?.capabilities?.team?.canRead===true;}
+   catch{if(!permission.signal.aborted){publishFeatures(null);networkAllowed=false;technicalAllowed=false;}}finally{readingPermission=false;}
+  };
+
   const refresh=()=>{void refreshBusinessSettings().catch(()=>{});void refreshPermission();};
   const update=()=>void refreshPermission();refresh();window.addEventListener('portal:settings-published',refresh);window.addEventListener('portal:live-update',update);
   document.documentElement.dataset.appReady='true';window.dispatchEvent(new Event('operating-partner:ready'));const stopLive=startOfficeLive();
