@@ -67,3 +67,8 @@ Read the [December 29 private AI Agent Setup refinement](COMMISSIONED-CAPABILITY
 
 ## December 29 refinement — The Last One Percent
 Include [The Last One Percent placement and acceptance refinement](COMMISSIONED-CAPABILITY-LIVE-PAGE-IMPLEMENTATION.md#december-29-refinement--the-last-one-percent) in the same owning WordPress website implementation. Add the branded quote-only completion/repair path to Focusa's existing professional engineering and Custom applications journey, without depending on Philoveracity, changing existing prices or duplicating intake. Run LP-01–05 alongside all existing acceptance gates. No production publication or new price approval implied.
+
+
+## December 29 — ReadySetShip product direction
+
+Owner selected ReadySetShip and intends to personally acquire readysetship.dev. [ReadySetShip product and commercialization plan](READYSETSHIP-PRODUCT-PLAN.md) now governs the named productization proposal and supersedes earlier undecided brand language. The Last 1% remains Focusa's acquisition campaign. Preserve the existing quote-only engineering route and all approved offers/rights. Ready/Set/Ship, optional Stay, RS-01–06 acceptance, first-party dogfood and reuse-first execution are required for the proposed product. No domain registration, production publication, new SKU, approved pricing or runtime readiness is implied. Keep existing website implementation moving independently.
