@@ -281,3 +281,43 @@ Examples (scope and readiness verified per proposal): finish and launch an exist
 3. Confirm scoped completion acceptance is specific to the project: baseline problem, approved access, diagnostic/repair boundaries, customer-owned deployment where agreed, actual receiver-side result, handoff and applicable rollback/recovery. No automatic claim of full AI office or autonomous operation. Preserve NDA, source-specific authorization, applicable terms, scope and payment boundaries.
 4. Keep existing price authority; Last One Percent is quote-only. Distinguish agreed completion work from ongoing care, additional software, inference and infrastructure. If a new price or Discovery exception is proposed, validate delivery economics and obtain commercial approval separately. No customer-specific discounts or unverified case-study claims.
 5. Return owning-source PR/commit, actual staged screenshots, route/intent/price parity and test receipts. Continue independent work; no report-only closure or production publication implied by this handoff.
+
+
+## December 29 conversion refinement — The Last 1% campaign
+
+Working public name **The Last 1% by Focusa**; numeric styling reflects owner preference; final naming and trademark review remain open. Candidate umbrella campaign theme: **Beyond the Build**. Preserve the existing quote-only Custom applications/Professional engineering commercial identity, intake, Discovery policy and LP-01–05. No fixed fee, new SKU, standalone merchant or entitlement. The $1,500 private agent setup and $300–$500 care candidates remain separate and unapproved. No dependency on Philoveracity.
+
+### Positioning and buyer fit
+Do not sell against AI or claim AI cannot deploy, host, scan, repair or maintain software. Buyers can already use those capabilities. Sell experienced AI-assisted engineering, time returned, verified business outcomes, continuity, and accountable delivery of agreed scope. Keep what works; fix what does not; prove the result. If the buyer can resolve and verify a simple issue themselves, do not manufacture a need or upsell. No guaranteed security, revenue, speed or literal 1% of effort.
+
+Public hero: **You built it with AI. Now make it work for your business.**
+Already have a website, app or AI tool? We help you finish it, launch it, fix what is holding you back, and keep control of what you have built.
+Primary CTA: **Discuss your project** → existing /operator-deployment/apply/?interest=custom; verify actual form and CRM routing. Secondary CTA: **Check if your project is ready** → ungated educational checklist; not an individualized free audit. Existing introductory conversation determines fit, not unlimited diagnosis. Disclose agreed assessment and project fees; Discovery exceptions require explicit commercial approval.
+
+| Buyer need | Existing offer path |
+|---|---|
+| Existing AI-built project needs launch, repair or improvement | The Last 1% / Custom applications |
+| Own private assistant | Agent Commissioning; starter price candidate separate |
+| Build independently | Focusa/UIAI direct software purchase/evaluation |
+| Connected workflow or department | Workflow/Departmental Engineering |
+| Full private business operating environment | Operator Deployment with 38-module scope, portal and adoption |
+| Managed operating partner | Wirebot.chat separate subscriptions |
+
+### Conversion page and proof
+Keep current pricing anchor #last-one-percent; propose permanent Focusa route /last-1-percent/ for paid search, print, video and referrals, only after owner/source approval and route verification (explicit exception to previous no-new-page placement; same WordPress site/catalog/intake, not separate service site). Preserve old paths and redirects. If route not approved, use verified pricing anchor. No new QR or campaign link before verification.
+
+Mobile-first navy/blue page: outcome hero, recognizable website/app/agent problems, real proof, simple steps (review existing work, agree scope, finish/test, hand over), readiness checklist, why Focusa, fee/scope FAQ and CTA. Use actual permission-safe screenshots/demo: before state → diagnosis → repair → independent verification → handoff. No fabricated outcomes or client names, secret implementation paths or unsupported founder credentials. Publish only authorized proof. Use customer-owned provider accounts where agreed; preserve good existing hosting where appropriate; migration only when justified. Do not recreate unlimited hosting/maintenance labor.
+
+Checklist: Can a customer complete the main task? Does the live version work outside preview? Are access and records protected? Who controls domain/code/hosting/billing? Are integrations and payment paths tested where relevant? Can backups be restored? How are updates and recovery handled? Are operating costs and responsibilities known? Educational only, not security certification.
+
+FAQ: Why not use AI? If you can solve and verify it, do. We help when you are stuck, need dependable results or want time back. Already published? Check real customer journeys, ownership, cost and recovery. Will you rebuild? Preserve usable work and agree changes. Need Focusa/Wirebot? Not necessarily; separately itemize any justified software. Price? Scoped by proposal; existing Discovery policy, no blanket fee or automatic upsell.
+
+### Campaign and evidence gates
+Target high-intent builders stuck at publishing/domain/hosting, founders with unreliable app sign-in/data/billing, and businesses with brittle automation. Start with website/app completion and private infrastructure based on existing experience; extend agent rescue only as proof qualifies. Test hooks: "Built a website with AI but can't get it online?" / "Your AI-built app works in preview. Will it work for customers?" / "Keep what you built. Make it dependable." Founder-led videos: practical before/after repair, launch checklist, ownership/hosting tradeoffs, recovering broken integrations, cost of ongoing upkeep. Be generous with useful education; no fear-based claims. Reuse approved examples across YouTube, print, referrals and outreach; maintain channel consent. No actual outreach or spend authorized by this document.
+
+Track source/medium/campaign and variant through landing, existing intake, qualified opportunity, accepted proposal and collected payment, respecting privacy. Record raw denominators and spend; evaluate qualified inquiry rate, close rate, cost per qualified lead, acquired customer cost, contribution after delivery costs, and time to first result. Do not equate clicks or leads with revenue. Start with organic/referral and small separately approved tests; scale only on observed economics, not predicted conversion. First establish one credible permission-safe proof asset and functioning end-to-end intake; add later offers only when relevant.
+
+LC1: verify name/claim consistency and single source of fees; no unapproved price or invented proof.
+LC2: confirm staged route/anchor, mobile/desktop, existing intake, tracking and CRM mapping using synthetic data, no real payments or submissions.
+LC3: verify proof asset and checklist, clear scope boundaries and existing agreement protections.
+LC4: return actual owning-source implementation PR, screenshots, test receipts and unresolved blockers. Separate publication, spend and pricing approvals. Continue unaffected work.
