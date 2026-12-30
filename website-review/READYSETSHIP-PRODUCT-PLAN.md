@@ -1,0 +1,49 @@
+# ReadySetShip — product and commercialization plan
+
+December 29, 2026. Owner selected **ReadySetShip**, intended domain **readysetship.dev**; owner will acquire the domain personally. Registration, DNS, trademark clearance and launch are not confirmed. **The Last 1%** is the acquisition campaign, not the product identity. This plan refines the existing inherited-project productization proposal in PR #7, not a new commercial authority or production authorization.
+
+## 1. Purpose and market
+
+Turn existing websites, apps, automations and business software into verified, usable, maintainable assets, without restarting unnecessarily or scaling founder labor. Buyers include AI builders, businesses transitioning from prior providers, stalled-project owners and teams seeking control of existing software. Existing work can be sound, partially usable, or unsuitable; preserve lawful reusable code, designs, data and product knowledge, and explain repair versus replacement versus stopping. Never treat "last 1%" as an effort estimate, a promise of trivial fixes or a guarantee. Avoid disparaging prior providers or customer work.
+
+Position: intelligent project completion and deployment; **Ready. Set. Ship. — Conquer the last 1%.** Supporting copy: "Finish what you've built. Launch with confidence. Keep it running." Product brand distinct from Focusa; "Powered by Focusa" only as qualified implementation and rights permit. Standalone public surface may consume the same underlying product/merchant capabilities; no dependency on Philoveracity.
+
+## 2. Product journey and outputs
+
+| Stage | Customer experience | Machine-verifiable output / gate |
+|---|---|---|
+| Ready | Import approved repository, URL or project; describe desired outcome and current blocker; complete adaptive intake | Authority/ownership, inventory, baseline observations, compatibility, readiness evidence states, unknowns, recommended path, costed scope and plan |
+| Set | Review and authorize specific work, budget and permitted changes; follow progress without babysitting | Immutable scope/grants, versioned recipe, isolated build and test results, proposed patch/config, rollback and deployment readiness; separate authorization for production changes |
+| Ship | Authorize release if eligible; receive tested result and control of assets | Release identity, actual target verification, evidence against agreed acceptance, handoff, recovery instructions and open limitations; payment and acceptance separately reconciled |
+| Stay (optional) | Choose bounded ongoing care after delivery | Explicit monitoring/maintenance agreement, limited budgets, authorized recurring recipes, verified receipts, pause/revoke/exit; not automatic or promised in initial release |
+
+Launch / Repair / Recover / Extend are problem categories, not new SKUs. For insufficient evidence or unsupported stack, offer assessment, narrow scope, appropriately quoted human engineering, or decline. Never claim completion because an AI reports success, use percentage-complete alone, or grant access from a payment receipt. No credentials collected in initial lead form; source-specific revocable grants, secret management, isolation and approvals before actual changes. No automatic purchases, hosting transfers or production writes. Respect existing rights, security, contracts and applicable data handling; customer retains agreed ownership/control and ability to exit. No cross-customer training or data reuse without permission.
+
+## 3. Reuse-first architecture
+
+Use existing [Discovery fulfillment](../docs/operator-discovery-fulfillment-contract.md) and [reuse audit](../docs/operator-offering-ecosystem-reuse-audit.md); existing Focusa workstream/Workpoint and evidence, CallGraph workflow validation and export (not arbitrary source-code call graph analysis), qualified UIAI browser tests and evidence delivery, SOVOS template/blueprint/instance semantics, existing Wirebot/Pi execution and continuation, native merchant/CRM and Operators Portal or qualified existing customer projection. Inspect owning sources and deployed runtime before relying on any component. Reuse current provider/installer adapters where qualified; deterministic build, test, inventory, migration and deployment utilities first, model reasoning for exceptions. Use actual language-appropriate static analysis tools when needed. No independent scheduler, second memory/evidence ledger, installer, identity authority, duplicate CRM or parallel merchant. A thin product interface and versioned project-recovery profile are the proposed additions; exact repo/frontend/hosting topology to be determined from source inspection, not mandated prematurely.
+
+Record a typed project snapshot, evidence references, scope/authority revision, recipe version, dependencies, budget ceiling and receipts in existing authoritative systems. Derive presentation from these, never duplicate mutable truth. Read-only default, isolated untrusted builds, no unrestricted shell/egress or production credentials; explicit approval before consequential side effects, failure/rollback and revocation handling. Use existing run/recovery/exception semantics; independent tests verify actual target effects and honest unsupported states.
+
+## 4. Initial release sequence
+
+P0: inventory and select first-party static frontend dogfood target, actual source owners, supported build/runtime/deploy adapters, existing commerce and UI. Implement one complete vertical slice: approved import → Ready assessment and estimate → accepted fixture scope → Set isolated build/fix → Ship disposable authorized deployment → browser receiver verification → rollback and portable handoff. Two distinct fixture projects; failure/unsupported target, missing permission/env, interrupted run and resume, duplicate receipt, budget exhaustion, revocation and rollback tests. No live customer data/charges. Clean path after grants must complete without founder intervention; measure active founder time, other labor, inference/compute, failure and rework, elapsed time and actual accepted outcomes. Dogfood before client rollout. P1: qualified WordPress and supported full-stack stacks; repair and limited integration recipes; test per stack, not blanket compatibility. P2: qualified ongoing care and recovery routines with opt-in budget and recovery. Expand only on demonstrated economics and reliability. Do not wait on unrelated work or stop at a report: return implementation PR/commit, run receipts and residual blockers.
+
+## 5. Commercial model (proposed, no approved prices)
+
+Readiness assessment (bounded output), separately authorized completion jobs (costed outcomes/usage limits, not founder hours), optional recurring care (only proven tasks and explicit limits). Test standalone assessment, credit/usage and subscription options against actual fulfillment economics and existing commercial authority; no invented checkout or price. Keep large uncertain/custom work in existing Focusa Custom applications/Discovery; new private assistant in Agent Commissioning; workflow and departmental work and full Operator Deployment retain their own identities, terms and prices; Wirebot subscriptions remain separate. Do not force any software license or hosted migration into ReadySetShip. Keep the current $1,500 starter setup and $300–$500 care candidates distinct. Escalate only genuine exceptions and price human engineering separately when needed. Track net contribution after compute, support, rework and valued human labor, not gross sales alone.
+
+## 6. Marketing and web integration
+
+Keep The Last 1% on Focusa's engineering surface (existing custom intake, quote-only) and preserve all current customer journeys. ReadySetShip.dev is the selected future product destination; do not activate links, paid campaigns, print QR or checkout until registration, routing, privacy and fulfillment verified. Focusa page can describe and later link the distinct product using actual capability and price status; until then use the existing project discussion route. No false "available now" claims. Initial educational campaign: "You built it with AI. Now make it work for your business." Demonstrate real before/after in first-party dogfood, verified live customer journey, recovery/handoff and what remains; distinguish assessed from repaired and proposed from delivered. No identifiable historical clients, confidential technical findings, guaranteed security or fixed percentage savings. Maintain one canonical product identity and native entitlement authority.
+
+## 7. Acceptance and handoff
+
+RS-01 name/domain state correctly recorded; no assumed acquisition or registration; check clearance before launch.
+RS-02 first-party end-to-end slice with exact source/release and independent evidence, repeatability, isolation, no silent scope escalation, fault/recovery/revocation/budget tests.
+RS-03 founder-free clean-path after scope/permissions; benchmark actual founder time, total human effort and cost; unresolved exceptions explicitly surfaced.
+RS-04 preserve Focusa engineering, licensing, Discovery, existing agreements, legacy prices, merchant and separate Wirebot offers; no duplicate business machinery.
+RS-05 staged product and marketing interfaces use verified capability, pricing/terms, access and readiness truth. Test route/intake/attribution and buyer delivery; no real effects in test.
+RS-06 actual owning-source PRs, screenshots/receipts and dependency/exception ledger; no claim that this plan implements the product. Domain, actual architecture, pricing, trademark, launch and live client use remain separate decisions.
+
+See [existing live-page contract](COMMISSIONED-CAPABILITY-LIVE-PAGE-IMPLEMENTATION.md) for LP/LPQ and conversion requirements. Existing authority, legal/customer and acceptance contracts remain in force.
