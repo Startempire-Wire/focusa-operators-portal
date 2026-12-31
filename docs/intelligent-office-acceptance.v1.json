@@ -435,7 +435,88 @@
       "criterion": "One full cycle from original paper capture to reviewed candidate to authorized native work and Flow Mesh, separate accepted outcome and future plan; compare against paper-only baseline.",
       "evidence": "Consented real first-party outcome, original capture IDs, source and projection receipts, timing/interventions, uncertainty/cost/privacy evidence.",
       "status": "not_run"
+    },
+    {
+      "id": "IO-049",
+      "phase": "P0",
+      "owner": "Portal / SOVOS",
+      "title": "Physical anchor semantic boundary",
+      "criterion": "Map existing Ambient Operator, Focusa Spec139/181–184, object/source refs, actor/context/permission and typed resolver. No new presence, credential, task or automation authority; optional scope.",
+      "evidence": "Source ownership map and threat review; static tap is not identity, location, approval or verified outcome.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-050",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "NFC/QR context selection",
+      "criterion": "Same authorized object association opens correct private planner or office context by compatible NFC URL, QR and manual code; supported iOS/Android behavior measured.",
+      "evidence": "Real physical device/tag receipts and actor-scoped readback; no automatic effects or reliance on universal Web NFC.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-051",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Anchor lifecycle and isolation",
+      "criterion": "Enroll, rebind, revoke, replace or transfer association only with current owner authority; test copied, altered, unknown, lost, expired and cross-tenant tags, untrusted redirects, offline and session switching.",
+      "evidence": "No private data in tag, URL, guest or resolver; no credential grant or false clone detection; approved new binding receipt.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-052",
+      "phase": "P2",
+      "owner": "Portal / Core / Flow Mesh",
+      "title": "Contextual physical affordances",
+      "criterion": "Tap meeting/project/asset anchor; choose authorized contextual view/proposal, optionally select permitted existing display scene, bind one approved work item and project native state.",
+      "evidence": "Explicit user interaction, existing source/approval and projection receipts, verified outcome separate; no recording or tracking.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-053",
+      "phase": "P2",
+      "owner": "Portal / identity owner",
+      "title": "Actual authentication separation",
+      "criterion": "Ordinary tag cannot log in, elevate, approve or unlock a device; normal identity/passkey path and separate FIDO key if justified, lost/revoked recovery.",
+      "evidence": "Negative authentication/CSRF/replay tests and existing identity-owner proof; no new auth store.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-054",
+      "phase": "P3",
+      "owner": "Product / manufacturing",
+      "title": "Premium paper prototype",
+      "criterion": "Evaluate original quality notebook/refillable cover sample, material claims, binding, paper/pen, QR/NFC readability through material, metal interference, supplier/landed cost and Amazon Seller Central/FBA feasibility.",
+      "evidence": "Physical sample and cost/quality findings, not a procurement or launch approval; KDP only optional simpler line.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-055",
+      "phase": "P3",
+      "owner": "Portal / security",
+      "title": "Advanced secure tag optional qualification",
+      "criterion": "If justified by concrete authenticity need, evaluate dynamic cryptographic tag, key custody, replay/relay residual risk, revocation and backend verification; no user authentication by tag.",
+      "evidence": "Threat review, tested read/counter lifecycle and costs; may be deferred without blocking baseline.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-056",
+      "phase": "P4",
+      "owner": "Product / owner",
+      "title": "Physical anchor first-party value",
+      "criterion": "Compare tap, QR and ordinary navigation to correct context, time saved, wrong-scope/error, privacy, ease and durability; preserve choice not to record tap history.",
+      "evidence": "Measured first-party use and negative findings; no implied tracking, sales or rollout.",
+      "status": "not_run",
+      "optional_scope": true
     }
   ],
-  "addendum": "docs/intelligent-office-gap-audit-paper-integration.md"
+  "addendum": "docs/intelligent-office-gap-audit-paper-integration.md",
+  "physical_anchor_addendum": "docs/intelligent-office-physical-anchors-premium-paper.md"
 }
