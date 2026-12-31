@@ -515,8 +515,119 @@
       "evidence": "Measured first-party use and negative findings; no implied tracking, sales or rollout.",
       "status": "not_run",
       "optional_scope": true
+    },
+    {
+      "id": "IO-057",
+      "phase": "P0",
+      "owner": "Portal / SOVOS",
+      "title": "Public business entrance ownership",
+      "criterion": "Audit existing future public customer surface, protected core, portal widgets and operation registry, source owners and network/federation; define explicit audience publication boundary.",
+      "evidence": "Source disposition and threat model; no second CRM, identity, memory, renderer or booking authority.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-058",
+      "phase": "P0",
+      "owner": "Portal / design",
+      "title": "Reusable vertical pack contract",
+      "criterion": "Define versioned shared capability, intent, constraints, source, permission, widget, policy and receipt semantics; compose packs rather than hardcode industries.",
+      "evidence": "Review founder, restaurant, healthcare and law examples; new type can be added without core business switch; explicit unavailable actions.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-059",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Original public experience and card mapping",
+      "criterion": "Publish isolated synthetic founder and restaurant profiles with intent-oriented UI, contact/vCard, stable NFC/QR URL, multiple approved profile choices and revoke/restore.",
+      "evidence": "UIAI mobile and desktop, no-AI fallback, exact public revision and readback; no real publication without authorization.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-060",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Public-private information firewall",
+      "criterion": "Public process has only allowlisted published projection and bounded admitted requests; independent identity, no private RAG, private tools, cookies, secrets, tenant or record access.",
+      "evidence": "Two-tenant adversarial tests for injection, enumeration, source scope, cache, rate limit, revoke, stale content, redirects and no hidden tracking.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-061",
+      "phase": "P1",
+      "owner": "Portal / source owners",
+      "title": "Source-bound visitor request",
+      "criterion": "Visitor selects intent and submits minimal consented contact or request via native provider/CRM, dedup and acknowledgement; visitor status scoped to their request.",
+      "evidence": "Stable request ID, native readback, original receipt, no auto outreach, duplicate mutation or false reservation.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-062",
+      "phase": "P1",
+      "owner": "Portal / web",
+      "title": "Machine-readable public parity",
+      "criterion": "Human semantic HTML, relevant structured data, canonical URLs and public capability metadata derive from same reviewed publication; no AI/JS required for core facts.",
+      "evidence": "Independent client and structured-data validation; stale profile and unavailable service handled accurately; no ranking guarantee.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-063",
+      "phase": "P2",
+      "owner": "Portal / Core / Focusa / Flow Mesh",
+      "title": "Operational capability and value exchange",
+      "criterion": "Offer capacity-qualified next step, voluntary need/offer, mutual-consent introduction or project proposal; bind one authorized engagement to source work and outcome.",
+      "evidence": "Source, scope, current capacity, authority, native/Flow Mesh receipts, correction and follow-up; compare with plain profile.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-064",
+      "phase": "P2",
+      "owner": "Portal / security / domain owners",
+      "title": "Regulated vertical qualification",
+      "criterion": "Medical and legal synthetic profiles separate public information from protected intake; minimal data, no public diagnosis/advice or confidential narratives, approved professional/jurisdiction policy.",
+      "evidence": "Adversarial sensitive data tests, qualified secure handoff and professional review; no compliance claims or production enablement from fixture.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-065",
+      "phase": "P2",
+      "owner": "Portal / design",
+      "title": "Extensible industry and custom packs",
+      "criterion": "Demonstrate independent tenant, third vertical and custom/composed pack with schema version, validation, source qualification, unavailable fallback, disable and rollback.",
+      "evidence": "No unrelated core changes; shared registry and stable semantics, accessibility and authorization negative tests.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-066",
+      "phase": "P3",
+      "owner": "Portal / web / security",
+      "title": "Optional public agent protocols",
+      "criterion": "Feature-detected WebMCP and optional A2A only with qualified public representative, scoped published tools and machine discovery; HTTP/form fallback.",
+      "evidence": "Independent agent reads public capability and obtains scoped request receipt; private operations denied, no protocol universality claim.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-067",
+      "phase": "P4",
+      "owner": "Product / owner",
+      "title": "Public presence value and release",
+      "criterion": "First-party consenting dogfood compared with plain card/profile: useful inquiry/relationship, verified outcome, time/interventions, errors, cost and privacy; portable upgrade and restore.",
+      "evidence": "Evidence and measured contribution; release and separate publication approval; no guaranteed sales.",
+      "status": "not_run",
+      "optional_scope": true
     }
   ],
   "addendum": "docs/intelligent-office-gap-audit-paper-integration.md",
-  "physical_anchor_addendum": "docs/intelligent-office-physical-anchors-premium-paper.md"
+  "physical_anchor_addendum": "docs/intelligent-office-physical-anchors-premium-paper.md",
+  "public_presence_addendum": "docs/intelligent-office-public-presence-networking.md"
 }
