@@ -237,6 +237,205 @@
       "criterion": "Compare first-party use against baseline: time to find reliable answers, decisions prepared, missed commitments, verified outcomes, manual interventions, false confidence and owner satisfaction.",
       "evidence": "Consented comparable measurements with dates, coverage, negative results and owner acceptance; no simulated commercial claims.",
       "status": "not_run"
+    },
+    {
+      "id": "IO-027",
+      "phase": "P0",
+      "owner": "Portal / design",
+      "title": "Paper planning foundation",
+      "criterion": "Map original dated/undated templates, values/roles, goals, annual/quarter/month/week/day, priority, time blocks, notebook, deliberate migration and reflection. Basic planner independent of model/agent enrollment.",
+      "evidence": "Template inventory, standalone no-AI journey and design review; no proprietary layout reproduction.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-028",
+      "phase": "P0",
+      "owner": "Portal / source owners",
+      "title": "Notebook and page identity",
+      "criterion": "Resolve existing custody, own only missing authored capture/ink/page/template data, stable edition/book/page/entry refs and retention/export/delete/share/restore semantics.",
+      "evidence": "Ownership map and compatibility schema; no competing knowledge/task/calendar/memory store.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-029",
+      "phase": "P0",
+      "owner": "Portal / security",
+      "title": "Physical QR threat model",
+      "criterion": "Separate public edition/page locator from authenticated private book, route sovereign installations safely, model copied code, spoof, open redirect, account switching, multiple copies and revocation.",
+      "evidence": "Threat model and explicit boundary: reference not credential; no PII/private data at public resolver.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-030",
+      "phase": "P0",
+      "owner": "Portal / Flow Mesh",
+      "title": "Flow Mesh source seam inventory",
+      "criterion": "Read current progresscard.Registry and operation registry, progress_card.scoped_state/GetScopedState, canonical locator and supported providers/fields; map actor scopes and actual installation availability.",
+      "evidence": "Pinned source crosswalk, registered/granted/reachable posture, explicit blocked edges, no direct SQLite or duplicate sync.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-031",
+      "phase": "P0",
+      "owner": "Portal / SOVOS / Core",
+      "title": "Information and composition crosswalk",
+      "criterion": "Bind SOVOS information laws, seam contract, four composition registry responsibilities, and typed reciprocal edges to actual source owners; distinguish installed and proposed.",
+      "evidence": "Source-qualified producer/consumer/authority/freshness/uncertainty/evidence/return path matrix; no competing A2UI renderer/registry.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-032",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Paper page and notebook slice",
+      "criterion": "Original weekly/daily spread with writable notes, priorities, page IDs, index and review/migration. Preserve free thought without agent/LLM.",
+      "evidence": "Actual rendered mobile/desktop and user trial in no-AI mode; stable entry/page IDs and archive readback.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-033",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Capture and promotion",
+      "criterion": "Private text/image/ink capture, original preservation, editable interpretation, explicit consent/review/reject, untrusted imported text, promote once under current grants.",
+      "evidence": "Original vs interpretation readback, adversarial content/duplicate/rejected candidate tests and source receipt.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-034",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Offline authored draft continuity",
+      "criterion": "Opt-in per-device scope, local vs confirmed status, durable outbox, crash/reconnect, expiry, concurrent edits, tombstones and original receipt reconciliation; no offline external effects.",
+      "evidence": "Airplane mode and kill/restart on actual devices, two actors/tenants, quota/eviction and denied expired grants; no duplicate writes.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-035",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "E-ink responsive Paper mode",
+      "criterion": "Stable high-contrast monochrome page navigation, reduced repaint/motion, no mandatory dynamic widgets; keyboard/touch fallback and accessible reading.",
+      "evidence": "Rendered synthetic views; compare no-AI workflow; device-specific performance not inferred from viewport.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-036",
+      "phase": "P1",
+      "owner": "Portal / publishing",
+      "title": "Shared printed QR proof",
+      "criterion": "One original sample spread and real QR matching versioned public manifest; print and scan identical page into two isolated private books, support two copies and undated mapping.",
+      "evidence": "Actual printed scan, human-readable fallback, same QR/two owners negative tests; no secrets or identity leakage.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-037",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "BYOP and photo scan",
+      "criterion": "Register third-party notebook without QR, optional private non-secret book label, capture crop/dewarp/quality checks, select page/date, remove unnecessary metadata and review.",
+      "evidence": "Phone camera/gallery/manual fallback, duplicate photo and ambiguous handwriting cases, no third-party template distribution.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-038",
+      "phase": "P1",
+      "owner": "Portal / Flow Mesh / Focusa",
+      "title": "Bidirectional task projection",
+      "criterion": "One authorized source work item with Focusa binding rendered from validated Flow Mesh projection in portal; edit supported field from both sides, show conflict/outage/replay and source vs projection receipts.",
+      "evidence": "Real source IDs/revisions/cursors and independent readback; if unbound, synthetic proof is preliminary, not live acceptance.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-039",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Paper QR offline/tenant failures",
+      "criterion": "Copied QR, unknown/altered edition, switch actor, expired grant, multiple instances, offline lookup/manual code, safe local resolver and approved portal origin.",
+      "evidence": "No public resolver private payload, no bearer code or account inference, no open redirect, revoked book denied.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-040",
+      "phase": "P2",
+      "owner": "Portal / UIAI",
+      "title": "Physical pen and e-ink acceptance",
+      "criterion": "Actual selected Android e-ink device and comparison tablet; incremental original strokes, undo/redo/erase, interruption, orientation/pressure where available, no refresh while writing.",
+      "evidence": "Observed latency, ghosting, tap/page turn, battery, recovery and user satisfaction; document unsupported features.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-041",
+      "phase": "P2",
+      "owner": "Portal",
+      "title": "Linked PDF/print round trip",
+      "criterion": "Original linked PDF and version/page manifest, export/import annotations from qualified restricted device, preserve snapshot and compare live revision, privacy/consent and dedup.",
+      "evidence": "Real supported PDF transfer/import/export and page mapping, no claim of live app or vector interchange without evidence.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-042",
+      "phase": "P2",
+      "owner": "Portal / Focusa / Core",
+      "title": "Reciprocal information closure",
+      "criterion": "Owner correction and source change propagate across authorized views, forecasts and eligible recall; accepted outcome contributes to later plan; quiet and negative outcomes remain valid.",
+      "evidence": "Source revisions, causal refs, evidence, observed subsequent use; compare manual/source-only/read-only/integrated and relevant ablation under same scope.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-043",
+      "phase": "P2",
+      "owner": "Portal / Wirebot / Focusa",
+      "title": "Trusted composable intelligence",
+      "criterion": "Existing normalized intelligence result -> Wirebot composition -> Focusa trusted component binding -> portal widget render; Human/Explain/Inspect disclosure, uncertainty and allowed actions.",
+      "evidence": "Known/unknown component tests, evidence drill-through, no duplicate renderer/store/approval; TV/Paper safe minimum.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-044",
+      "phase": "P2",
+      "owner": "Portal / Core",
+      "title": "Portfolio constraints and attention",
+      "criterion": "Scenario plan respects shared workforce/budget/owner time across businesses, distinct currencies and source scope; protected rest, quiet/no-change, leading and lagging metrics.",
+      "evidence": "Conflicting campaign/resource fixture, source-bound recommendations and correction; no double allocation or false financial actuals.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-045",
+      "phase": "P2",
+      "owner": "Portal / SOVOS",
+      "title": "Open extension lifecycle",
+      "criterion": "Admit future widget/template/adapter/composition via versioned reviewed descriptor, capability discovery, schema negotiation, tested resource budget, disable/rollback; no arbitrary executable templates.",
+      "evidence": "Two separate scopes/adapters, new unknown type without unrelated core switches, invalid version and revoked capability tests.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-046",
+      "phase": "P3",
+      "owner": "Portal / publishing",
+      "title": "Physical edition qualification",
+      "criterion": "Proof standalone planner usefulness; trim/gutter/bleed/duplex/page count/QR contrast and light-angle scan; verify current KDP classification, external link rules, ISBN options and print cost.",
+      "evidence": "Actual proof copy and scanner results plus reviewed publishing feasibility; no publication/price or purchase without separate approval.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-047",
+      "phase": "P3",
+      "owner": "Portal / mobile",
+      "title": "Optional native companion decision",
+      "criterion": "Measure PWA gaps first; only if justified implement thin native renderer/client with same identity/API/capture/sync, no second backend.",
+      "evidence": "Comparative real device measurements, scope and lifecycle decision; native app optional, not required for PWA release.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-048",
+      "phase": "P4",
+      "owner": "Product / owner",
+      "title": "Paper-to-intelligence dogfood",
+      "criterion": "One full cycle from original paper capture to reviewed candidate to authorized native work and Flow Mesh, separate accepted outcome and future plan; compare against paper-only baseline.",
+      "evidence": "Consented real first-party outcome, original capture IDs, source and projection receipts, timing/interventions, uncertainty/cost/privacy evidence.",
+      "status": "not_run"
     }
-  ]
+  ],
+  "addendum": "docs/intelligent-office-gap-audit-paper-integration.md"
 }
