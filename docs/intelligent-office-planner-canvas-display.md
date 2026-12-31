@@ -3,6 +3,8 @@
 **Status:** proposal; draft implementation handoff. No runtime, device, provider or release acceptance is implied.
 **Scope:** shared portable Operators Portal PWA, not another product, assistant, intelligence engine, source of business truth or scheduler. Names in this document are provisional labels, not approved brands or routes.
 
+> **Mandatory second-pass refinement:** [Paper planning, e-ink, physical QR continuity, SOVOS integrated information and Flow Mesh](intelligent-office-gap-audit-paper-integration.md). Read this together with the base specification. It adds the Paper view, authored notebook/capture, offline reconciliation, physical planner/BYOP, Flow Mesh progress-card/operation-registry seam and SOVOS four-registry/reciprocal information requirements. The combined [acceptance register](intelligent-office-acceptance.v1.json) has 48 proposed gates; the addendum refines P0–P4 without relaxing existing constraints.
+
 ## 1. Product intent and governing design
 
 Make an owner's business intelligible at a glance, actionable in a private workspace, and visible on deliberately authorized large screens. The inspiration is a beautiful traditional planner combined with the persistent glanceability of a digital menu board, not a clone of another creator's interface. The same source-qualified business intelligence should be composable on a phone, tablet, desktop, dedicated monitor, TV or multi-screen office. A user can plan the year, understand today's priorities, see the workforce advancing commitments, and observe the business's trajectory without having to keep a chat window open.
