@@ -3,7 +3,9 @@
 **Status:** proposal; draft implementation handoff. No runtime, device, provider or release acceptance is implied.
 **Scope:** shared portable Operators Portal PWA, not another product, assistant, intelligence engine, source of business truth or scheduler. Names in this document are provisional labels, not approved brands or routes.
 
-> **Mandatory second-pass refinement:** [Paper planning, e-ink, physical QR continuity, SOVOS integrated information and Flow Mesh](intelligent-office-gap-audit-paper-integration.md). Read this together with the base specification. It adds the Paper view, authored notebook/capture, offline reconciliation, physical planner/BYOP, Flow Mesh progress-card/operation-registry seam and SOVOS four-registry/reciprocal information requirements. The combined [acceptance register](intelligent-office-acceptance.v1.json) has 48 proposed gates; the addendum refines P0–P4 without relaxing existing constraints.
+> **Mandatory second-pass refinement:** [Paper planning, e-ink, physical QR continuity, SOVOS integrated information and Flow Mesh](intelligent-office-gap-audit-paper-integration.md). Read this together with the base specification. It adds the Paper view, authored notebook/capture, offline reconciliation, physical planner/BYOP, Flow Mesh progress-card/operation-registry seam and SOVOS four-registry/reciprocal information requirements. The combined [acceptance register](intelligent-office-acceptance.v1.json) has 56 proposed gates (48 core/refinement and 8 optional physical-anchor/premium-paper gates); the addendum refines P0–P4 without relaxing existing constraints.
+
+> **Physical product extension:** [Premium paper and physical anchors](intelligent-office-physical-anchors-premium-paper.md). Prioritize high-quality manufactured notebooks over generic POD for the premium collection; evaluate optional NFC/QR context anchors through existing Ambient Operator/presence/authority and Flow Mesh seams. Do not block the original planner or displays on this optional extension.
 
 ## 1. Product intent and governing design
 
