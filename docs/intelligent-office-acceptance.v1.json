@@ -625,9 +625,156 @@
       "evidence": "Evidence and measured contribution; release and separate publication approval; no guaranteed sales.",
       "status": "not_run",
       "optional_scope": true
+    },
+    {
+      "id": "IO-068",
+      "phase": "P0",
+      "owner": "Portal / SOVOS / Installer",
+      "title": "Existing onboarding and authority crosswalk",
+      "criterion": "Reconcile existing Golden Path 0–13, CRIST discovery, Setup & Readiness, greenfield/brownfield/mixed deltas, Spec 53, trusted compositions and actual native operation ownership; no parallel installer, identity or device registry.",
+      "evidence": "Pinned sources, installed capability matrix, ownership and reuse/extend/defer decisions, explicit missing seams.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-069",
+      "phase": "P0",
+      "owner": "Portal / ecosystem owners",
+      "title": "Federated projection inventory",
+      "criterion": "Inventory applicable native apps, agents, work projections, display, audio, paper, physical references and public surfaces from actual catalogs, not a fixed list. Distinguish physical endpoint, software/transport, view, actor, work and data.",
+      "evidence": "Source and revision-bearing inventory, actual available vs candidate; passive card and public publication not device principals; no new global catalog.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-070",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Progressive first onboarding",
+      "criterion": "Verified owner starts from accepted deployment/context and one supported browser; choose intent, preview and save useful starter composition, skip optional hardware and sources. Greenfield and brownfield do not force overwrite.",
+      "evidence": "Rendered and accessible journey, first useful result, exact saved choices, measured time/questions; no comprehensive audit or AI dependency.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-071",
+      "phase": "P1",
+      "owner": "Portal / Installer",
+      "title": "Resumable delta setup",
+      "criterion": "Persist progress, defer/decline, restart and resume. Incremental configure/reuse/install/repair/leave alone preview includes dependency, authority, impact, cost and rollback.",
+      "evidence": "Interrupted setup and retry original receipt, no duplicate pairing/install/effect, existing customer layout and scope unchanged.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-072",
+      "phase": "P1",
+      "owner": "Portal / design",
+      "title": "Universe composition studio",
+      "criterion": "Named saved compositions with shared preferences and surface-specific overrides, human/agent edit, preview by role/modality, revision and restore, no nav regression.",
+      "evidence": "UIAI mobile/desktop interaction, accessible no-drag fallback and two independent tenant previews, readback and rollback.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-073",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Surface admission state",
+      "criterion": "Distinct declared/discovered, supported, registered/installed, entitled, granted, connected, configured and verified states. Unknown, stale, revoked, unsupported remain explicit.",
+      "evidence": "Negative tests for incomplete or stale evidence and unavailable sources; cannot claim connected or verified from discovery.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-074",
+      "phase": "P1",
+      "owner": "Portal / Focusa / Installer",
+      "title": "Incremental surface enrollment",
+      "criterion": "Add a second supported PWA endpoint or native surface through existing issuer and grants, no full reset or new partner. Separate receiver/public/physical object association.",
+      "evidence": "Real scoped pairing or enrollment receipt, same owner and context, exact privileges, denied replay and wrong tenant; no generic daemon token on public receiver.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-075",
+      "phase": "P1",
+      "owner": "Portal / Wirebot",
+      "title": "Hyper-personalization semantics",
+      "criterion": "Preserve fixed/hybrid/dynamic preference, pins, accessibility and approved adaptive slots; hard privacy/authority constraints before ranking; deterministic fallback.",
+      "evidence": "Explainable preview, user correction/undo, no active-writing/drag/decision disruption, no new grant from preference.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-076",
+      "phase": "P1",
+      "owner": "Portal / agent controls",
+      "title": "Shared composition interface",
+      "criterion": "Extend existing typed control catalog, expectedRevision, requestId, current scope and original receipt, not separate configuration/approval authority.",
+      "evidence": "Equivalent authorized UI and native CLI/API control, optional MCP/WebMCP capability posture, conflict and stale actor tests.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-077",
+      "phase": "P2",
+      "owner": "Portal / Focusa / Flow Mesh",
+      "title": "Cross-surface work continuity",
+      "criterion": "Same qualified source item and conversation/concern references across applicable surfaces, validated work projection, native mutation vs projection receipts, scoped handoff and pending action recovery.",
+      "evidence": "Actual cross-surface readback and permitted edit/receipt; retry/offline/conflict tests, no duplicate dispatch, no private payload copied into unauthorized audience.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-078",
+      "phase": "P2",
+      "owner": "Portal / source owners",
+      "title": "New modality extension",
+      "criterion": "Admit unknown future endpoint/adapter via reviewed versioned descriptor and existing registries, dynamically discover capabilities, safe fallback and independently removable.",
+      "evidence": "New test device/surface type without unrelated core rewrite, compatibility, unavailable and rollback tests; no arbitrary executable widget or auto-pair.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-079",
+      "phase": "P2",
+      "owner": "Portal / security",
+      "title": "Remove, replace and revoke",
+      "criterion": "Targeted reconfiguration on lost, replaced or retired device/adapter; invalidate grants, sessions and projections where reachable, preserve source work and other devices.",
+      "evidence": "Two-device replacement and expired/revoked session tests, old device denied, offline deletion limits disclosed, existing layout retained.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-080",
+      "phase": "P2",
+      "owner": "Portal / Wirebot / Focusa",
+      "title": "Attention and adaptive review",
+      "criterion": "Use existing Radar/Perpetua and source-qualified feedback to propose incremental changes; honor quiet hours, current scope and approved preferences, deduplicate concern across surfaces.",
+      "evidence": "Same concern correlation, one action/receipt, no duplicate alerts or inference, explicit no-change and quiet case, no hidden memory promotion.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-081",
+      "phase": "P3",
+      "owner": "Portal / Ambient Operator / security",
+      "title": "Optional private voice endpoint",
+      "criterion": "Qualify supported local voice satellite through existing Focusa voice/ambient contracts; device and speaker identity separate, consent, private/public audio policy, retention, physical mute where supported and step-up handoff.",
+      "evidence": "Actual audio endpoint/OS/transport, read/capture and authorized handoff receipts, unknown speaker/replayed utterance/guest/cloud/outage tests; no unsafe fallback.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-082",
+      "phase": "P3",
+      "owner": "Portal / security",
+      "title": "Optional modified Alexa hardware feasibility",
+      "criterion": "Treat owner's modified speaker as experimental and qualify exact hardware, lawful control, trust, audio path, firmware/updates and local/cloud constraints; no universal compatibility claim or dependency.",
+      "evidence": "Reviewed compatibility and threat assessment, isolated synthetic tests only until admitted; supported local alternative remains usable. No modification or procurement authorized.",
+      "status": "not_run",
+      "optional_scope": true
+    },
+    {
+      "id": "IO-083",
+      "phase": "P4",
+      "owner": "Product / owner",
+      "title": "Continuous composition value",
+      "criterion": "Compare first-run, later device or software addition and reconfiguration against baseline; demonstrate preserved choices, correct scope, useful outcome, reduced questions/manual effort, privacy, portability and safe rollout.",
+      "evidence": "Consented first-party measurements and evidence, independent tenant/source tests and reversible upgrade; report unproven devices separately.",
+      "status": "not_run"
     }
   ],
   "addendum": "docs/intelligent-office-gap-audit-paper-integration.md",
   "physical_anchor_addendum": "docs/intelligent-office-physical-anchors-premium-paper.md",
-  "public_presence_addendum": "docs/intelligent-office-public-presence-networking.md"
+  "public_presence_addendum": "docs/intelligent-office-public-presence-networking.md",
+  "universe_composition_addendum": "docs/intelligent-office-universe-composition-onboarding.md"
 }
