@@ -1,0 +1,242 @@
+{
+  "schema": "focusa-operators-portal.intelligent-office-acceptance.v1",
+  "status": "PROPOSED_NOT_RUN",
+  "source": "docs/intelligent-office-planner-canvas-display.md",
+  "rule": "No gate is passed by specification or mockup alone. Mark source/tested/installed/authorized/live-verified/user-accepted separately; record blockers and original evidence. No external effects, registration or deployment authorized by this file.",
+  "gates": [
+    {
+      "id": "IO-001",
+      "phase": "P0",
+      "owner": "Portal",
+      "title": "Baseline source ownership",
+      "criterion": "Inventory current board storage, APIs, CLI, WebMCP, source adapters, live events, portable templates and existing route behavior; record reuse/extend/defer and actual registered/granted/reachable capabilities.",
+      "evidence": "Pinned source refs, disposition inventory, installed capability report; no new runtime ownership.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-002",
+      "phase": "P0",
+      "owner": "Portal / design",
+      "title": "Design system",
+      "criterion": "Map existing brand and token system to private planner, executive canvas and 16:9 display; preserve Office navigation and white-label defaults.",
+      "evidence": "Three approved synthetic previews plus mobile/desktop baseline comparison.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-003",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Legacy compatibility",
+      "criterion": "Default board remains unchanged including layout, actor scope, ordering, history and existing CLI/API. Migrate a copy; restore prior revision; test rollback and old client.",
+      "evidence": "Before/after readback, migration tests and existing tests pass; no data lost.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-004",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Named canvases",
+      "criterion": "Create, read, edit, publish, duplicate and restore a named canvas with existing widget types. Enforce grid bounds and no overlap; test 24-card compatibility and deliberate limits.",
+      "evidence": "Shared registry and board storage compatibility; versioned receipts and restore proof.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-005",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Cross-interface parity",
+      "criterion": "Human and authorized CLI/API/browser controls revise same canvas; inspect optional native WebMCP and MCP when supported. No browser dependency for deterministic operations.",
+      "evidence": "Same canonical validation/result/receipt and exact source revision across interfaces; unsupported is truthful.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-006",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Concurrency and uncertain requests",
+      "criterion": "Concurrent edit conflict, retry after lost response, stale identity, replay, same request ID/different body and restart must not duplicate or overwrite work.",
+      "evidence": "Negative tests; read back original receipt; reject stale revision and changed actor.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-007",
+      "phase": "P1",
+      "owner": "Portal / source owners",
+      "title": "Widget provenance",
+      "criterion": "Existing and new metrics distinguish actual, target, forecast, proposal, stale, unavailable and verified; test zero vs unknown, incomplete coverage, time period and currency.",
+      "evidence": "Fixtures and source-qualified records; incorrect semantics/identity/freshness rejected.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-008",
+      "phase": "P1",
+      "owner": "Portal / Focusa",
+      "title": "Planning lens",
+      "criterion": "One month/week/day commitment visible through canonical source IDs and correct timezone/recurrence; revise authorized proposal, no shadow calendar.",
+      "evidence": "Cross-view same record/revision and source readback, source unavailable shown correctly.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-009",
+      "phase": "P1",
+      "owner": "Portal / Core / Focusa",
+      "title": "First dogfood campaign",
+      "criterion": "One real authorized campaign planning-to-work-to-verified-evidence cycle using qualified canonical source; otherwise report exact blocked edge and isolate UI fixture.",
+      "evidence": "Bound business/product/offer/work IDs, consent, terminal evidence/readback and recorded time/interventions. Fixture does not satisfy live gate.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-010",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Audience projection",
+      "criterion": "Preview, publish and serve exact least-privilege display scene. Shared/guest cannot receive owner fields via server payload, cache, event, filter, deep link, export or playlist transition.",
+      "evidence": "Network capture/contract tests on two isolated tenants and owner/team/guest roles; private fields absent, not CSS-hidden.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-011",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Receiver pairing",
+      "criterion": "One-use expiring challenge, owner confirmation, rate limits, binding to receiver/tenant/playlist/audience, revoked/expired replay denied; device credential not owner session.",
+      "evidence": "Threat tests, no credentials in URL/logs, positive and negative pairing receipts.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-012",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Browser display",
+      "criterion": "Render one approved 16:9 projection via dedicated kiosk shell, no private tool registration or write entitlement; phone can pause/blank and select approved scene.",
+      "evidence": "Physical screen or explicitly labeled browser-only preliminary evidence, device acknowledgement and exact projection version.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-013",
+      "phase": "P1",
+      "owner": "Portal / security",
+      "title": "Revocation and disconnect",
+      "criterion": "Online revocation target ≤10 s; disconnected display blanks private data within proposed 60 s; expiry/reauthorization and no private persistence.",
+      "evidence": "Timed online/offline/expired/logout/network loss tests; measure actual bounds and report any failed or untested physical device behavior.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-014",
+      "phase": "P1",
+      "owner": "Portal",
+      "title": "Event and refresh budget",
+      "criterion": "One bounded connection per receiver/page; share same-scope projection, reject cross-scope reuse, jitter/backoff, no per-widget inference/collector.",
+      "evidence": "Instrumentation, event dedupe/reconnect, stale states and query counts; benchmark single vs 10 screens with 24-card stress fixture.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-015",
+      "phase": "P1",
+      "owner": "Portal / UIAI",
+      "title": "Responsive and accessibility",
+      "criterion": "320/365/390/768/1024/1440 CSS px, keyboard/touch, zoom, reduced motion, accessible charts, no overflow and correct navigation parity.",
+      "evidence": "Actual rendered UIAI evidence, interaction tests, contrast/focus results and independent installed route check.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-016",
+      "phase": "P2",
+      "owner": "Portal / source owners",
+      "title": "Annual planning and scenarios",
+      "criterion": "Fiscal/calendar year/quarter/month/week/day views, leap/DST/recurrence, goals/targets, approved vs draft, dependencies and scenario revisions.",
+      "evidence": "Cross-horizon source identity, date fixtures and plan revision evidence; no invented commitments.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-017",
+      "phase": "P2",
+      "owner": "Core / Focusa / Portal",
+      "title": "Fusion campaign lifecycle",
+      "criterion": "Map actual 29-stage template and skill applicability, canonical bindings, real dependencies, economics, outcomes, single Discord app compatibility.",
+      "evidence": "Source crosswalk, qualified installed dispatch/approval/readback or explicit unavailable; no second engine/scheduler.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-018",
+      "phase": "P2",
+      "owner": "Core / Focusa",
+      "title": "Proactive planning",
+      "criterion": "Using native continuity, detect upcoming event, preparation need, capacity/budget conflict, stale plan and quiet/no-change; dedupe and correct with source evidence.",
+      "evidence": "Deterministic clock/negative tests and one verified live authorized case; no unnecessary effect or alert.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-019",
+      "phase": "P2",
+      "owner": "Portal",
+      "title": "Studio and playlists",
+      "criterion": "Save themes/templates, scene order/dwell, pause/blank, preview/publish, approved schedule and independently assigned displays; keep privacy per scene.",
+      "evidence": "Revisioned playlist and two independently scoped receivers; no implicit privilege change.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-020",
+      "phase": "P2",
+      "owner": "Portal / source owners",
+      "title": "Richer intelligence widgets",
+      "criterion": "Admit candidate charts/forecasts/knowledge/workforce/campaign widgets only with distinct need, source schema, renderer variants, uncertainty and role-specific filtering.",
+      "evidence": "Registry and capability tests; fixture vs real data distinguished; no raw memory or arbitrary code.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-021",
+      "phase": "P2",
+      "owner": "Portal",
+      "title": "Adaptive composition",
+      "criterion": "Source-qualified ordering suggestions respect user pins, manual mode, active drag/focus, audience locks and approved layout revisions.",
+      "evidence": "Equal priority stability, no hidden writes, explicit publish and restoration.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-022",
+      "phase": "P3",
+      "owner": "Portal / security",
+      "title": "Native Cast transport",
+      "criterion": "Custom registered receiver, HTTPS supported sender, verify network/sovereign access and Cast SDK support; test registered physical Chromecast/Google TV; no paid registration/publish without approval.",
+      "evidence": "Device model, sender OS/browser, actual receiver pairing/ack and disconnect/reconnect; fail gracefully to kiosk.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-023",
+      "phase": "P3",
+      "owner": "Portal / UIAI",
+      "title": "Large-screen visual acceptance",
+      "criterion": "1080p, 4K, portrait, 55–75-inch display and 6–12 ft typical viewing; no clipping, dense tables, private content, distracting motion or inaccessible contrast.",
+      "evidence": "Physical viewing evidence with synthetic/redacted data; measure and tune typography and safe area; no claim from viewport test alone.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-024",
+      "phase": "P3",
+      "owner": "Portal / ops",
+      "title": "Display reliability",
+      "criterion": "24-hour initial soak under scene changes, connection losses, source delays, credential renewal and receiver restart; bounded CPU/memory, stable sockets and no duplicate collector.",
+      "evidence": "Measured resource/freshness/ack counters, recovery logs with no secrets; define SLOs from results, not assumptions.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-025",
+      "phase": "P4",
+      "owner": "Portal / ops",
+      "title": "Portable release and recovery",
+      "criterion": "App plus portable template, manifest, core route, auth, backup/restore, single writer, atomic upgrade and rollback. Individually authorized client adoption.",
+      "evidence": "Existing check/test/build/UI/parity/ops suites, isolated second installation, backup integrity, actual rollback and approval.",
+      "status": "not_run"
+    },
+    {
+      "id": "IO-026",
+      "phase": "P4",
+      "owner": "Product / owner",
+      "title": "Outcome and adoption",
+      "criterion": "Compare first-party use against baseline: time to find reliable answers, decisions prepared, missed commitments, verified outcomes, manual interventions, false confidence and owner satisfaction.",
+      "evidence": "Consented comparable measurements with dates, coverage, negative results and owner acceptance; no simulated commercial claims.",
+      "status": "not_run"
+    }
+  ]
+}
