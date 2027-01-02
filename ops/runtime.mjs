@@ -2,6 +2,7 @@ import { createPortalCalendarConfiguration } from '../portal/server/portal-calen
 import { createPortalNotificationService } from '../portal/server/portal-notification-service.mjs';
 import { PortalApplication } from '../portal/server/portal-application.mjs';
 import { calendarReader } from './calendar.mjs';
+import { financeOptions } from './finance.mjs';
 import { createAdminNetworkCollector } from '../portal/server/admin-network-collector.mjs';
 import { activityReader } from './activity.mjs';
 import { join } from 'node:path';
@@ -79,6 +80,7 @@ export async function start(dir,config,frontendDirectory,frontendManifestSha256,
  const readActivity=activityReader(join(dir,'feed'),m);
  const {coreOptions,...workflow}=config.observer?workflowOptions(m,readActivity):{};
  const {network,networkSnapshotReader}=networkOptions(m,config.network,readStatus);
+ const {connections,financeFactory}=financeOptions(dir,m,config.finance,coreOptions?.connections);
  const app=new PortalApplication({mode:'core',bundleDirectory:join(dir,'bundle'),stateRoot:join(dir,'runtime'),
   bridgeSecret:key,origin,port:0,frontendDirectory,frontendManifestSha256,assistantLink:config.assistantLink??null,
   // Use only dedicated, operator-provisioned bindings. The core validates
@@ -108,7 +110,8 @@ export async function start(dir,config,frontendDirectory,frontendManifestSha256,
   },
   workforceReadinessReader:async()=>({readyTemplateIds:[],route:'unknown',checkedAt:new Date().toISOString(),reason:'Tracking only. Starting new assignments requires an enrolled execution provider.'}),
   ...workflow,...(network?{networkSnapshotReader}:{}),
-  ...(coreOptions||network?{coreOptions:{...coreOptions,...(network?{network}:{})}}:{}),
+  financeFactory,
+  ...(coreOptions||network||connections?{coreOptions:{...coreOptions,...(connections?{connections}:{}),...(network?{network}:{})}}:{}),
   workforceSupplementalActivityReader:readActivity
  });
  await app.start();

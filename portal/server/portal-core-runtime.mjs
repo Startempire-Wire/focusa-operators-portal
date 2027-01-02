@@ -22,13 +22,14 @@ import { resolve } from 'node:path';
 import { createCachedBusinessWidgetSource, createRoutineStatusWidgetSource } from './business-widget-cached-sources.mjs';
 import { createPortalLiveEvents } from './portal-live-events.mjs';
 /** Optional reusable metadata services; existing business execution remains separate. */
+import { createFinanceCashSource } from './finance-cash-source.mjs';
 import { createBusinessWidgetBoard } from './business-widget-board.mjs';
 import { createBusinessWidgetBoardHttp } from './business-widget-board-http.mjs';
 import { createAdminNetworkView } from './admin-network-view.mjs';
 import { createAdminNetworkCollector } from './admin-network-collector.mjs';
 import { defaultWidgetLayout } from '../shared/business-widgets.mjs';
 export class PortalCoreRuntime {
-    constructor({ db, config = null, origin, readWidgetSnapshot = null, readBusinessSnapshot = null, networkSnapshotReader = null, predictionReader = null, readReports = null, evidenceReader = null, routineJobsReader = null, operatorDispatch = null, operatorRecovery = null, readWorkforceResources = null, readBusinessRevision = () => null, readSettingsRevision = () => null, calendarReader = null, calendarConfigurationFactory = null, notificationFactory = null, subscribeDeployment = null } = {}) {
+    constructor({ db, config = null, origin, financeBinding = null, readWidgetSnapshot = null, readBusinessSnapshot = null, networkSnapshotReader = null, predictionReader = null, readReports = null, evidenceReader = null, routineJobsReader = null, operatorDispatch = null, operatorRecovery = null, readWorkforceResources = null, readBusinessRevision = () => null, readSettingsRevision = () => null, calendarReader = null, calendarConfigurationFactory = null, notificationFactory = null, subscribeDeployment = null } = {}) {
         this.db = db;
         this.config = config;
         this.origin = origin;
@@ -52,7 +53,7 @@ export class PortalCoreRuntime {
         if (this.notificationFactory !== null && typeof this.notificationFactory !== 'function')
             throw Error('Explicit notification owner factory required');
         if (!this.config) {
-            if (this.operatorRecovery !== null || this.notificationFactory !== null)
+            if (financeBinding !== null || this.operatorRecovery !== null || this.notificationFactory !== null)
                 throw Error('Recovery needs an explicit core installation');
             return null;
         }
@@ -126,6 +127,20 @@ export class PortalCoreRuntime {
         } return { installationId: this.installationId, sources: all }; } : null;
         if (this.catalogReader && this.catalog.sourceId)
             this.providers.push({ sourceId: this.catalog.sourceId, optionId: this.catalog.optionId ?? 'primary', cardTypes: ['routines'], readSnapshot: this.catalogReader });
+        if (financeBinding !== null) {
+            // The board shares one snapshot across all full readers and the assigned card agent.
+            const audience = new Set([...owners, ...readers]);
+            const agent = agentBindings['cash-position']?.actor;
+            if (agent) audience.add(agent);
+            const allowed = financeBinding.readActors;
+            if (!this.config.connections || financeBinding.installationId !== installationId ||
+                !audience.has(financeBinding.actor) || !Array.isArray(allowed) ||
+                audience.size !== allowed.length || [...audience].some(actor => !allowed.includes(actor)) ||
+                this.used.has('cash-position'))
+                throw Error('Explicit finance installation, connection and cash audience required');
+            this.providers.push(createFinanceCashSource(financeBinding));
+            this.used.add('cash-position');
+        }
         if (this.config.connections && this.readWidgetSnapshot)
             throw Error('Connection selections require explicit registered source adapters, not an overriding snapshot');
         this.initialDispatch = this.operatorDispatch ?? (this.config.connectionOperator ? createPortalOperatorDispatch({ installationId: this.installationId, ...this.config.connectionOperator }) : null);
@@ -141,8 +156,8 @@ export class PortalCoreRuntime {
         }
         this.connectionOperator = this.recovery ? request => this.recoveryConnections.some(binding => binding.sourceId === request.sourceId && binding.optionId === request.optionId) ? this.recovery.onNeedsOperator(request) : this.initialDispatch?.(request) ?? {} : this.initialDispatch;
         this.recoveryHttp = this.recovery ? { handle: (req, res, actor) => portalOperatorRecoveryHttp(req, res, this.recovery, actor, this.origin) } : null;
-        this.connections = this.config.connections ? createPortalConnectionRuntime({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, config: this.config.connections, providers: this.providers, onNeedsOperator: this.connectionOperator, canResolveOperator: this.recovery?.canResolveConnection ?? null, origin: this.origin }) : null;
-        this.store = createBusinessWidgetBoard({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, agentBindings: this.agentBindings, routinesFromWorkforce: this.catalog?.fromAssignedActivity === true && !!this.routineJobsReader, snapshotTimeoutMs: this.config.snapshotTimeoutMs ?? 5000, readSnapshot: this.connections?.readSnapshot ?? this.readWidgetSnapshot ?? this.snapshot, initialWidgets: defaultWidgetLayout(['operating-partner', 'needs-you', 'inbox', 'bookings', 'reports', 'routines', 'documents', 'issues-recovery'].sort((a, b) => Number(this.used.has(b)) - Number(this.used.has(a)))) });
+        this.connections = this.config.connections ? createPortalConnectionRuntime({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, config: this.config.connections, providers: this.providers, manualFinance: financeBinding, onNeedsOperator: this.connectionOperator, canResolveOperator: this.recovery?.canResolveConnection ?? null, origin: this.origin }) : null;
+        this.store = createBusinessWidgetBoard({ db: this.db, installationId: this.installationId, owners: this.owners, readers: this.readers, agentBindings: this.agentBindings, routinesFromWorkforce: this.catalog?.fromAssignedActivity === true && !!this.routineJobsReader, snapshotTimeoutMs: this.config.snapshotTimeoutMs ?? 5000, readSnapshot: this.connections?.readSnapshot ?? this.readWidgetSnapshot ?? this.snapshot, initialWidgets: defaultWidgetLayout(['operating-partner', 'needs-you', 'inbox', 'bookings', 'reports', 'routines', 'documents', 'issues-recovery', ...(financeBinding ? ['cash-position'] : [])].sort((a, b) => Number(this.used.has(b)) - Number(this.used.has(a)))) });
         this.board = createBusinessWidgetBoardHttp({ store: this.store, origin: this.origin });
         this.view = this.networkInternal ? createAdminNetworkView({ ...this.networkInternal, installationId: this.installationId, readSnapshot: this.networkSnapshotReader ?? createAdminNetworkCollector({ ...this.networkInternal, installationId: this.installationId }) }) : null;
         this.predictions = null;
@@ -232,6 +247,6 @@ export class PortalCoreRuntime {
     }
     close() { this.live.close(); this.board.close(); }
 }
-export function createPortalCoreRuntime({ db, config = null, origin, readWidgetSnapshot = null, readBusinessSnapshot = null, networkSnapshotReader = null, predictionReader = null, readReports = null, evidenceReader = null, routineJobsReader = null, operatorDispatch = null, operatorRecovery = null, readWorkforceResources = null, readBusinessRevision = () => null, readSettingsRevision = () => null, calendarReader = null, calendarConfigurationFactory = null, notificationFactory = null, subscribeDeployment = null } = {}) {
-    if(!arguments[0]?.config){if(arguments[0]?.operatorRecovery||arguments[0]?.notificationFactory)throw Error('An explicit core installation is required');return null;}return new PortalCoreRuntime(arguments[0]);
+export function createPortalCoreRuntime({ db, config = null, origin, financeBinding = null, readWidgetSnapshot = null, readBusinessSnapshot = null, networkSnapshotReader = null, predictionReader = null, readReports = null, evidenceReader = null, routineJobsReader = null, operatorDispatch = null, operatorRecovery = null, readWorkforceResources = null, readBusinessRevision = () => null, readSettingsRevision = () => null, calendarReader = null, calendarConfigurationFactory = null, notificationFactory = null, subscribeDeployment = null } = {}) {
+    if(!arguments[0]?.config){if(financeBinding!==null||arguments[0]?.operatorRecovery||arguments[0]?.notificationFactory)throw Error('An explicit core installation is required');return null;}return new PortalCoreRuntime(arguments[0]);
 }

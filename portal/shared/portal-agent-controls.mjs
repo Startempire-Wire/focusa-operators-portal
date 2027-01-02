@@ -95,6 +95,9 @@ for (const operation of ['check', 'repair', 'reconcile'])
 add('connections.read', 'Read approved business connections and their current checks', 'connections', obj({}), 'read', true);
 add('connections.request.read', 'Check an original connection selection', 'connections', obj({ requestId }), 'request', true);
 add('connections.save', 'Save one approved card connection selection', 'connections', write({ selection: obj({ typeId: en(BUSINESS_WIDGETS.map(d => d.id)), sourceId: nullableSourceId, optionId: nullableSourceId, enabled: { type: 'boolean' }, refreshSeconds: { type: 'integer', enum: [30, 60, 120, 300, 900] } }) }), 'save');
+const bankRequest = obj({sourceId, optionId:sourceId, requestId:{...str(120),pattern:'^[A-Za-z0-9_.:-]+$'}});
+add('connections.refresh-cash', 'Read the selected bank connection now without scheduling', 'connections', bankRequest, 'refresh-cash');
+add('connections.refresh-cash.read', 'Check an original bank request without contacting the bank', 'connections', bankRequest, 'refresh-cash-receipt', true);
 add('connections.check', 'Run one bounded approved connection read check', 'connections', obj({ sourceId, optionId: sourceId }), 'check', true);
 const predictionToken = { ...str(120), pattern: '^[-A-Za-z0-9@._+]+$' }, predictionDate = { ...str(24), pattern: '^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(?:\\.\\d{3})?Z$' };
 const predictionFact = obj({ label: str(180), reference: { ...str(500), pattern: '^[-A-Za-z0-9:._/]+$' }, observedAt: predictionDate });
@@ -824,6 +827,22 @@ export class PortalControls {
                     fail('invalid_control_response', 'The original forecast receipt does not match this signed-in office.', 502);
             }
             return { state: 'original-check', resource: spec.resource, requestId: input.requestId, receipt };
+        }
+        if (spec.resource === 'connections' && ['refresh-cash','refresh-cash-receipt'].includes(spec.operation)) {
+            const current = await this.read('connections', signal);
+            if (!this.installationId || !current.canRefreshCash || !current.bindings.some(b => b.typeId === 'cash-position' && b.enabled && b.sourceId === input.sourceId && b.optionId === input.optionId))
+                fail('bank_connection_unavailable', 'Use the selected bank connection in the assigned office.', 403);
+            const response = await this.request({ method:'POST', path:paths.connections, body:{operation:spec.operation,sourceId:input.sourceId,optionId:input.optionId,requestId:input.requestId},signal });
+            const receipt = response?.refresh;
+            if (response?.installationId !== this.installationId || receipt?.requestId !== input.requestId || !Array.isArray(receipt.results) || !receipt.results.length || receipt.results.length>8 || receipt.results.some(r=>!['novo','crimson'].includes(r?.provider)||typeof r.state!=='string'||!/^[a-z_]{1,32}$/.test(r.state)))
+                fail('invalid_control_response', 'The bank refresh was not confirmed.', 502);
+            const results = receipt.results.map(({provider,state,observedAt}) => {
+                if (state !== 'fresh') return {provider,state,observedAt:null};
+                if (typeof observedAt !== 'string' || !Number.isFinite(Date.parse(observedAt)) || new Date(observedAt).toISOString() !== observedAt)
+                    fail('invalid_control_response', 'The bank read time was not confirmed.', 502);
+                return {provider,state,observedAt};
+            });
+            return {state:'checked',resource:'connections',requestId:input.requestId,results};
         }
         if (spec.resource === 'connections' && spec.operation === 'check') {
             const current = await this.read('connections', signal), source = current.catalog.find(c => c.id === input.sourceId);

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateKeyPairSync,sign} from 'node:crypto';
-import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,readdirSync} from 'node:fs';
+import {chmodSync,mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,readdirSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {once} from 'node:events';
 import {join} from 'node:path';
@@ -42,11 +42,11 @@ test('native sessions, active children and workflows stay distinct and are dedup
  assert.equal(observer.project({sessions:[]},null).state,'partial');
  assert.throws(()=>observer.project(null,null));
 });
-function call(port,url,host,jwt,method='GET',extra={}){
+function call(port,url,host,jwt,method='GET',extra={},body=undefined){
  return new Promise((resolve,reject)=>{
   const req=http.request({host:'127.0.0.1',port,path:url,method,headers:{host,...(jwt?{'cf-access-jwt-assertion':jwt}:{}),...extra}},res=>{
    const chunks=[];res.on('data',b=>chunks.push(b));res.on('end',()=>resolve(new Response(Buffer.concat(chunks),{status:res.statusCode,headers:res.headers})));
-  });req.on('error',reject);req.end();
+  });req.on('error',reject);req.end(body);
  });
 }
 test('two brands, real core, frontend, signed gateway and canonical read controls',async t=>{
@@ -199,6 +199,70 @@ test('two brands, real core, frontend, signed gateway and canonical read control
    assert.equal(expired.workers.length,0);assert.equal(expired.state,id==='first'?'stale':'unavailable');
   }finally{server.close();await api.close();}
  }
+});
+
+test('signed manual-only bank read, isolated socket, durable receipt, revocation and no workflow service',async t=>{
+ const dir=mkdtempSync(join(tmpdir(),'bank-'));
+ const feed=join(dir,'feed'),socket=join(feed,'finance.sock'),grant=join(feed,'finance-grant.json');
+ mkdirSync(feed,{mode:0o700});
+ const m=JSON.parse(readFileSync(new URL('../portal/packages/agent-setup/examples/general-services.json',import.meta.url)));
+ m.installationId='bank-test';m.hostname='bank.example.test';
+ const frontend=join(dir,'frontend'),digest=prepare(dir,frontend,m,'a'.repeat(40));
+ const finance={installationId:m.installationId,businessId:'test-business',actor:'business-owner',revision:'r1',
+  accounts:['novo','crimson'].map(provider=>({provider,accountRef:provider+'-private',currency:'USD',maxAgeSeconds:900,deadlineMs:3000}))};
+ const config={manifest:m,auth,port:0,finance};
+ const endpoint='/api/chat/portal-settings?section=connections',jwt=signed(),seen=[];
+ const save=(scope,collect=['novo','crimson'])=>writeFileSync(grant,JSON.stringify({schema:'portal.finance.grant.v1',scope,
+  observe:['novo','crimson'],collect,expiresAtMs:Date.now()+60000}),{mode:0o600});
+ const collector=http.createServer(async(req,res)=>{
+  let body='';for await(const chunk of req)body+=chunk;
+  const {schema,scope,trigger,requestId}=JSON.parse(body);
+  seen.push([req.method,req.url,schema,scope.provider,trigger,requestId]);
+  const time=new Date().toISOString();
+  const observation={...scope,proofRef:'test-'+seen.length,verifiedAt:time,balanceKind:'available',lastAttempt:'ok',
+   document:scope.provider==='novo'?{sources:{Novo:{freshness:'fresh',available_usd:'10.33',observed_at:time}},source_coverage:{states:{Novo:'fresh'}}}:
+   {status:'ok',balance_usd:'2.01',observed_at:time}};
+  res.setHeader('content-type','application/json');res.end(JSON.stringify({schema:'portal.finance.result.v1',trigger,
+   requestId:requestId==='mismatch'?'other':requestId,observation}));
+ });
+ let server,api;
+ async function stop(){if(server?.listening)await new Promise(resolve=>server.close(resolve));await api?.close();api=null;}
+ t.after(async()=>{await stop();await new Promise(resolve=>collector.close(resolve));rmSync(dir,{recursive:true,force:true});});
+ collector.listen(socket);await once(collector,'listening');chmodSync(socket,0o600);
+ await assert.rejects(start(dir,{...config,finance:{...finance,installationId:'wrong'}},frontend,digest),/bank assignment/);
+ async function boot(){
+  api=await start(dir,config,frontend,digest);server=gateway(config,api,new AccessIdentity(auth,load));
+  server.listen(0,'127.0.0.1');await once(server,'listening');
+ }
+ await boot();
+ const post=(requestId,operation='refresh-cash',token=jwt,origin='https://'+m.hostname)=>{
+  const body=JSON.stringify({operation,sourceId:'bank-observations',optionId:'assigned',...(operation==='read-cash-position'?
+   {installationId:m.installationId,businessId:finance.businessId,revision:finance.revision,obligationsCents:2000}:{requestId})});
+  return call(server.address().port,endpoint,m.hostname,token,'POST',{origin,'content-type':'application/json','content-length':Buffer.byteLength(body)},body);
+ };
+ const states=async(...args)=>{const res=await post(...args);assert.equal(res.status,200);const json=await res.json();
+  assert.doesNotMatch(JSON.stringify(json),/-private|accountRef|available_usd|balance_usd/);return json.refresh.results.map(r=>r.state);};
+ const balance=async()=>{const res=await call(server.address().port,'/api/chat/widget-board',m.hostname,jwt);
+  return (await res.json()).widgets.find(w=>w.typeId==='cash-position').metric.value;};
+ assert.equal(await balance(),null);assert.equal((await post('invalid','refresh-cash',null)).status,403);
+ assert.equal((await post('invalid','refresh-cash',jwt,'https://other.example.test')).status,403);
+ assert.deepEqual(await states('absent'),['revoked','revoked']);save({...finance,revision:'r2'});
+ assert.deepEqual(await states('wrong'),['revoked','revoked']);save(finance);
+ assert.deepEqual(await states('unknown','refresh-cash-receipt'),['not_found','not_found']);assert.equal(seen.length,0);
+ assert.deepEqual(await states('first'),['fresh','fresh']);assert.equal(await balance(),12.34);
+ const position=async()=>{const res=await post(null,'read-cash-position');assert.equal(res.status,200);
+  assert.match(res.headers.get('cache-control'),/no-store/);const result=await res.json();
+  assert.equal(result.installationId,m.installationId);assert.equal(result.businessId,finance.businessId);assert.equal(result.revision,finance.revision);
+  assert.doesNotMatch(JSON.stringify(result),/accountRef|proofRef|private|document/);return result.position;};
+ const first=await position();assert.equal(first.bank_cash,'12.34');assert.equal(first.shortfall,'7.66');assert.equal(first.coveragePercent,'61.70');
+ assert.deepEqual(seen.sort(),['crimson','novo'].map(provider=>['POST','/collect','portal.finance.collect.v1',provider,'manual','first']));
+ await stop();await boot();assert.equal(await balance(),12.34);
+ assert.deepEqual(await states('first','refresh-cash-receipt'),['completed','completed']);
+ assert.deepEqual(await states('first'),['duplicate','duplicate']);assert.equal(seen.length,2);
+ assert.deepEqual(await states('mismatch'),['unavailable','unavailable']);assert.equal(await balance(),null);
+ save(finance,['novo']);assert.deepEqual(await states('partial'),['fresh','revoked']);assert.equal(await balance(),null);
+ save(finance);assert.deepEqual(await states('second'),['fresh','fresh']);assert.equal(await balance(),12.34);
+ chmodSync(grant,0o644);assert.equal(await balance(),null);assert.equal((await position()).bank_cash,null);assert.equal(seen.length,7);
 });
 
 test('scheduled entrypoints actually execute through the live release symlink',async t=>{

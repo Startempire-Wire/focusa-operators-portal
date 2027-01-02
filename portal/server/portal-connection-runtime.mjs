@@ -14,14 +14,14 @@ const validDate=value=>typeof value==='string'&&Number.isFinite(Date.parse(value
 const unknown=()=>({state:'unknown'}),disconnected=()=>({state:'not-connected'});
 const copy=value=>structuredClone(value);
 
-export function createPortalConnectionRuntime({db,installationId,owners,readers=[],config,providers,onNeedsOperator=null,canResolveOperator=null,origin,now=Date.now}){
+export function createPortalConnectionRuntime({db,installationId,owners,readers=[],config,providers,manualFinance=null,onNeedsOperator=null,canResolveOperator=null,origin,now=Date.now}){
  if(!config||typeof config!=='object'||Array.isArray(config)||!Array.isArray(providers)||typeof origin!=='string'||new URL(origin).origin!==origin)throw Error('Explicit protected connection runtime bindings required');
  if(Object.keys(config).some(key=>!['approvedSources','defaults','agentBindings','probeTimeoutMs','onChanged'].includes(key)))throw Error('Unknown protected connection runtime setting');
  const catalog=config.approvedSources??[],agents=copy(config.agentBindings??{}),adapters=new Map();
  for(const provider of providers){
   const source=catalog.find(item=>item.id===provider.sourceId);
   if(!source||!source.options.some(option=>option.id===provider.optionId)||typeof provider.readSnapshot!=='function'||!Array.isArray(provider.cardTypes)||!provider.cardTypes.length||new Set(provider.cardTypes).size!==provider.cardTypes.length||provider.cardTypes.some(typeId=>!source.cardTypes.includes(typeId))||adapters.has(pair(provider.sourceId,provider.optionId)))throw Error('Every adapter needs one unique approved source, option and card-type binding');
-  adapters.set(pair(provider.sourceId,provider.optionId),{sourceId:provider.sourceId,optionId:provider.optionId,cardTypes:[...provider.cardTypes],readSnapshot:provider.readSnapshot});
+  adapters.set(pair(provider.sourceId,provider.optionId),{sourceId:provider.sourceId,optionId:provider.optionId,cardTypes:[...provider.cardTypes],readSnapshot:provider.readSnapshot,cacheable:provider.cacheable!==false});
  }
  for(const source of catalog)for(const option of source.options){const adapter=adapters.get(pair(source.id,option.id));if(!adapter||source.cardTypes.some(typeId=>!adapter.cardTypes.includes(typeId)))throw Error('Every offered source option must actually support its approved card types');}
  const sources=copy(catalog),allTypes=BUSINESS_WIDGETS.map(def=>def.id),cache=new Map(),pending=new Map();let cacheGeneration=0,checking=null,store;
@@ -51,10 +51,13 @@ export function createPortalConnectionRuntime({db,installationId,owners,readers=
  }
  async function readGroup(sourceId,optionId,request,selections,{signal}={}){
   const adapter=adapters.get(pair(sourceId,optionId));if(!adapter)return{installationId,sources:Object.fromEntries(request.typeIds.map(id=>[id,unknown()])),instances:{}};
+  // Revocable readers must recheck their protected grant on every read, even for concurrent probes.
+  const read=()=>Promise.resolve().then(()=>adapter.readSnapshot({...copy(request),sourceId,optionId,...(signal?{signal}:{})})).then(value=>sanitizeResponse(value,request,sourceId,optionId)).catch(()=>({installationId,sources:Object.fromEntries(request.typeIds.map(id=>[id,{state:'error'}])),instances:{}}));
+  if(!adapter.cacheable)return read();
   const key=hash({installationId,revision:revision(),generation:cacheGeneration,sourceId,optionId,request,selections});prune();
   const saved=cache.get(key);if(saved&&saved.expiresAt>now())return copy(saved.value);if(pending.has(key))return copy(await pending.get(key));
   const generation=cacheGeneration;
-  const task=Promise.resolve().then(()=>adapter.readSnapshot({...copy(request),sourceId,optionId,...(signal?{signal}:{})})).then(value=>sanitizeResponse(value,request,sourceId,optionId)).catch(()=>({installationId,sources:Object.fromEntries(request.typeIds.map(id=>[id,{state:'error'}])),instances:{}})).then(value=>{if(generation===cacheGeneration){cache.set(key,{value:copy(value),expiresAt:now()+cacheLifetime(request,selections,value)});prune();}return value;}).finally(()=>pending.delete(key));pending.set(key,task);return copy(await task);
+  const task=read().then(value=>{if(generation===cacheGeneration){cache.set(key,{value:copy(value),expiresAt:now()+cacheLifetime(request,selections,value)});prune();}return value;}).finally(()=>pending.delete(key));pending.set(key,task);return copy(await task);
  }
  function relevantInstances(typeIds){return [...instanceMemory.values()].filter(item=>typeIds.includes(item.typeId));}
  async function checkSource(input){
@@ -98,11 +101,42 @@ export function createPortalConnectionRuntime({db,installationId,owners,readers=
   for(const before of selected){const current=after.find(item=>item.typeId===before.typeId);if(canonical(current)!==canonical(before)){output.sources[before.typeId]=current?.enabled&&current.sourceId?unknown():disconnected();for(const item of admitted.instances.filter(item=>item.typeId===before.typeId))output.instances[item.id]=copy(output.sources[before.typeId]);}}
   backgroundCheck();return output;
  }
+ const finance = manualFinance && typeof manualFinance.refresh === 'function' ? {
+  sourceId:manualFinance.sourceId, optionId:manualFinance.optionId, refresh:manualFinance.refresh, receipt:manualFinance.refreshReceipt
+ } : null;
+ function cashSelected(actor){
+  if(!finance || !owners.includes(actor))return false;
+  const [row]=store.effectiveSelections(['cash-position']);
+  return !!row?.enabled && row.sourceId===finance.sourceId && row.optionId===finance.optionId;
+ }
+ async function readPosition(actor,input,signal){
+  if(!cashSelected(actor)||actor!==manualFinance.actor||typeof manualFinance.position!=='function'||
+     input.installationId!==installationId||input.businessId!==manualFinance.businessId||input.revision!==manualFinance.revision)
+   failure(403,'This bank position is not assigned to this office.');
+  if(input.sourceId!==finance.sourceId||input.optionId!==finance.optionId||
+     (input.obligationsCents!==null&&(!Number.isSafeInteger(input.obligationsCents)||input.obligationsCents<0)))
+   failure(400,'Check the assigned bank source and obligations.');
+  const revision=store.read(actor).revision;
+  const position=await manualFinance.position({obligationsCents:input.obligationsCents,signal});
+  if(!cashSelected(actor)||revision!==store.read(actor).revision)failure(409,'Bank selection changed.');
+  return {installationId,businessId:manualFinance.businessId,revision:manualFinance.revision,position};
+ }
+ async function refreshCash(actor,input,signal){
+  if(!cashSelected(actor))failure(403,'Only the owner can refresh an enabled bank connection.');
+  if(input.sourceId!==finance.sourceId||input.optionId!==finance.optionId||typeof input.requestId!=='string'||!/^[A-Za-z0-9_.:-]{1,120}$/.test(input.requestId))failure(400,'Use the assigned bank connection and one request reference.');
+  const revision=store.read(actor).revision;
+  const stillSelected=()=>cashSelected(actor)&&store.read(actor).revision===revision;
+  const checking=input.operation==='refresh-cash-receipt';
+  if(checking&&typeof finance.receipt!=='function')failure(409,'The original bank check cannot be confirmed here.');
+  const results=checking?finance.receipt(input.requestId):await finance.refresh(input.requestId,signal,stillSelected);
+  if(!stillSelected())failure(409,'Connection changed during refresh. Check the current selection.');
+  return {requestId:input.requestId,results};
+ }
  async function handle(req,res,actor){
   let url;try{url=new URL(req.url,origin);}catch{return portalConnectionsHttp(req,res,store,actor,origin);}
   const allowed=url.origin===origin&&url.pathname==='/api/chat/portal-settings'&&url.searchParams.getAll('section').length===1&&url.searchParams.get('section')==='connections'&&[...url.searchParams.keys()].every(key=>key==='section')&&store.canRead(actor)&&(!req.headers.origin||req.headers.origin===origin)&&req.headers['sec-fetch-site']!=='cross-site';
   if(req.method==='GET'&&allowed)await ensureChecks();
-  return portalConnectionsHttp(req,res,store,actor,origin);
+  return portalConnectionsHttp(req,res,store,actor,origin,{cashSelected,refreshCash,readPosition});
  }
  function revisionKey(actor){const snapshot=store.read(actor);return hash({installationId,saveScope:snapshot.saveScope,revision:snapshot.revision,bindings:snapshot.bindings.map(item=>({typeId:item.typeId,sourceId:item.sourceId,optionId:item.optionId,enabled:item.enabled,status:item.status,checkedAt:item.checkedAt,retryAt:item.retryAt??null,operator:item.operator}))});}
  return{store,readSnapshot,handle,ensureChecks,revisionKey};

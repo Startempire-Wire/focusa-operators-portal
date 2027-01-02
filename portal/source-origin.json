@@ -10,7 +10,7 @@
     "packages/agent-setup/core-service.mjs": {
       "sourcePath": "packages/agent-setup/core-service.mjs",
       "sourceSha256": "a82dba70e8b657c011a98f0516376788b93a4dc1bf7a94259eaa1d69db1cc984",
-      "sha256": "6765ab57c2a607c31f8733fb26a1fd3c0e810b3164d9caf9e6f0d277787610d8",
+      "sha256": "3ef32a68a0b5e29dad071374e43f8880a1e099d8444a6e5494a07cbd7d19050f",
       "transformed": true,
       "productChanges": [
         {
@@ -146,7 +146,7 @@
       "sourcePath": "server/portal-core-runtime.mjs",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "2446450438fcbc2214de549bb4a96f048ea924ee4147a3ac82bd9b8c7f9b1cd0",
-      "sha256": "084e16da47ccfa6c6f92ada8f87c490c0047a3db9477c087d60f28b0c5c40668",
+      "sha256": "049d607d1e5506b33a830b2290e5d1477e1aebfab79203173b34541aef203ad1",
       "transformed": true,
       "productChanges": [
         {
@@ -180,7 +180,7 @@
       "sourcePath": "server/portal-connection-runtime.mjs",
       "sourceCommit": "213bac0a35153e0ae63721b826d9c10616555b5e",
       "sourceSha256": "41d41ff28a46f15ea081431f0a990a7d0d250b1181d2d896a332d8b62afb0020",
-      "sha256": "c7e20ab6261e9e93ed8a4195b9ede5ccc9a55c9098e30659130cba0ad3d314a6",
+      "sha256": "ae91f672558cd2e33188696c30736456e4da45c4c487550072a10804d21941eb",
       "productChanges": [
         {
           "baseProductCommit": "07858cfba9659d3e6ade517e697a63ed316529e5",
@@ -215,7 +215,7 @@
     "server/portal-connections-http.mjs": {
       "sourcePath": "server/portal-connections-http.mjs",
       "sourceSha256": "2ea911f9aec6a2932f109ed0193672f1530cf889714f5f8843d6a431cb1a3cd8",
-      "sha256": "2ea911f9aec6a2932f109ed0193672f1530cf889714f5f8843d6a431cb1a3cd8"
+      "sha256": "4a38ff0336c55e30af0e21266b5f1b75277b8f38b66cc8dad9b72fad34f214e3"
     },
     "server/portal-operator-dispatch.mjs": {
       "sourcePath": "server/portal-operator-dispatch.mjs",
@@ -423,7 +423,7 @@
       "sourcePath": "shared/portal-agent-controls.mjs",
       "sourceCommit": "6b4edbe9143d8bdb32b2b0ea06a2c38524fb1119",
       "sourceSha256": "30ac2ffa5cde937419217356e1de2e9c3c07a893ac0fd7a03d6a31af0b47d86b",
-      "sha256": "066166cafcda61c18f054f12a50fd20fdda76e3352a52a981e5ec10d2e77247f",
+      "sha256": "6372a5e6ee9b270f0e647a91b05f13f696d3dc8432e06a0c39d7711ecb14a4d0",
       "productChanges": [
         {
           "baseProductCommit": "07858cfba9659d3e6ade517e697a63ed316529e5",
@@ -670,7 +670,7 @@
     "app/src/lib/portal/ConnectionsSettings.svelte": {
       "sourcePath": "app/src/lib/portal/ConnectionsSettings.svelte",
       "sourceSha256": "46bbc6cf3619535720d96cf69d719f96c0806070623aca7a962390906162f27a",
-      "sha256": "5c29efedf432de7cec0f035f67b933db7124ea47ab1e4b20dd76bd58e5fe0a15",
+      "sha256": "b7f7345d2de233be2de171fbe60ad61f2077d863fe35537a6a78a6257182ac69",
       "modifiedAfterExtraction": true,
       "productChanges": [
         {
@@ -1940,7 +1940,7 @@
     "docs/versioning.md": "52a54b777866876161e8b2c37e8cc3a64d11fe7fd865ab2dd9f95dcc8f047061",
     "package.json": "315bc8e64733bd38ab018e4785f06145277d1e4fb6fc2cfa57fafc80810d414f",
     "packages/agent-setup/frontend/routes/guide/+page.svelte": "afa22c63949e56185afcbf1a08f02943c9c05fc25112c1cb21ccfad3be5305aa",
-    "tests/standalone-service.test.mjs": "dcbfae1851689816ebdb0c425f8f1aac7f8dcc2c693694c9862722084c3be224",
+    "tests/standalone-service.test.mjs": "5f2bf26205564c1364c1f8cdf6072c2acad00a42c760dcfd2c1544bafac92dd2",
     "tests/standalone-source.test.mjs": "fb989babda3bedd8d93aebf0164e2cdc88ae3dfd3cdbfcbd055001812339e6a8",
     "version.json": "7de0c619bae4567e627fd76abbbe84b78975642c5a475289ea7e374fa06973f3",
     "app/src/lib/utilities/GuideBlocksEditor.svelte": "324a17c36e53f7630511f0f1f4c8eed49ac53b7f83cfc3c927eab3965fcc67a1",
@@ -2011,7 +2011,7 @@
     "app/src/routes/+layout.svelte": "67733985b3f356947cd3b422b03a071ed80eb4984c0f305703d05e172eb50731",
     "app/src/lib/admin/NetworkWorkspace.svelte": "bcef75daad22955b4ced1fa64592d5dcb616e7c18b7d9c31bf8efa08466b53ba",
     "app/src/routes/strategy/+page.svelte": "94e91a48ba0ff8a5579316b14ac55101fdaba82958f6ad055acc3a26096274e7",
-    "shared/portal-agent-controls.mjs": "066166cafcda61c18f054f12a50fd20fdda76e3352a52a981e5ec10d2e77247f",
+    "shared/portal-agent-controls.mjs": "6372a5e6ee9b270f0e647a91b05f13f696d3dc8432e06a0c39d7711ecb14a4d0",
     "app/src/routes/search/+page.svelte": "f2c055c32b8c6d51fca15b4b19413a0b20eb30450e76317c41ac8edf52a2e9cc",
     "app/src/lib/records/record-client.ts": "415c6764aee3bb0e108c5dfc016a4f323b5c55e132049fa5c28f7f07cd2cafa6",
     "packages/agent-setup/frontend/routes/activity/+page.svelte": "78df9d6aec007611ba6965123c753170fd405f3f79b22deb00bf55fee362f69a",
@@ -2023,12 +2023,12 @@
     "tests/portable-network-topology.test.mjs": "2f98960b7822fdfc66a275eee7e655d6b7d5dce393d3b4cc4f6a059d3e5a09ce",
     "packages/agent-setup/frontend/routes/money/+page.svelte": "da3688456f9face18acd7917c9dee3e7dcb20a809b4abeb56cc50a9708397041",
     "app/src/lib/shell/navigation.ts": "75bcc2f8baf7aa6a239ed9bc3f772b9cac70a08a5c737db70400ded134c95153",
-    "packages/agent-setup/core-service.mjs": "6765ab57c2a607c31f8733fb26a1fd3c0e810b3164d9caf9e6f0d277787610d8",
+    "packages/agent-setup/core-service.mjs": "3ef32a68a0b5e29dad071374e43f8880a1e099d8444a6e5494a07cbd7d19050f",
     "packages/agent-setup/frontend/routes/+layout.svelte": "67733985b3f356947cd3b422b03a071ed80eb4984c0f305703d05e172eb50731",
     "app/src/lib/admin/NetworkOverview.svelte": "e68fe802a97a0929953f7522c32465c5bbba4363c810d40f0440fb7d895b8292",
     "packages/agent-setup/frontend/routes/conversations/+page.svelte": "20fa4a5d17eb2b0dd2150ef662e288d5eaa7cf700dbdf19ec62432fe810e32bb",
     "app/src/routes/conversations/+page.svelte": "20fa4a5d17eb2b0dd2150ef662e288d5eaa7cf700dbdf19ec62432fe810e32bb",
-    "tests/standalone-service.test.mjs": "dcbfae1851689816ebdb0c425f8f1aac7f8dcc2c693694c9862722084c3be224",
+    "tests/standalone-service.test.mjs": "5f2bf26205564c1364c1f8cdf6072c2acad00a42c760dcfd2c1544bafac92dd2",
     "AGENTS.md": "94dd1e5d80c4540b5ff6e654e8374c8959cb2e85027ac0a3f091ba794b12c32e",
     "README.md": "16ce1bea0fdbb0b9d346a0387f7dd3c3776a92f2417abc434a074a55daf55e72",
     "docs/network-component-visual-review-20261127.md": "fc7e6a726fab17442d1c52e0f9eaa31eb2ec9f14f852f06b9adcf0f8fc8be4ca",
@@ -2247,7 +2247,7 @@
     "server/business-feed.mjs": "5306347e1440583b740bf34f846cd633a196f14187d1db349c7c3e3612defbc1",
     "server/business-request-projection.mjs": "06567b737c4e90aff7885a91940d457eb06a380dbc740e80600cb07bb5542b0b",
     "server/chat-recovery.mjs": "09b949554ed8987e818149b29667db567ea6c3ee496ebff066e3f069bb5ac5c4",
-    "server/chat-server.mjs": "af1e7c73e649011d1dae26a47bdefa45cbb057143841b2ceb218309d6b4d326b",
+    "server/chat-server.mjs": "9af4a07ab8e3264149e80760746b856f5663425b2594b0f6b327d270486da721",
     "server/client-projection.mjs": "49779c16738d226bdb3511de38f4688cb7362a1d5d8e9d3529722785e91d1e4e",
     "server/context-source-projection.mjs": "3a58c7ed3eae028624ad64b2c329719bbb566f712bbdcb31a601fb53f457d1e4",
     "server/context-source.mjs": "f6c1b9fdde787426b1db1e77a873b4984f7586c750f21d0230efe5c42194d8aa",
@@ -2331,7 +2331,7 @@
     "docs/interface-parity-20261212.md": "9a3911d6718dc3c97c62512c7082d4d37fd8ed03a3cc00d9c0499aa14b675d10",
     "tests/interface-browser.mjs": "224f8a4f295075353c6d5bce145ee59459bbb17e4acb44993aa6f5fb518675c5",
     "packages/agent-setup/portal-setup.mjs": "44045d4f2ed9625a6fbcc1f95a083ec31de57fd9f7bd0b24f16511c85c93c3f4",
-    "app/src/lib/portal/ConnectionsSettings.svelte": "5c29efedf432de7cec0f035f67b933db7124ea47ab1e4b20dd76bd58e5fe0a15",
+    "app/src/lib/portal/ConnectionsSettings.svelte": "b7f7345d2de233be2de171fbe60ad61f2077d863fe35537a6a78a6257182ac69",
     "app/src/lib/portal/OfficeChat.svelte": "2a01ec1d12bc83f25924c73e06f0892a1ad661d06ae4d91f42de3f36a2484178",
     "app/src/lib/portal/OfficeFeature.svelte": "42cb88a51ac7e2c8cf4ad3bec96a08a1add35c51bd7b7d7e0cfd5ca32be1995a",
     "app/src/lib/portal/OfficeSources.svelte": "091e024e0df04f9375b27b79f8f9f94e6170c30abbc2ab2b439b123a4d9f5a20",
@@ -2339,7 +2339,7 @@
     "app/src/lib/shell/mobile-experience.css": "a13fa77159ba39ec79abecfb48622dcc0141c9d034f6be276928ff9df3f9beb9",
     "app/src/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
     "packages/agent-setup/frontend/routes/settings/+page.svelte": "62ae7339c627ec800c503722392c43fc0f7e8d6731bf568200a29f17c33054f1",
-    "server/portal-core-runtime.mjs": "084e16da47ccfa6c6f92ada8f87c490c0047a3db9477c087d60f28b0c5c40668",
+    "server/portal-core-runtime.mjs": "049d607d1e5506b33a830b2290e5d1477e1aebfab79203173b34541aef203ad1",
     "app/src/lib/utilities/guide-view.test.mjs": "d418a8a6fe216ea1c4e89d083f3ff8843bd438d1b98cf8ed882faddd5c34ff07",
     "app/src/routes/talk/+page.svelte": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
     "packages/agent-setup/frontend/routes/talk/+page.svelte": "2ac31b36251cf1862ba4ffda9b0d84b1694c4ac12488b49ae52bdad61db597da",
@@ -2364,7 +2364,19 @@
     "server/engagement-review.mjs": "6dc499fb813510e05fa8643bac60a03bd3426a4c95e13d7e32e0b6c2b52836c2",
     "server/engagement-view.mjs": "f424ae286312be5380e308ff388879081e1374a9371d4eea0635f5e15a0f797c",
     "server/engagement.css": "f846858f7b8440c9dceb404ce43c2359af8e2ca44582817c957ddba5bc589fec",
-    "tests/engagement-review.test.mjs": "52114e756c65dcf28b2090409d350ddb28aad8cc043ee32b74c170988013f9b6"
+    "tests/engagement-review.test.mjs": "52114e756c65dcf28b2090409d350ddb28aad8cc043ee32b74c170988013f9b6",
+    "docs/01-operators-portal-portable-connectors.md": "aeb7076b664d171d055fa76e7d2470b19543be5252dd18a1217d15feb3b827b3",
+    "server/finance-cash-source.mjs": "f92e64f3655252133d97c10fb99e52f3352fb1413b94b6ff6ff3e15459db85d7",
+    "server/finance-runner.mjs": "637ea54518547eec62e90a4166155523d2fc5f53ba5bda962264d17d6bb6764c",
+    "server/finance.mjs": "61561064900673b67e9afb95d78a3ec9b743ec618c0a8e282da4fa2bfbc15f62",
+    "server/finance_collection.py": "0a8dab5441fc476372c4cb31efd525f04ba483407ef8f6191ce5b9c8b4bdc358",
+    "server/finance_reconciliation.py": "cc2e3764a412ad56954e76c2ee4fc50123685f4de94e5ab9cf4a616fe3b55af4",
+    "server/finance_sheet_plan.py": "815c49a5e8d8f73187f6a30acf10a9d49cb7fff9d63342d6b61c7d604f3074dd",
+    "server/portal-connection-runtime.mjs": "ae91f672558cd2e33188696c30736456e4da45c4c487550072a10804d21941eb",
+    "server/portal-connections-http.mjs": "4a38ff0336c55e30af0e21266b5f1b75277b8f38b66cc8dad9b72fad34f214e3",
+    "tests/finance.test.mjs": "344e3fd474d364910006ee950577994f075849c9a47350759981ba7ecde2df4b",
+    "tests/finance_collection_test.py": "c7592109494bd271e1e4895efc7d773d4e27a61502bf758848134650aca031e9",
+    "tests/finance_reconciliation_test.py": "102337e39c93ec73e92fe10d08995e9a68e138c53245c5b8ac65e5da3a564822"
   },
   "postExtractionPolicy": "Initial extraction/source hashes are retained. Current sha256 values and productAuthoredFileHashes cover reviewed product-source increments; they do not claim a customer deployment or business outcome.",
   "provenanceReconciliations": [

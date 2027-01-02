@@ -1,7 +1,151 @@
 import test from'node:test';import assert from'node:assert/strict';import{mkdtempSync,readFileSync,rmSync}from'node:fs';import{tmpdir}from'node:os';import{join}from'node:path';import{randomBytes}from'node:crypto';import{initialize}from'../packages/agent-setup/portal-setup.mjs';import{startCoreService}from'../packages/agent-setup/core-service.mjs';
+import { DatabaseSync } from 'node:sqlite';
+import { createPortalControls } from '../shared/portal-agent-controls.mjs';
+import { registerPortalWebMCP } from '../shared/portal-webmcp.mjs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
+import { writeFileSync } from 'node:fs';
+import { createFinanceRunner } from '../server/finance-runner.mjs';
 const base=JSON.parse(readFileSync(new URL('../packages/agent-setup/examples/general-services.json',import.meta.url),'utf8'));
 function fixture(root,id){const manifest={...structuredClone(base),installationId:id,hostname:id+'.example.test',business:{...base.business,name:id+' business'},access:{ownerActors:[id+'-owner'],viewerActors:[id+'-viewer']}};const bundleDirectory=join(root,id+'-fixture');initialize(manifest,bundleDirectory);return {bundleDirectory,stateRoot:join(root,id+'-state'),origin:'https://'+manifest.hostname,bridgeSecret:randomBytes(48).toString('hex'),id,owner:id+'-owner',viewer:id+'-viewer'};}
 function options(f){const{id,owner,viewer,...value}=f;return value;}
+test('standalone bank observations → authenticated board → revocation and restart', () => temporary(async root => {
+ const f = fixture(root, 'bank-board');
+ const typeId = 'cash-position', sourceId = 'bank', optionId = 'assigned';
+ const connections = {
+  approvedSources: [{ id: sourceId, label: 'Bank', cardTypes: [typeId], options: [{ id: optionId, label: 'Assigned' }] }],
+  defaults: [{ typeId, sourceId, optionId, enabled: true, refreshSeconds: 60 }]
+ };
+ let live = true, blocked = false, reads = 0;
+ const financeBinding = {
+  installationId: f.id, businessId: 'business', revision: 'r1', actor: f.owner, readActors: [f.owner, f.viewer],
+  sourceId, optionId, accounts: ['novo', 'crimson'].map(provider => ({provider, accountRef: provider+'-private', currency: 'USD', maxAgeSeconds: 900})),
+  authorized: b => live && b.actor === f.owner && b.installationId === f.id,
+  read(b) {
+   reads++;
+   const time = new Date().toISOString();
+   return {...b, lastAttempt: blocked && b.provider === 'crimson' ? 'login_blocked' : 'ok',
+    proofRef: b.provider+'-observation-'+reads, balanceKind: 'available', verifiedAt: time,
+    document: b.provider === 'novo' ? {sources:{Novo:{available_usd:'31.49',observed_at:time,freshness:'fresh'}},
+     source_coverage:{states:{Novo:'fresh'}}} : {status:'ok', balance_usd:'3.52', observed_at:time}};
+  }
+ };
+ const store = join(root,'assigned-observations.db');
+ let db = new DatabaseSync(store);
+ const host = {binding: financeBinding, canCollect: financeBinding.authorized, acquire: financeBinding.read};
+ let runner = createFinanceRunner({db,...host});
+ const configured = {...options(f), coreOptions: {connections}, financeBinding: runner.boardBinding};
+ for (const change of [{installationId:'foreign'}, {actor:'foreign'}, {readActors:[f.owner]}])
+  await assert.rejects(startCoreService({...configured, financeBinding: {...configured.financeBinding,...change}}), /finance installation/);
+ let core = await startCoreService(configured);
+ const board = async actor => {
+  const response = await request(core, f, '/api/chat/widget-board', {actor});
+  assert.equal(response.status, 200);
+  assert.doesNotMatch(JSON.stringify(response.value), /-private|accountRef|available_usd|balance_usd/);
+  return response.value.widgets.find(w => w.typeId === typeId).metric.value;
+ };
+ try {
+  assert.equal((await request(core, f, '/api/chat/widget-board', {actor:'foreign'})).status, 403);
+  assert.equal(reads, 0);
+  assert.equal(await board(f.owner), null);
+  assert.equal(reads, 0);
+  const endpoint = '/api/chat/portal-settings?section=connections';
+  const refresh = (requestId, actor = f.owner, extra = {}) => request(core, f, endpoint, {actor, body:{operation:'refresh-cash',sourceId,optionId,requestId,...extra}});
+  assert.equal((await request(core,f,endpoint)).value.canRefreshCash,true);
+  assert.equal((await refresh('denied',f.viewer)).status,403);
+  assert.equal((await refresh('denied',f.owner,{accountRef:'foreign'})).status,400);
+  assert.equal((await refresh('denied',f.owner,{optionId:'other'})).status,400);
+  assert.equal(reads,0);
+  const position=(change={},actor=f.owner)=>request(core,f,endpoint,{actor,body:{operation:'read-cash-position',sourceId,optionId,
+   installationId:f.id,businessId:'business',revision:'r1',obligationsCents:4000,...change}});
+  assert.equal((await position({},f.viewer)).status,403);
+  for(const change of [{installationId:'other'},{businessId:'other'},{revision:'r2'}])assert.equal((await position(change)).status,403);
+  for(const change of [{sourceId:'other'},{obligationsCents:-1},{obligationsCents:0.25},{actor:f.owner}])assert.equal((await position(change)).status,400);
+  assert.equal((await position()).value.position.bank_cash,null);
+  assert.equal(reads,0);
+  const first=await refresh('once');
+  assert.equal(first.status,200);
+  assert.deepEqual(first.value.refresh.results.map(r=>r.state),['fresh','fresh']);
+  assert.doesNotMatch(JSON.stringify(first.value.refresh),/accountRef|available_usd|balance_usd|private/);
+  assert.equal(await board(f.owner), 35.01);
+  const study=(await position()).value;
+  assert.equal(study.installationId,f.id);
+  assert.equal(study.position.bank_cash,'35.01');
+  assert.equal(study.position.shortfall,'4.99');
+  assert.doesNotMatch(JSON.stringify(study),/accountRef|proofRef|private|document/);
+  assert.equal(reads, 2);
+  await core.close();
+  db.close();
+  db = new DatabaseSync(store);
+  runner = createFinanceRunner({db,...host});
+  configured.financeBinding = runner.boardBinding;
+  core = await startCoreService(configured);
+  assert.equal(await board(f.viewer), 35.01);
+  assert.equal(reads, 2);
+  const lookup = (id, actor=f.owner) => refresh(id,actor,{operation:'refresh-cash-receipt'});
+  assert.equal((await lookup('once',f.viewer)).status,403);
+  const original = (await lookup('once')).value.refresh;
+  assert.equal(original.requestId,'once');
+  assert.deepEqual(original.results.map(r=>[r.state,r.observedAt]),[['completed',null],['completed',null]]);
+  assert.ok((await lookup('unknown')).value.refresh.results.every(r=>r.state==='not_found'));
+  assert.equal(reads,2);
+  blocked = true;
+  assert.ok((await refresh('once')).value.refresh.results.every(r=>r.state==='duplicate'));
+  assert.equal(reads,2);
+  assert.deepEqual((await refresh('twice')).value.refresh.results.map(r=>r.state),['fresh','login_blocked']);
+  assert.equal(await board(f.viewer), null);
+  assert.equal((await position()).value.position.bank_cash,null);
+  assert.equal(reads,4);
+  blocked = false;
+  const controls=createPortalControls({installationId:f.id,request:async ({method,path,body})=>{
+   assert.equal(method,body?'POST':'GET');assert.equal(path,endpoint);
+   const response=await request(core,f,path,{body});assert.equal(response.status,200);return response.value;
+  }});
+  const receiptCheck=await controls.execute('connections.refresh-cash.read',{requestId:'twice',sourceId,optionId});
+  assert.deepEqual(receiptCheck.results.map(r=>r.state),['completed','login_blocked']);
+  assert.equal(reads,4);
+  const restored=await controls.execute('connections.refresh-cash',{requestId:'restore',sourceId,optionId});
+  assert.deepEqual(restored.results.map(r=>[r.provider,r.state]),[['novo','fresh'],['crimson','fresh']]);
+  assert.deepEqual(restored.results.map(r=>r.observedAt),(await runner.position()).observations.map(r=>r.observedAt));
+  assert.ok(restored.results.every(r=>Number.isFinite(Date.parse(r.observedAt))));
+  const tools=new Map();
+  const facade=await registerPortalWebMCP({document:{modelContext:{registerTool:tool=>tools.set(tool.name,tool)}},controls,secureContext:true});
+  try {
+   const tool=tools.get('portal.connections.refresh-cash');
+   assert.equal(tool.annotations.consequentialHint,true);
+   assert.equal(tool.annotations.readOnlyHint,false);
+   const previous=reads;
+   await assert.rejects(tool.execute({requestId:'wrong',sourceId,optionId:'other'}));
+   assert.equal(reads,previous);
+   const receipt=await tool.execute({requestId:'browser',sourceId,optionId});
+   assert.ok(receipt.results.every(r=>r.state==='fresh'));
+   assert.equal(reads,previous+2);
+  } finally { facade.dispose(); }
+  const privateFile=(name,value)=>{const path=join(root,name);writeFileSync(path,value,{mode:0o600});return path;};
+  const cli=fileURLToPath(new URL('../packages/agent-setup/portal-control.mjs',import.meta.url));
+  const config={schema:1,installationId:f.id,origin:f.origin,baseUrl:`http://127.0.0.1:${core.port}`,mode:'portable-bridge',actor:f.owner,secretFile:privateFile('secret',f.bridgeSecret),journalDirectory:join(root,'cli-journal'),technicalScope:false};
+  const input=privateFile('input',JSON.stringify({sourceId,optionId,requestId:'cli'}));
+  const invoke=async file=>JSON.parse((await promisify(execFile)(process.execPath,[cli,'connections.refresh-cash','--config',file,'--input',input],{timeout:8000})).stdout);
+  const previous=reads;
+  await assert.rejects(invoke(privateFile('other-office',JSON.stringify({...config,installationId:'other'}))));
+  assert.equal(reads,previous);
+  const approved=privateFile('office',JSON.stringify(config));
+  assert.ok((await invoke(approved)).results.every(r=>r.state==='fresh'));
+  assert.ok((await invoke(approved)).results.every(r=>r.state==='duplicate'));
+  assert.equal(reads,previous+2);
+  assert.equal(await board(f.owner), 35.01);
+  live = false;
+  const before = reads;
+  assert.equal(await board(f.owner), null);
+  assert.equal(reads, before);
+  await core.close();
+  core = await startCoreService(configured);
+  assert.equal(await board(f.viewer), null);
+  assert.equal(reads, before);
+ } finally { await core.close(); db.close(); }
+}));
+
 const businessImpact=()=>({schema:'business-insight-evidence.v1',kind:'canonical-record',sourceRef:'assigned-business/request-one',observedAt:new Date().toISOString(),validUntil:new Date(Date.now()+300000).toISOString(),consequence:'direct-client'});
 async function request(core,f,path,{actor=f.owner,body}={}){const r=await fetch('http://127.0.0.1:'+core.port+path,{method:body?'POST':'GET',headers:{'x-portal-actor':actor,'x-portal-bridge-secret':f.bridgeSecret,...body?{origin:f.origin,'content-type':'application/json'}:{}},body:body?JSON.stringify(body):undefined,signal:AbortSignal.timeout(5000)});return{status:r.status,value:await r.json()};}
 async function temporary(run){const root=mkdtempSync(join(tmpdir(),'opp-contract-'));try{await run(root);}finally{rmSync(root,{recursive:true,force:true});}}
