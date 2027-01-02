@@ -2349,7 +2349,7 @@
     "deployment/access-edge.mjs": "df1e6799a429ee68fb022c85ba07682436d5d7080b2b4ef1d1250f6c6d841811",
     "deployment/wrangler.example.jsonc": "b002559c1ec6ea373572fbde4d6b27c233356c17a1dc45bd558bf1b0929d0a1d",
     "docs/development-to-existing-server.md": "05ed8b96a680d67f1b3c557c06715e68eb9aa581ebff4099d19b19664e9884cc",
-    "docs/live-source-audit-20261213.json": "3c2e6d15c09fb521076625f8dcc3203b49c23df6976cb3e0aec23cab41f13cf2",
+    "docs/live-source-audit-20261213.json": "ab1608014348d9d6227e64246c2a9f1069f17234202d610d41a2af534a9f2add",
     "docs/live-source-audit-20261213.md": "05b434e6bef1b4b602ebde0fe69ecd49370a10f6585f1ae73ed03f20e83faa2d",
     "scripts/verify-repository.mjs": "f99a849830f650a08e3e19e00c92cf66c81de9b56e55db2aecd1a40754c69d96",
     "shared/portal-system-controls.d.mts": "0161727409562d2686fbb15634f958c3062f518af9dfb249c755dab040ed9fdd",

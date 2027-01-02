@@ -269,7 +269,7 @@
       "implementation": [
         {
           "path": "server/chat-server.mjs",
-          "sha256": "af1e7c73e649011d1dae26a47bdefa45cbb057143841b2ceb218309d6b4d326b"
+          "sha256": "9af4a07ab8e3264149e80760746b856f5663425b2594b0f6b327d270486da721"
         }
       ],
       "reason": "portable-object-refactor"
@@ -845,7 +845,7 @@
       "implementation": [
         {
           "path": "server/portal-connection-runtime.mjs",
-          "sha256": "c7e20ab6261e9e93ed8a4195b9ede5ccc9a55c9098e30659130cba0ad3d314a6"
+          "sha256": "ae91f672558cd2e33188696c30736456e4da45c4c487550072a10804d21941eb"
         }
       ],
       "reason": "portable-object-refactor"
@@ -857,7 +857,7 @@
       "implementation": [
         {
           "path": "server/portal-connections-http.mjs",
-          "sha256": "2ea911f9aec6a2932f109ed0193672f1530cf889714f5f8843d6a431cb1a3cd8"
+          "sha256": "4a38ff0336c55e30af0e21266b5f1b75277b8f38b66cc8dad9b72fad34f214e3"
         }
       ],
       "reason": "portable-object-refactor"
@@ -897,7 +897,7 @@
       "implementation": [
         {
           "path": "server/portal-core-runtime.mjs",
-          "sha256": "084e16da47ccfa6c6f92ada8f87c490c0047a3db9477c087d60f28b0c5c40668"
+          "sha256": "049d607d1e5506b33a830b2290e5d1477e1aebfab79203173b34541aef203ad1"
         }
       ],
       "reason": "portable-object-refactor"
@@ -1597,7 +1597,7 @@
       "implementation": [
         {
           "path": "app/src/app.html",
-          "sha256": "5e5cc1678f0cad9cdbc6f0bfc372f64da63219cba5b68929810d3adcdbba5dfc"
+          "sha256": "590b80a3bcce376edc38e0ad8dd45ea5f381ae1ad881ee21b62bdbceb80dbde0"
         }
       ]
     },
@@ -2313,7 +2313,7 @@
       "implementation": [
         {
           "path": "app/src/lib/portal/ConnectionsSettings.svelte",
-          "sha256": "5c29efedf432de7cec0f035f67b933db7124ea47ab1e4b20dd76bd58e5fe0a15"
+          "sha256": "b7f7345d2de233be2de171fbe60ad61f2077d863fe35537a6a78a6257182ac69"
         }
       ]
     },
@@ -2615,7 +2615,7 @@
       "implementation": [
         {
           "path": "app/src/lib/shell/AppearanceControls.svelte",
-          "sha256": "ae9a7af5df1b6192e2572dcae6a348f9ca0bb7311dc0af2a7420d5295b58b0fc"
+          "sha256": "993fc3084dc2100725186de3cf0b9b1fa8f2c0f910132f0a288c49f6727a7ad8"
         }
       ]
     },
@@ -2680,7 +2680,7 @@
       "implementation": [
         {
           "path": "app/src/lib/shell/appearance.css",
-          "sha256": "0d55b5c034cf83d60a47ea7a5bf44a624f0515440456438df9df15536fb0fcfe"
+          "sha256": "4c8e6f45ceef09b91f8e3296360c38632cc63f481d3ee3625abc2c4827737cf2"
         }
       ]
     },
@@ -2719,7 +2719,7 @@
       "implementation": [
         {
           "path": "app/src/lib/shell/mobile-experience.css",
-          "sha256": "1b20dec9d8a7b3ef6b89ea214a68332e0e7a658ae25852542f839fa3db487064"
+          "sha256": "a13fa77159ba39ec79abecfb48622dcc0141c9d034f6be276928ff9df3f9beb9"
         }
       ]
     },
@@ -3139,7 +3139,7 @@
       "implementation": [
         {
           "path": "app/src/lib/widgets/WidgetBoard.svelte",
-          "sha256": "554f5032ca180bd02656d3b8b402ae3ab138e0934d603f0afbc3a1f072aa8eeb"
+          "sha256": "c84b7ea4d2721be5a2ee284123167980608ea89f5c29e6a03e6d9ab07443d869"
         }
       ]
     },
@@ -3717,7 +3717,7 @@
       "implementation": [
         {
           "path": "app/static/appearance.js",
-          "sha256": "e1e19ac0dea8568df8d2798ed3980ccfc5b303ae507bb0eb3ed16fa5c3a863ed"
+          "sha256": "30a3381467f29e4127afb0bce3ac91700e3049d6d9348824654457138cded649"
         }
       ]
     },
@@ -4095,7 +4095,7 @@
       "implementation": [
         {
           "path": "app/static/launch.css",
-          "sha256": "925edbbc91df9b473ca0a062b9495a0df7eb3312d3019b3928b4794b85453bfd"
+          "sha256": "430343ee70ad8a2c0367017fa4d4948600c9b8642728ec927cbd39dec9352656"
         }
       ]
     },
